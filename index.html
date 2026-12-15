@@ -655,7 +655,7 @@ let best=null,bs=-1e9;for(let a=0;a<16;a++){const an=a*Math.PI/8;for(const r of[
 if(!best){const ns=nearSafe(p.x,p.y);if(ns){const dx=ns[0]-p.x,dy=ns[1]-p.y,d=Math.hypot(dx,dy)||1,m=Math.min(d,130);best=[p.x+dx/d*m,p.y+dy/d*m]}}
 if(!best)best=[clamp(p.x+Math.cos(p.face+Math.PI)*90,30,W-30),clamp(p.y+Math.sin(p.face+Math.PI)*90,30,H-30)];
 const t=.22;p.dv={vx:(best[0]-p.x)/t,vy:(best[1]-p.y)/t,t};p.inv=(.38+(S.sx.inv||0))*(S.ks.q_perf?2:1);p.pfd=0;if(hs(S.sp,'agi',2))p.hst=3;if(S.sx.dbf&&T>=(p.dbC||0)){p.dbt=3;p.dbC=T+6}p.dcd=2.5*(S.lg.shadow?.5:1)*(1-(S.sx.dcd||0))+(S.ks.q_fstep?.5:0)+(S.ks.q_after2?.5:0)+(S.ks.q_mount?1:0);p.st='dodge';p.stT=.3;ring(p.x,p.y,26,'#9fe',.3);if(S.lg.m_phantom)p.fc=true;k17Dg(p);k19Dg(p);
-if(S.lg.shadow){ring(p.x,p.y,70,'#b070e0',.4);fxe(p.x,p.y,'dark',10);EN.forEach(e=>{if(e.hp>0&&Math.hypot(e.x-p.x,e.y-p.y)<70)hitE(e,1,'dark',{al:1,dot:1})})}snd(300,.06,.06)}
+if(S.lg.shadow){ring(p.x,p.y,70,'#b070e0',.4);fxe(p.x,p.y,mel35(),10);EN.forEach(e=>{if(e.hp>0&&Math.hypot(e.x-p.x,e.y-p.y)<70)hitE(e,1,mel35(),{al:1,dot:1,tg:mtg35(['nova'])})})}snd(300,.06,.06)}
 function inTel(t,x,y,pr){const dx=x-t.x,dy=y-t.y,d=Math.hypot(dx,dy);if(t.k==='c')return d<=t.r+pr;if(t.k==='r')return d<=t.r+pr&&d>=t.ri-pr;
 if(t.k==='cone'){const da=Math.atan2(Math.sin(Math.atan2(dy,dx)-t.a),Math.cos(Math.atan2(dy,dx)-t.a));return Math.abs(da)<=t.hw&&d<=t.r+pr}
 const ux=Math.cos(t.a),uy=Math.sin(t.a),al=dx*ux+dy*uy,pp=Math.abs(-dx*uy+dy*ux);return al>=-pr&&al<=t.len+pr&&pp<=t.w/2+pr}
@@ -673,7 +673,7 @@ if(!o.dot&&!o.al&&!e.crys){spHit(e,v,el,cr,m);const lsv=S.ls+k19Ls()+(S.lg.m_blo
 if(!o.noap){const s0=ST[el];if(s0&&rnd()<(S.pr[el]||0))applyS(e,s0,1,o);k20Ap(e,el,el0,o);(o.ap||[]).forEach(a=>applyS(e,a,1,o));if(o.ps)applyS(e,'corr',o.ps,o);if(o.ld)e.lgd={v:v*.6/4,t:4,el}}
 if(o.sl)e.sl=Math.max(e.sl,o.sl);if(el==='ice')e.sl=Math.max(e.sl,2)}
 if(!o.nore&&!o.dot)react(e,el,cr,v,o);
-if((o.ex||(cr&&S.lg.burst))&&!o.noex){const rr=o.ex||50;ring(e.x,e.y,rr,ELC[el]||'#fff',.3);EN.forEach(x=>{if(x!==e&&x.hp>0&&Math.hypot(x.x-e.x,x.y-e.y)<rr)hitE(x,m*.5,el,{al:1,dot:1,noex:1,nore:1,noap:1,xp:1})})}
+if((o.ex||(cr&&S.lg.burst))&&!o.noex){const rr=o.ex||50;ring(e.x,e.y,rr,ELC[el]||'#fff',.3);EN.forEach(x=>{if(x!==e&&x.hp>0&&Math.hypot(x.x-e.x,x.y-e.y)<rr)hitE(x,m*.5,el,{al:1,dot:1,noex:1,nore:1,noap:1,xp:1,tg:o.tg})})}
 resHit25(e,el,o,cr);k17H(e,v,el,cr,m,o);k18H(e,v,el,cr,m,o);k19H(e,v,el,cr,m,o);if(e.hp<=0)killE(e);return v}
 function lgMul(e,el){const L=S.lg;let m=lgMul2(e,el);if(L.y_omni&&T<(P.omT||0))m*=1+.06*(P.omn||0);if(L.y_end)m*=1.4;if(L.y_heart&&el===heartEl())m*=1.6;if(L.n_first&&e.hp>=e.mh*.99)m*=1+.8*L.n_first;if(L.n_rage2)m*=1+.6*L.n_rage2*Math.max(0,1-P.hp/S.hp);return m}
 function burn(e){e.bn=e.bn||{s:0,t:0};e.bn.s=Math.min(5,e.bn.s+1);e.bn.t=4}
@@ -693,7 +693,7 @@ if(st==='burn'){e.bn=e.bn||{s:0,t:0};e.bn.s=Math.min((S.lg.k_burn?10:5)+(S.ks.q_
 else if(st==='corr'){e.ps=e.ps||{s:0,t:0};e.ps.s=Math.min((S.lg.k_corr?10:6)+(S.sx.cpc||0)+(S.ks.q_bone?5:0),e.ps.s+n);e.ps.t=6*dur}
 else if(st==='bleed'){e.bl=e.bl||{s:0,t:0};e.bl.s=Math.min(5,e.bl.s+n);e.bl.t=5*dur}
 else if(st==='shock'){if(S.ks.q_over)e.shs=e.shk>0?Math.min(5,(e.shs||1)+1):1;e.shk=4*dur}else if(st==='decay'){if(S.ks.q_void)e.dks=e.dk>0?Math.min(4,(e.dks||1)+1):1;e.dk=5*dur}
-else if(st==='chill'){e.ch=e.ch||{s:0,t:0};e.ch.s+=n;e.ch.t=3*dur;e.sl=Math.max(e.sl,2.5);if(e.ch.s>=(S.ks.q_zero?4:S.sx.ch2?2:3)){e.ch=null;e.fz=(1.6+(S.lg.k_chill?1:0))*(e.boss?.4:1)*dur*(1+(S.sx.frzm||0))*(S.ks.q_zero?2:1)*(S.em5&&S.em5.ice?1.3:1);if(S.lg.o_zero&&T>=(e.zrT||0)){e.zrT=T+1;e.fz+=1;setTimeout(()=>{if(e.hp>0)boom(e.x,e.y,70,1.5,'ice','絕對零度')},0)}ft(e.x,e.y-e.r-14,'冰凍','#cdeeff',true);fxe(e.x,e.y,'ice',10)}}
+else if(st==='chill'){e.ch=e.ch||{s:0,t:0};e.ch.s+=n;e.ch.t=3*dur;e.sl=Math.max(e.sl,2.5);if(e.ch.s>=(S.ks.q_zero?4:S.sx.ch2?2:3)){e.ch=null;e.fz=(1.6+(S.lg.k_chill?1:0))*(e.boss?.4:1)*dur*(1+(S.sx.frzm||0))*(S.ks.q_zero?2:1)*(S.em5&&S.em5.ice?1.3:1);if(S.lg.o_zero&&T>=(e.zrT||0)){e.zrT=T+1;e.fz+=1;{const c5=ctx35();setTimeout(()=>{if(e.hp>0)boom(e.x,e.y,70,1.5,c5.el||'ice','絕對零度',c5.tg)},0)}}ft(e.x,e.y-e.r-14,'冰凍','#cdeeff',true);fxe(e.x,e.y,'ice',10)}}
 if(rnd()<.3)fxe(e.x,e.y,{burn:'fire',shock:'elec',chill:'ice',bleed:'blood',decay:'dark',corr:'corr'}[st],2)}
 /* boom 移到第 18 版區塊 */
 function react(e,el,cr,v,o){const sig=x=>[x.fz>0,!!(x.ch&&x.ch.s>0),!!(x.bn&&x.bn.t>0),!!(x.ps&&x.ps.t>0),!!(x.bl&&x.bl.t>0),x.dk>0,x.rxc||0].join();const s0=S.lg.y_omni?sig(e):'';k20React(e,el,cr,v,o);if(S.lg.y_omni&&sig(e)!==s0){P.omn=T<(P.omT||0)?Math.min(11,(P.omn||0)+1):1;P.omT=T+6}}
@@ -733,17 +733,17 @@ if(false&&!pure&&P.mp>0){const a=Math.min(P.mp,v*.25);P.mp-=a;v-=a}
 if(P.sh>0){const a=Math.min(P.sh,v);P.sh-=a;v-=a;k18Sh(a,e);ft(P.x,P.y-20,'-'+Math.round(a),'#5ee')}if(v<=0)return;if(G.cst&&(G.cst[4]||0)>=5&&P.hp-v<=0&&T>=(P.tuT||0)){P.tuT=T+60;P.tuA=T+2;v=Math.max(0,P.hp-1);ft(P.x,P.y-28,'玄龜','#8fb8ff',true)}if(S.lg.y_imm&&P.hp-v<=0&&T>=(P.immT||0)){P.immT=T+60;P.hp=S.hp*.5;P.inv=2;ft(P.x,P.y-28,'不朽！','#ffd34d',true);ring(P.x,P.y,50,'#ffd34d',.5);return}
 if(S.lg.o_seal&&v>S.hp*.15&&T>=(P.sealCd||0)){P.sealT=T+3;P.sealCd=T+12;ft(P.x,P.y-30,'封印','#9fdcff',true)}if(S.lg.o_charge)P.chg=Math.min(10,(P.chg||0)+1);P.hp-=v;P.hit=.15;P.st='hit';P.stT=.15;ft(P.x,P.y-12,'-'+v,'#fff');LH.unshift([src,v]);if(LH.length>12)LH.pop();if(G.cls==='戰士')gain(2);snd(110,.06,.07);
 if(S.lg.m_rage&&!pure)P.rg2=T+4;if(!pure)k17Hurt(e,v);if(S.lg.m_icearmor&&e&&e.hp>0&&!pure&&rnd()<.2)applyS(e,'chill',2,{});
-if(S.lg.retal&&!pure&&T>=(P.rt||0)){P.rt=T+4;ring(P.x,P.y,80,'#fff',.35);EN.forEach(q=>{if(q.hp>0&&Math.hypot(q.x-P.x,q.y-P.y)<80)hitE(q,.8,'phys',{al:1,dot:1})})}if(e&&S.th>0&&e.hp>0){const t=Math.round(v*S.th);e.hp-=t;if(e.hp<=0)killE(e)}if(P.hp<=0){P.hp=0;die()}}
-function die(){if(S.lg.undead&&T>=(P.uc||0)){P.uc=T+120;P.hp=S.hp*.4;P.inv=1.5;ft(P.x,P.y-24,'不死者！','#e45a5a',true);ring(P.x,P.y,90,'#e45a5a',.6);return}P.chn=null;P.dead=3;trialFail();P.st='death';P.stT=0;const s={};LH.forEach(h=>s[h[0]]=(s[h[0]]||0)+h[1]);const top=Object.entries(s).sort((a,b)=>b[1]-a[1])[0];
+if(S.lg.retal&&!pure&&T>=(P.rt||0)){P.rt=T+4;ring(P.x,P.y,80,'#fff',.35);EN.forEach(q=>{if(q.hp>0&&Math.hypot(q.x-P.x,q.y-P.y)<80)hitE(q,.8,mel35(),{al:1,dot:1,tg:mtg35(['nova'])})})}if(e&&S.th>0&&e.hp>0){const t=Math.round(v*S.th);e.hp-=t;if(e.hp<=0)killE(e)}if(P.hp<=0){P.hp=0;die()}}
+function die(){if(S.lg.undead&&T>=(P.uc||0)){P.uc=T+120;P.hp=S.hp*.4;P.inv=1.5;ft(P.x,P.y-24,'不死者！','#e45a5a',true);ring(P.x,P.y,90,'#e45a5a',.6);return}if(P.chn&&P.cd[P.chn.n]>50)P.cd[P.chn.n]=1;P.chn=null;P.dead=3;trialFail();P.st='death';P.stT=0;const s={};LH.forEach(h=>s[h[0]]=(s[h[0]]||0)+h[1]);const top=Object.entries(s).sort((a,b)=>b[1]-a[1])[0];
 logm(`你倒下了。最近承受傷害最多：${top?top[0]+' '+Math.round(top[1]):'未知'}。遺物保留。`,'#e66');if(ZS.boss)logm('首領戰失敗：觀察預警範圍並調整裝備或等級後再挑戰。','#e66');LH=[]}
 function respawn(){P.hp=S.hp;P.mp=S.mp;P.dead=0;P.st='idle';P.sh=0;P.cd={};RQ=[];P.chn=null;P.bf=[];P.dv=null;calc();EN=[];TL=[];HZ=[];EP=[];PR=[];ZS.boss=null;ZS.sp=1}
-function killE(e){if(e.crys){if(!e.dc){e.dc=1;e.hp=0;crysBreak(e)}return}if(e.dc)return;e.dc=1;e.hp=0;DD.push({e,t:.5});const r=rm(),L=e.L,z=G.zone,mz=0;G.kills++;ZS.kills++;ZS.kw++;ZS.fk++;mstKill(e);zmkKill(e);nemKill(e);emKill(e);k17K(e);if(e.th){thiefWin(e);G.st.thief++}if(e.mk)P.mkT=0;if(S.lg.o_spore&&e.ps&&e.ps.t>0&&PC2.length<12)PC2.push({x:e.x,y:e.y,t:3,tk:0});if(!e.boss)heal(S.hp*.01);if(e.bl&&S.lg.k_bleed)heal(S.hp*.02);if(S.lg.n_vamp)heal(S.hp*.02);if(S.lg.n_frenzy){P.frz=T<(P.frzT||0)?Math.min(5,(P.frz||0)+1):1;P.frzT=T+4}if(S.lg.n_soul&&rnd()<.25&&!e.boss)boom(e.x,e.y,80,1,'dark','魂火');if(S.lg.m_siphon)P.mp=Math.min(S.mp,P.mp+S.mp*.08);if(S.lg.m_plague&&e.ps&&e.ps.t>0)EN.forEach(x=>{if(x!==e&&x.hp>0&&Math.hypot(x.x-e.x,x.y-e.y)<120)applyS(x,'corr',Math.min(e.ps.s,4),{})});if(e.shk>0&&S.lg.k_shock)EN.forEach(x=>{if(x.hp>0&&x!==e&&Math.hypot(x.x-e.x,x.y-e.y)<90)applyS(x,'shock',1,{})});
+function killE(e){if(e.crys){if(!e.dc){e.dc=1;e.hp=0;crysBreak(e)}return}if(e.dc)return;e.dc=1;e.hp=0;DD.push({e,t:.5});const r=rm(),L=e.L,z=G.zone,mz=0;G.kills++;ZS.kills++;ZS.kw++;ZS.fk++;mstKill(e);zmkKill(e);nemKill(e);emKill(e);k17K(e);if(e.th){thiefWin(e);G.st.thief++}if(e.mk)P.mkT=0;if(S.lg.o_spore&&e.ps&&e.ps.t>0&&PC2.length<12)PC2.push({x:e.x,y:e.y,t:3,tk:0});if(!e.boss)heal(S.hp*.01);if(e.bl&&S.lg.k_bleed)heal(S.hp*.02);if(S.lg.n_vamp)heal(S.hp*.02);if(S.lg.n_frenzy){P.frz=T<(P.frzT||0)?Math.min(5,(P.frz||0)+1):1;P.frzT=T+4}if(S.lg.n_soul&&rnd()<.25&&!e.boss)boom(e.x,e.y,80,1,mel35(),'魂火',mtg35(['area']));if(S.lg.m_siphon)P.mp=Math.min(S.mp,P.mp+S.mp*.08);if(S.lg.m_plague&&e.ps&&e.ps.t>0)EN.forEach(x=>{if(x!==e&&x.hp>0&&Math.hypot(x.x-e.x,x.y-e.y)<120)applyS(x,'corr',Math.min(e.ps.s,4),{})});if(e.shk>0&&S.lg.k_shock)EN.forEach(x=>{if(x.hp>0&&x!==e&&Math.hypot(x.x-e.x,x.y-e.y)<90)applyS(x,'shock',1,{})});
 const gm=1+.1*(L-1);let gold=e.boss?ri(150,250):e.el?ri(14,28):ri(1,4);gold=Math.round(gold*gm*S.gm*(tlOn()?(1+cRw(tlC(),100,200))*altM()*(S.colTl||1)*(G.tl.node[G.tl.cur].t==='gold'?((G.tl.node[G.tl.cur].n27||0)>=1?1.25:3):1):1));G.gold+=gold;
 const xp=e.xp*(e.boss?30/5:1);gainXp(xp);
 let mats=e.boss?ri(DT.boss.mat[0],DT.boss.mat[1])+r.bm:e.el?ri(DT.elite.mat[0],DT.elite.mat[1]):(rnd()<DT.normal.mat?1:0);mats=Math.round(mats*(1+r.mat)*(tlOn()&&G.tl.node[G.tl.cur].t==='mat'?2:1));if(mats>0)G.mat[mz]+=mats;
 if(e.el&&!e.boss){const w=DT.elite.w.slice();w[2]+=r.ed*10;if(rnd()<.6+r.ed)dropGear(w);if(S.lg.o_scav&&rnd()<.3)dropGear(w);huntTick()}
 else if(!e.boss&&rnd()<DT.normal.p*(1+S.find+r.rw*.3))dropGear(DT.normal.w);
-if(tlOn()&&!e.boss)tlKill(e);if(e.boss&&e.echo!==undefined){echoWin(e);ZS.boss=null;EN=EN.filter(x=>x!==e)}else if(e.boss&&e.tl){tlBossWin(e);ZS.boss=null;EN=EN.filter(x=>x!==e)}else if(e.boss){G.ess+=z<7?DT.ess.boss:DT.ess.rift;const ex=EQ.map((b,i)=>[b,i]).filter(x=>x[0].ex&&x[0].z===z&&z<7);
+if(tlOn()&&!e.boss)tlKill(e);if(e.boss&&e.echo!==undefined){echoWin(e);ZS.boss=null;EN=EN.filter(x=>x!==e)}else if(e.boss&&e.tl){tlBossWin(e);ZS.boss=null;EN=EN.filter(x=>x!==e)}else if(e.boss){G.ess+=z<7?DT.ess.boss:DT.ess.rift;const ex=EQ.map((b,i)=>[b,i]).filter(x=>x[0].ex&&x[0].z===z&&z<7&&!x[0].cut35);
 if(z<7){if(!G.bossK[z]){const p=ex.filter(x=>x[0].rar===3);if(p.length)addItem(genItem(pick(p)[1]));logm('首次擊敗：獲得首領專屬裝備','#a875d8')}else if(rnd()<DT.boss.rep+S.find*.05){const p=ex.filter(x=>x[0].rar===4);if(p.length){const it=genItem(pick(p)[1],L);if(mstStar(z)>=5)exT1(it);addItem(it)}}
 dropGear(DT.boss.w,1);if(e.bch){const w=DT.boss.w.slice();w[4]*=2;dropGear(w,1)}trialWin()}else{}
 G.bossK[z]++;ZS.boss=null;ban(`擊敗 ${e.n}！`,'#ffd34d');logm(`擊敗首領 ${e.n}`,'#ffd34d');
@@ -813,7 +813,7 @@ if(fc&&L.chan&&sp){m*=1.7;rr*=1.4}if(rp)m*=.65;
 if(L.blood&&m)m+=S.hp*.1/S.atk;if(L.n_chain&&t==='chain')ch+=2;if(L.nochain&&t==='chain'){ch=0;m*=2.2}if(L.tri&&t==='proj'){nn+=2;m*=.65}if(S.ks.k5a&&t==='proj'){nn+=1;m*=.85}if(S.ks.q_chain&&t==='chain')ch+=2;if(S.ks.q_conc&&['nova','ground','spin'].includes(t)){m*=1+.45*S.ks.q_conc;rr*=.6}
 const op={sk:n,ps:o.ps,sl:o.sl,cr:o.cr,ex:o.ex,ov:p.ov&&sp,ap:o.ap,tg:o.tags.map(x=>TGK[x]).filter(Boolean),sb:o.sb,ld:o.ld,pz25:o.pz25};if(['nova','ground','dash'].includes(t))op.ar=1;op.u=SKU[n];op.ard=o.ard;op.apen=o.apen;op.el0=o.el0;if(op.ov){p.ov=false;rr*=1.2}
 p.face=tg?Math.atan2(tg.y-p.y,tg.x-p.x):p.face;const col=ELC[o.el]||'#fff';
-if(t==='melee'){m*=oathM();if(!k18Mel(n,tg,m,o,op))hitE(tg,m,o.el,op);if(L.y_world&&T>=(P.ywT||0)&&rnd()<.25){P.ywT=T+.3;boom(tg.x,tg.y,75,m*.8,'fire','滅世餘震')};if(o.cl)EN.forEach(e=>{if(e!==tg&&e.hp>0&&Math.hypot(e.x-tg.x,e.y-tg.y)<o.cl)hitE(e,m*.6,o.el,Object.assign({},op,{ex:0}))});ring(tg.x,tg.y,o.cl||30,col,.25);DD.push({arc:[p.x,p.y,p.face],t:.18,c:col})}
+if(t==='melee'){m*=oathM();if(!k18Mel(n,tg,m,o,op))hitE(tg,m,o.el,op);if(L.y_world&&T>=(P.ywT||0)&&rnd()<.25){P.ywT=T+.3;boom(tg.x,tg.y,75,m*.8,o.el||'phys','滅世餘震',op.tg)};if(o.cl)EN.forEach(e=>{if(e!==tg&&e.hp>0&&Math.hypot(e.x-tg.x,e.y-tg.y)<o.cl)hitE(e,m*.6,o.el,Object.assign({},op,{ex:0}))});ring(tg.x,tg.y,o.cl||30,col,.25);DD.push({arc:[p.x,p.y,p.face],t:.18,c:col})}
 else if(t==='proj'){const a0=Math.atan2(tg.y-p.y,tg.x-p.x);for(let i=0;i<nn&&PR.length<150;i++){const a=a0+(i-(nn-1)/2)*.17;PR.push({x:p.x,y:p.y,vx:Math.cos(a)*spd,vy:Math.sin(a)*spd,l:1.3,m,el:o.el,o:op,pi:L.y_end?0:(o.pi||0)+(L.pierce?2:0)+(S.ks.q_pierce?2:0),h:[],chp:(o.chp||0)+(L.n_chain?1:0),k:'bolt'})}if(L.o_gear){P.gq=(P.gq||0)+1;if(P.gq>=3){P.gq=0;for(let i=0;i<nn&&PR.length<150;i++){const a=a0+(i-(nn-1)/2)*.17+.08;PR.push({x:p.x,y:p.y,vx:Math.cos(a)*spd,vy:Math.sin(a)*spd,l:1.3,m:m*.5,el:o.el,o:op,pi:0,h:[],chp:0,k:'bolt'})}}}}
 else if(t==='chain'){let cur=tg,mm=m;if(hs(S.sp,'prism',1)||S.lg.o_loop)ch++;if(k19SC()){ch++;selfA(ST[o.el||'phys']);if(S.lg.o_loop)mm*=1.4;DD.push({a:[tg.x,tg.y,p.x,p.y],t:.25})}const hit=[];for(let i=0;i<=ch&&cur;i++){hit.push(cur);DD.push({a:[i?hit[i-1].x:p.x,i?hit[i-1].y:p.y,cur.x,cur.y],t:.25});hitE(cur,mm,o.el,op);mm*=S.lg.o_loop?.9:.8;let nx=null,nd=150;EN.forEach(e=>{if(e.hp>0&&!hit.includes(e)){const dd=Math.hypot(e.x-cur.x,e.y-cur.y);if(dd<nd){nd=dd;nx=e}}});cur=nx}}
 else if(t==='nova'){rr*=(S.ks.q_eye?.9:1)*(1+(S.sx.nvr||0));if(S.ks.q_pulse)m*=.9;k18Nova(n,rr);ring(p.x,p.y,rr,col,.5);ring(p.x,p.y,rr*.6,'#fff',.35);fxe(p.x,p.y,o.el,14);EN.forEach(e=>{if(e.hp>0&&Math.hypot(e.x-p.x,e.y-p.y)<rr&&k18Arc(n,e))hitE(e,m,o.el,op)})}
@@ -826,7 +826,7 @@ else if(t==='buff'){const dur=(o.dur||8)*(L.buff2?2:1)*(S.ks.k4b?.6:1)*(1+(S.tb.
 else if(t==='dash'){if(S.sx.dbf&&T>=(p.dbC||0)){p.dbt=3;p.dbC=T+6}const dd=dist||1,ux=(tg.x-p.x)/dd,uy=(tg.y-p.y)/dd;let nx=o.back?p.x-ux*110:tg.x-ux*24,ny=o.back?p.y-uy*110:tg.y-uy*24;nx=clamp(nx,30,W-30);ny=clamp(ny,30,H-30);
 p.dv={vx:(nx-p.x)/.15,vy:(ny-p.y)/.15,t:.15};p.inv=.25;tel({k:'c',x:o.back?tg.x:nx,y:o.back?tg.y:ny,r:(o.r||60)*(1+S.area),tot:.15,pl:1,dm:m,el:o.el,src:n,o:op})}
 k18Cast(n,t,tg,rr);k19Cast(n,t,tg,rr,o,m);if(S.ks.q_after&&(t==='nova'||t==='ground')&&AFQ.length<8)AFQ.push({t:.5,x:t==='nova'?p.x:tg.x,y:t==='nova'?p.y:tg.y,r:rr,m:m*.6*S.ks.q_after,el:o.el||'phys'});if(o.heal&&t!=='heal'&&t!=='spin')heal(S.hp*o.heal);if(rp)return true;p.mp-=cost;if(hc)p.hp-=hc;if(o.rp)RQ.push({n,t:.35});
-p.cd[n]=skCd(o,t);if(L.o_replay&&!rp&&isAtk(t)&&rnd()<.15)RPQ.push({n,t:T+1});if(L.n_echo&&isAtk(t)&&rnd()<.2){p.cd[n]=0;ft(p.x,p.y-26,'迴響','#8cf')}if(L.n_star&&isAtk(t)){p.scn=(p.scn||0)+1;if(p.scn>=5){p.scn=0;const e2=o.el||'phys';ring(p.x,p.y,110,ELC[e2]||'#fff',.5);EN.forEach(e=>{if(e.hp>0&&Math.hypot(e.x-p.x,e.y-p.y)<110)hitE(e,1.5,e2,{al:1,noex:1})})}}p.cast=.3;p.st=p.st==='dodge'?'dodge':'cast';p.stT=.3;fxe(p.x,p.y,o.el||'phys',6);
+p.cd[n]=skCd(o,t);if(L.o_replay&&!rp&&isAtk(t)&&rnd()<.15)RPQ.push({n,t:T+1});if(L.n_echo&&isAtk(t)&&rnd()<.2){p.cd[n]=0;ft(p.x,p.y-26,'迴響','#8cf')}if(L.n_star&&isAtk(t)){p.scn=(p.scn||0)+1;if(p.scn>=5){p.scn=0;const e2=o.el||'phys';ring(p.x,p.y,110,ELC[e2]||'#fff',.5);EN.forEach(e=>{if(e.hp>0&&Math.hypot(e.x-p.x,e.y-p.y)<110)hitE(e,1.5,e2,{al:1,noex:1,tg:tg35(o.tags,['nova'])})})}}p.cast=.3;p.st=p.st==='dodge'?'dodge':'cast';p.stT=.3;fxe(p.x,p.y,o.el||'phys',6);
 if(G.cls==='法師'&&sp){gain(p.lastEl===o.el?5:20);p.lastEl=o.el}if(G.cls==='祭司')gain(5);snd(260,.05,.05);return true}
 const asNow=()=>Math.min(3,S.as*k17AS()*k19AS()*(S.lg&&S.lg.o_still&&P.still>=1?1.15:1)*(P.slow>0?.85:1)*(P.hst>0?1.4:1)*(P.kst>0&&S.sx.kh2?1+S.sx.kh2:1)*(S.sx.cmbas&&P.cmbn>=20+(S.sx.cmbc||0)?1+S.sx.cmbas:1)*(S.lg&&S.lg.n_frenzy&&T<(P.frzT||0)?1+.05*(P.frz||0):1)),isAtk=t=>ALLD.includes(t),skCd=(o,t)=>(isAtk(t)?o.cd/asNow()*S.cdm:o.cd*(1-S.cdr)*S.cdm)*(S.ks.q_after&&['nova','ground','spin'].includes(t)?1.1:1)*(S.ks.q_far?1.1:1)*cdM19(o,t);
 function abil(){const p=P,cl=G.cls,tg=TG1,r=p.rs;if(p.ab>0||!tg)return;const cd=b=>b*(1-S.cdr);
@@ -843,7 +843,7 @@ p.mp=Math.min(S.mp,p.mp+S.mpr*(p.mdb>0?.8:1)*dt);heal(S.rg*dt);if(G.cls==='戰�
 if(p.bn>0){p.bn-=dt;p.hp-=S.hp*.04*dt;if(p.hp<=1)p.hp=1}
 if(p.spin>0){p.spin-=dt;if(p.so&&p.so.tg&&p.so.tg.includes('wind'))windSw(p.x,p.y,p.so.r);p.spT=(p.spT||0)+dt;const so=p.so||{m:.9,r:72};if(p.spT>=.33){p.spT=0;ring(p.x,p.y,so.r,'#fff',.25);EN.forEach(e=>{if(e.hp>0&&Math.hypot(e.x-p.x,e.y-p.y)<so.r)hitE(e,so.m/3,so.el||'phys',{sk:'旋轉',tg:so.tg,ap:so.ap})});if(so.heal)heal(S.hp*so.heal)}}
 if(p.dv){p.x=clamp(p.x+p.dv.vx*dt,8,W-8);p.y=clamp(p.y+p.dv.vy*dt,8,H-8);p.dv.t-=dt;if(p.dv.t<=0)p.dv=null;return}
-if(p.chn){p.chn.t-=dt;if(p.chn.t<=0){const n=p.chn.n;p.chn=null;p.cast=0;cast(n,true)}return}
+if(p.chn){p.chn.t-=dt;if(p.chn.t<=0){const n=p.chn.n;p.chn=null;p.cast=0;if(!cast(n,true)&&p.cd[n]>50)p.cd[n]=.5}return}
 let mx=0,my=0,sp=120*(1+S.mv)*(p.slow>0?.85:1)*(S.ks.q_stand&&!EN.some(e=>e.hp>0&&Math.hypot(e.x-p.x,e.y-p.y)<80)?.8:1),d=tg?Math.hypot(tg.x-p.x,tg.y-p.y):0;
 const bad=(x,y)=>TL.some(t=>!t.pl&&inTel(t,x,y,13)&&avR(t));
 if(G.set.av&&bad(p.x,p.y)){if(p.dcd<=0)dodge();else{const ns=nearSafe(p.x,p.y);if(ns){const dx=ns[0]-p.x,dy=ns[1]-p.y,dd=Math.hypot(dx,dy)||1;mx=dx/dd;my=dy/dd;sp*=1.7}}}
@@ -851,7 +851,7 @@ else if(tg){const rg=S.rng?S.rgn:26+tg.r,dx=tg.x-p.x,dy=tg.y-p.y;p.face=Math.ata
 if(d>rg){mx=dx/d;my=dy/d}
 else if(S.rng&&d<95){let ax=-dx/d,ay=-dy/d;const st=sp*.5;
 if(!freeSpot(p.x+ax*st,p.y+ay*st)){const t1=[-ay,ax],t2=[ay,-ax],cc=[W/2-p.x,H/2-p.y],sd=(t1[0]*cc[0]+t1[1]*cc[1])>=0?t1:t2;if(freeSpot(p.x+sd[0]*st,p.y+sd[1]*st)){ax=sd[0];ay=sd[1]}else{ax=0;ay=0}}mx=ax;my=ay}}
-{const v32=mvIn32(p);if(v32){mx=v32[0];my=v32[1]}}if(mx||my){p.x+=mx*sp*dt;p.y+=my*sp*dt;k17Mv(mx*sp*dt,my*sp*dt);if(p.st==='idle')p.st='move';if(S.lg.storm){p.stm+=dt;if(p.stm>=1.5){p.stm=0;ring(p.x,p.y,70,'#ffe96a',.4);EN.forEach(e=>{if(e.hp>0&&Math.hypot(e.x-p.x,e.y-p.y)<70)hitE(e,.8,'elec',{al:1,dot:1})})}}}
+{const v32=mvIn32(p);if(v32){mx=v32[0];my=v32[1]}}if(mx||my){p.x+=mx*sp*dt;p.y+=my*sp*dt;k17Mv(mx*sp*dt,my*sp*dt);if(p.st==='idle')p.st='move';if(S.lg.storm){p.stm+=dt;if(p.stm>=1.5){p.stm=0;ring(p.x,p.y,70,'#ffe96a',.4);EN.forEach(e=>{if(e.hp>0&&Math.hypot(e.x-p.x,e.y-p.y)<70)hitE(e,.8,mel35(),{al:1,dot:1,tg:mtg35(['nova'])})})}}}
 for(const o of OB){const ox=p.x-o.x,oy=p.y-o.y,od=Math.hypot(ox,oy);if(od<o.r+p.r&&od>0){p.x=o.x+ox/od*(o.r+p.r);p.y=o.y+oy/od*(o.r+p.r)}}
 p.x=clamp(p.x,8,W-8);p.y=clamp(p.y,8,H-8);if(!tg)return;
 const near=EN.filter(e=>e.hp>0&&Math.hypot(e.x-p.x,e.y-p.y)<200).length;
@@ -872,7 +872,7 @@ function step(dt){if(!G||!P.r)return;T+=dt;
 if(P.dead>0){P.dead-=dt;P.stT+=dt;if(P.dead<=0)respawn();return}
 ZS.kt+=dt;if(ZS.kt>=10){ZS.kt=0;if(!ZS.boss)G.kps=G.kps*.8+ZS.kw/10*.2;ZS.kw=0}
 TG1=target();const r=rm();
-if(!ZS.boss){ZS.sp-=dt;const tgt=6+Math.min(4,Math.floor(zL()/12))+r.el;if(ZS.sp<=0&&EN.filter(x=>!x.crys).length<tgt){ZS.sp=1;ZS.n++;spawn(ZS.n%(10-r.el*2)===0)}}
+if(!ZS.boss){ZS.sp-=dt;const tgt=6+Math.min(4,Math.floor(zL()/12))+r.el+spA34();if(ZS.sp<=0&&EN.filter(x=>!x.crys).length<tgt){ZS.sp=1/spM34();ZS.n++;spawn(ZS.n%(10-r.el*2)===0)}}
 pAI(dt);k19Tick(dt);EN.forEach(e=>{if(e.hp>0)eAI(e,dt);if(e.rfL>0){e.rfL-=dt}});EN=EN.filter(e=>e.hp>0);
 for(const p of PR){(p.tr=p.tr||[]).push([p.x,p.y]);if(p.tr.length>7)p.tr.shift();if(p.k!=='arrow'&&G.set.fx<2&&rnd()<.3)fxe(p.x,p.y,p.el,1);p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.o&&p.o.tg&&p.o.tg.includes('wind'))windSw(p.x,p.y,16);p.l-=dt;for(const e of EN){if(e.hp>0&&!p.h.includes(e)&&Math.hypot(e.x-p.x,e.y-p.y)<e.r+5){hitE(e,p.m,p.el,p.o);if(S.ks.q_boom&&e.hp>0&&rnd()<.3*S.ks.q_boom)hitE(e,p.m,p.el,Object.assign({},p.o,{al:1,ex:0}));if(S.lg.o_dawn&&!p.dw&&rnd()<.3)for(let i=0;i<3&&PR.length<150;i++){const a=rnd()*6.283;PR.push({x:e.x,y:e.y,vx:Math.cos(a)*380,vy:Math.sin(a)*380,l:.6,m:p.m*.4,el:'holy',o:Object.assign({},p.o,{ex:0}),pi:0,h:[e],chp:0,k:p.k,dw:1})}if(p.chp>0)chainP(p,e);if(p.pi>0){p.pi--;p.h.push(e);if(S.ks.q_pierce)p.m*=1+.15*S.ks.q_pierce}else p.l=0;break}}}
 PR=PR.filter(p=>p.l>0&&p.x>-20&&p.x<W+20&&p.y>-20&&p.y<H+20);
@@ -1051,7 +1051,7 @@ const cdTxt=n=>{const o=sm(n),t=SK[n].t;if(!o.cd)return'—';return isAtk(t)?`${
 const skTile=n=>{const d=SK[n],c=ELC[d.el||'phys'],lk=d.lv>G.lv,si=G.sk.indexOf(n);return`<button class="it${lk||!wk(n)?' off':''}" style="border-color:${si>=0?'#e88b3a':c+'88'};color:${c}" data-a="skM" data-p='["${n}"]'><span class="ski" style="border-color:${c};color:${c}">${artIc('sk.'+n,TYS[d.t]||'✦',22)}</span><span class="nm">${n}</span><span class="lv">Lv${d.lv}・${TYN[d.t]}</span><span class="bd">${si>=0?(si===4?'光環':'欄'+(si+1)):lk?'🔒':''}</span></button>`};
 R.k=()=>{const names=Object.keys(SK).filter(n=>!KF||KF==='ok'&&wk(n)||SW[n]&&SW[n].includes(KF)||(KF==='any'&&!SW[n])||(KF==='pot'&&SK[n].pot));
 const slotHtml=i=>{const n=G.sk[i];if(!n)return`<div class="card" style="margin:3px 0"><b>${i===4?'光環欄':'技能'+(i+1)}</b>：空　<span class="mu">點選下方技能圖示後選擇「裝到」</span></div>`;const o=sm(n),d=SK[n];
-return`<div class="card" style="margin:3px 0;border-left:3px solid ${ELC[o.el||'phys']}"><div class="pk"><span class="ski" style="border-color:${ELC[o.el||'phys']};color:${ELC[o.el||'phys']}">${TYS[d.t]||'✦'}</span><div style="flex:1"><b>${i===4?'光環':'技能'+(i+1)}：${n}</b>（${d.b[G.br[n]||0][0]}）${wk(n)?'':' <span class="dn">武器不符，未生效</span>'}</div><button data-a="skM" data-p='["${n}"]'>詳情</button><button data-a="clrSk" data-p='[${i}]'>卸下</button></div>${kv([['需要',wReq(n)],['標籤',o.tags.join('、')||'—'],tagFx(o.tags)?['標籤加成',tagFx(o.tags)]:null,['可觸發互動',rxTxt21(o.el||'phys')],(o.tags||[]).includes('風')?['定位',RXT22W]:null,i<4?['實際冷卻',cdTxt(n)]:null])}${i<4?`輔助：${[0,1,2,3,4,5].slice(0,supN()).map(j=>{const sn=(G.sup[i]||[])[j];return supOpen(j)?`<button data-a="supM" data-p='[${i},${j}]'>${sn?sn:'＋輔助'+(j+1)}</button>`:`<button disabled style="opacity:.5">🔒Lv${SUPLV[j]}</button>`}).join('')}`:''}${i===3&&multiOn()?'<div class="dn">博學者：技能 4 停用</div>':''}</div>`};
+return`<div class="card" style="margin:3px 0;border-left:3px solid ${ELC[o.el||'phys']}"><div class="pk"><span class="ski" style="border-color:${ELC[o.el||'phys']};color:${ELC[o.el||'phys']}">${TYS[d.t]||'✦'}</span><div style="flex:1"><b>${i===4?'光環':'技能'+(i+1)}：${n}</b>（${d.b[G.br[n]||0][0]}）${wk(n)?'':' <span class="dn">武器不符，未生效</span>'}</div><button data-a="skM" data-p='["${n}"]'>詳情</button><button data-a="clrSk" data-p='[${i}]'>卸下</button></div>${kv([['需要',wReq(n)],['標籤',o.tags.join('、')||'—'],tagFx(o.tags)?['標籤加成',tagFx(o.tags)]:null,['傳說互動',rxTxt21(o.el||'phys')],(o.tags||[]).includes('風')?['定位',RXT22W]:null,i<4?['實際冷卻',cdTxt(n)]:null])}${i<4?`輔助：${[0,1,2,3,4,5].slice(0,supN()).map(j=>{const sn=(G.sup[i]||[])[j];return supOpen(j)?`<button data-a="supM" data-p='[${i},${j}]'>${sn?sn:'＋輔助'+(j+1)}</button>`:`<button disabled style="opacity:.5">🔒Lv${SUPLV[j]}</button>`}).join('')}`:''}${i===3&&multiOn()?'<div class="dn">博學者：技能 4 停用</div>':''}</div>`};
 $('#v-k').innerHTML=`<div class="card"><h4>技能欄</h4><span class="mu">攻擊技能的冷卻只受攻擊速度影響；增益、護盾、治療、召喚才吃冷卻縮減。每個技能的輔助欄 4 格，於 Lv1/8/20/35 開放${multiOn()?'；博學者：輔助 6 格、技能 4 停用':''}。</span>${[0,1,2,3,4].map(slotHtml).join('')}</div>
 <div class="card"><h4>技能清單 <span class="mu">${names.length} 個｜目前武器：${WTN[curWt()]||'無'}</span></h4><div class="chiprow">${[['','全部'],['ok','目前可用'],['sw','劍'],['ax','斧'],['st','法杖'],['bw','長弓'],['any','不限武器'],['pot','⚗️ 藥劑']].map(([k,t])=>`<button data-a="setKF" data-p='["${k}"]' style="${KF===k?'border-color:#e88b3a;color:#e88b3a':''}">${t}</button>`).join('')}</div><div class="mu">點選圖示查看分支、裝備位置（橘框＝已裝備、灰色＝未解鎖或武器不符）</div><div class="g">${names.map(skTile).join('')}</div></div>`};
 function skM(n){const d=SK[n],lk=d.lv>G.lv,sel=G.br[n]||0,bt=tagsOf(Object.assign({},d,{st:d.st}),d.t),c=ELC[d.el||'phys'];
@@ -1215,7 +1215,7 @@ A('裝備','詞綴階級與區間','詞綴分為 T1–T5，階級越高越稀有
 A('裝備','稀有度與掉落','基礎掉落權重（普通/魔法/稀有/史詩/傳說/終極）：\n• 一般怪（每次擊殺 '+(DT.normal.p*100).toFixed(1)+'% 掉裝）：'+DT.normal.w.join('/')+'\n• 精英（60% 掉裝）：'+DT.elite.w.join('/')+'\n• 首領：'+DT.boss.w.join('/')+'；首次擊敗獲得專屬史詩裝備，再次擊敗有 '+(DT.boss.rep*100).toFixed(0)+'% 機率掉專屬傳說\n• 界主：每次 12～25% 掉該線終極（有保底）\n尋寶加成與詞綴可提高掉落機率。');
 A('裝備','強化、洗鍊、鑄造、合成、融合','• 強化：+1~10，每級裝備基礎數值 +5%；金幣花費隨物品等級提高（×(1 + 物品等級÷20)）\n• 鑄造的金幣花費 ×(1 + 等級÷30)\n• 洗鍊：重新擲出隨機詞綴（可鎖定一條），500 金＋材料\n• 鑄造：消耗已收錄於圖鑑的裝備基底，獲得全新詞綴的該裝備（傳說／終極除外）\n• 合成：以多件低階裝備合成更高稀有度\n• 融合：兩件同欄位裝備，隨機保留詞條與詞綴，需融合精華');
 A('裝備','本地與全域護甲（加法／乘法）','護甲類裝備有「基礎護甲」。隨機詞綴中：\n• 本地+（加法）：直接增加該裝備的基礎護甲\n• 本地×（乘法）：以百分比放大該裝備的基礎護甲\n• 裝備護甲 = (基礎護甲 + 本地加法) × (1 + 本地乘法%)，兩者都只作用在這件裝備上\n• 全域護甲：不屬於本地的「護甲」詞綴與天賦的護甲，直接加到角色總護甲；天賦的「全域護甲%」會放大角色總護甲（含所有裝備）\n• 總護甲 = (等級與屬性基礎 + 所有裝備護甲 + 全域護甲) × (1 + 全域護甲%)');
-A('終局','平行世界','• Lv60 取得終極星圖後，在地圖頁開放 5 條平行世界：灼燒、凜冬、緋月、腐朽、重影，各自沿用一個區域的地形與怪物（Lv60），並加上主題怪物詞綴\n• 每條線有 3 個可選節點，獎勵事先顯示：指定欄位裝備、指定詞綴保底、金幣 ×3、材料 ×2、星燼、寶箱\n• 每 25 次擊殺通過一次節點（會自動重複目前節點；星痕節點只生效一次，通過後變回一般節點），錨定度 +20%；滿 100% 可挑戰「強化」首領\n• 首領給永久烙印：每條線 6 種，數值在範圍內隨機，每條線只保留 1 個，重打可換更好的\n• 每條線綁定終極（灼燒→滅世巨斧、凜冬→終焉之弓、緋月→不朽戰甲、腐朽→元素之心、重影→萬象法杖／萬物之戒），有保底計數：連續 8 次沒掉就必掉（夢蝕每 100 點縮短 2 次，最少 3 次）\n• 星燼 8 個可兌換一件圖鑑中見過的傳說（Lv60）');
+A('終局','平行世界','• Lv60 取得終極星圖後，在地圖頁開放 5 條平行世界：灼燒、凜冬、緋月、腐朽、重影，各自沿用一個區域的地形與怪物（Lv60），並加上主題怪物詞綴\n• 每條線有 3 個可選節點，獎勵事先顯示：指定欄位裝備、指定詞綴保底、金幣 ×3、材料 ×2、星燼、寶箱\n• 通過一次節點要的擊殺數跟著夢蝕變：夢蝕 0 只要 12 次，越高要越多，但怪物生成更快、同時更多（會自動重複目前節點；星痕節點只生效一次，通過後變回一般節點），錨定度 +20%；滿 100% 可挑戰「強化」首領\n• 自動挑戰界主（平行世界詳情可開關，預設開）：錨定度滿就自動開打，輸了 30 秒後再試，連輸 3 次先暫停；夢蝕上不上升照「擊敗首領後夢蝕上升」開關\n• 首領給永久烙印：每條線 6 種，數值在範圍內隨機，每條線只保留 1 個，重打可換更好的\n• 每條線綁定終極（灼燒→滅世巨斧、凜冬→終焉之弓、緋月→不朽戰甲、腐朽→元素之心、重影→萬象法杖／萬物之戒），有保底計數：連續 8 次沒掉就必掉（夢蝕每 100 點縮短 2 次，最少 3 次）\n• 星燼 8 個可兌換一件圖鑑中見過的傳說（Lv60）');
 A('終局','傳說歸屬地與追獵','• 每件傳說都有歸屬地（區域、首領或平行世界）。在歸屬區域掉落權重 ×4（精通 ★1 後 ×5），在其他區域只有 ×0.15；平行世界專屬傳說只在該平行世界掉落\n• 傳說的物品等級 = 掉落地點的等級，需求等級 = 物品等級 − 3；傳說另外帶 2 條隨機詞綴\n• 傳說詞條與固定效果的強度隨物品等級成長：0.6 + 0.4 × 物品等級 ÷ 60（Lv60 為 100%）。第 10 版以後新增的詞條全部套用，較早的詞條只有固定效果套用\n• 開啟終極星圖後所有舊區域都是 Lv60，回到歸屬區域就能刷 60 級的那件傳說\n• 追獵：在圖鑑把一件已發現的傳說設為目標，在它的歸屬地每擊殺 1 隻精英 +1，到 60（精通 ★3 後 45）還沒掉就必掉');
 A('終局','混沌遺物','• 開啟終極星圖或在平行世界中，傳說掉落有 20% 變成混沌遺物（混沌裂隙星痕中 50%），物品等級 60\n• 組成：4 條超越階隨機詞綴（T1 的 0.5～1.3 倍）＋1 條混沌核心＋2 條專精詞綴（穿上即生效，不佔專精點）\n• 混沌核心：三重共鳴（詞綴 ×3）、雙生（8 條詞綴各 ×1.5）、專精溢流（5 條專精詞綴＋6 條隨機詞綴 ×1.3）、傳奇寄生（3 條傳說詞條，詞綴 ×1.3）、極端（1 條詞綴 ×8）、鏡像（複製身上詞綴最多的另一件裝備，×2）、不穩定（詞綴 ×2，每 30 秒重擲專精詞綴）\n• 最多同時裝備 2 件。分解得星燼 5 個；混沌穩定（10 碎片，鎖 1 條重擲其餘）、專精重鑄（15 碎片，重擲 1 條專精詞綴）；每件有 10 點打造錨定度，用完就不能再改，但不會毀裝。混沌核心不能重擲');
 A('終局','星痕','• 平行世界每個可選節點有 25% 帶星痕：難度與夢蝕不變，只換獎勵\n• 專精試煉：怪物生命 +15%，通過得星燼 1 個（6／12／24 個依序換永久專精點 +1，最多 +3）\n• 殘影首領：通過時改為挑戰一個舊區域首領（Lv60＋目前夢蝕），必掉該首領的專屬武器或防具（Lv60）\n• 混沌裂隙：怪物多帶 1 個隨機詞綴，傳說掉落權重 ×1.5\n• 追獵令：追獵目標在本節點的權重 ×10，通過時追獵計數 +20');
@@ -1250,7 +1250,7 @@ A('通貨','通貨與材料','金幣、8 種區域材料、融合精華。可在
 A('操作','戰鬥與自動化','角色自動鎖定目標、施放技能、拾取、升級。空白鍵／翻滾鈕可手動翻滾。速度 1–3×。離線時會結算離線收益。');
 A('天賦','天賦樹','共 '+CLU.length+' 個天賦群（'+CLU.map(a=>a[0]).join('、')+'）。群內過路節點效果通用化，末梢有 4 個多樣分支（例：閃電群末梢可選 閃電傷害＋攻速／暴擊率／暴擊幸運／魔力恢復），並刻意與專精的效果不重複。天賦群依屬性方位排列（上＝智力、右下＝敏捷、左下＝力量），路上穿插屬性點，中圈的屬性環可橫向走到相鄰群。每級 +1 天賦點，每 5 級再 +1。\n關鍵點：\n'+TN.filter(n=>n.ks).map(n=>'• '+n.name+'：'+n.d).join('\n'));
 return gl21(L)}
-R.g=()=>{$('#v-g').innerHTML=`<div class="card"><h4>遊戲辭典</h4><input data-in="glS" placeholder="搜尋：傷害、暴擊、引爆、火球術…" value="${GLq.replace(/"/g,'')}" style="min-height:44px;width:100%;background:#1b1612;color:inherit;border:1px solid #5a4a38;border-radius:6px;padding:0 10px"><div class="mu" id="glC"></div></div><div id="glL"></div>`;glR()};
+R.g=()=>{$('#v-g').innerHTML=`<div class="card"><h4>遊戲辭典</h4><input data-in="glS" placeholder="搜尋：傷害、暴擊、傳說互動、火球術…" value="${GLq.replace(/"/g,'')}" style="min-height:44px;width:100%;background:#1b1612;color:inherit;border:1px solid #5a4a38;border-radius:6px;padding:0 10px"><div class="mu" id="glC"></div></div><div id="glL"></div>`;glR()};
 function glS(v){GLq=v;glR()}
 function glR(){if(!GL)GL=buildGL();const q=GLq.trim().toLowerCase(),l=GL.filter(e=>!q||(e[0]+e[1]+e[2]).toLowerCase().includes(q)),cats=[...new Set(l.map(e=>e[0]))],lim=q?200:400;$('#glC').textContent='符合 '+l.length+' 則'+(q?'':'（輸入關鍵字搜尋，或展開分類瀏覽）');$('#glL').innerHTML=cats.map(c=>{const it=l.filter(e=>e[0]===c);return`<details class="card" ${q||c==='傷害'?'open':''}><summary style="min-height:44px;padding:10px 0"><b>${c}</b> <span class="mu">${it.length}</span></summary>${it.slice(0,lim).map(e=>`<details class="gl" ${q?'open':''}><summary><b>${e[1]}</b></summary><div class="mu" style="font-size:13px;color:#cbbfae">${glFmt(e[2])}</div></details>`).join('')}</details>`}).join('')||'<p class="mu">找不到符合的內容</p>'}
 
@@ -1261,7 +1261,7 @@ let uT=0;let AT=0;function upd(){const p=P;try{upTick();navBadge();mat21();emb21
 const t=TG1;$('#tg').innerHTML=t?`目標：${t.boss?'<b style="color:#e45a5a">首領</b> ':t.el?'<b style="color:#e7bd4b">精英['+t.af.join('·')+']</b> ':''}${t.n} Lv${t.L}　${Math.ceil(t.hp)}/${Math.ceil(t.mh)}`+k20Tg(t):'尋找目標…';
 const bo=ZS.boss;$('#bb').style.width=bo?bo.hp/bo.mh*100+'%':'0';
 [0,1,2,3].forEach(i=>{const n=G.sk[i],e=$('#c'+i);if(e&&n)e.textContent=!wk(n)?'武器不符':p.chn&&p.chn.n===n?'引導中':p.cd[n]>0?p.cd[n].toFixed(1)+'s':'就緒'});const dg=$('#dgt');if(dg)dg.textContent=p.dcd>0?p.dcd.toFixed(1)+'s':'就緒';const av=$('#avb');if(av)av.textContent='自動翻滾：'+(G.set.av?'開':'關');const ea=$('#ca');if(ea){const gh=goal21();if(ea._g!==gh){ea.innerHTML=gh;ea._g=gh}}
-$('#st').textContent=`📊 DPS ${fmtN(dps())}｜擊殺 ${fmtN(G.kills)}｜本區 ${fmtN(ZS.kills)}｜金 ${fmtN(G.gold)}｜${MATN[0]} ${fmtN(G.mat[0])}`+(tlOn()?`｜${TLN[G.tl.cur].n} 夢蝕 ${tlC()}｜節點 ${G.tl.nk}/${TLK}｜錨定 ${G.tl.st[G.tl.cur]}%`:'')+(G.zmk&&curMk2()?`｜★星痕：${mkName(G.zmk.mk)} 剩 ${Math.ceil(G.zmk.until-T)} 秒`:'');$('#bbtn').style.opacity=(tlOn()?G.tl.st[G.tl.cur]<100:(G.zone<7&&ZS.kills<20&&!G.bossK[G.zone]))?.5:1;
+$('#st').textContent=`📊 DPS ${fmtN(dps())}｜擊殺 ${fmtN(G.kills)}｜本區 ${fmtN(ZS.kills)}｜金 ${fmtN(G.gold)}｜${MATN[0]} ${fmtN(G.mat[0])}`+(tlOn()?`｜${TLN[G.tl.cur].n} 夢蝕 ${tlC()}｜節點 ${G.tl.nk}/${tlk34()}｜錨定 ${G.tl.st[G.tl.cur]}%`:'')+(G.zmk&&curMk2()?`｜★星痕：${mkName(G.zmk.mk)} 剩 ${Math.ceil(G.zmk.until-T)} 秒`:'');$('#bbtn').style.opacity=(tlOn()?G.tl.st[G.tl.cur]<100:(G.zone<7&&ZS.kills<20&&!G.bossK[G.zone]))?.5:1;
 const h1='戰利品：'+(ldg.join(' ')||'—'),h2=LOG.slice(0,8).map(l=>`<div style="color:${l.c}">${l.t}</div>`).join('');if(upd.a!==h1){upd.a=h1;$('#lt').innerHTML=h1}if(upd.b!==h2){upd.b=h2;$('#lg').innerHTML=h2}}
 
 const TOTP=()=>G.lv+Math.floor(G.lv/5)+(G.xtp||0)+(G.star?cstPts():0),tpts=()=>TOTP()-TN.reduce((a,n)=>a+(G.tal[n.id]?n.cost:0),0),TBY={};TN.forEach(n=>TBY[n.id]=n);let TV={x:180,y:215,k:.34,mv:0};
@@ -1287,9 +1287,9 @@ function tnode(id){if(TV.mv>8)return;const n=TBY[id],e=tcan(n);modal(`<h3 style=
 function tlearn(id){const n=TBY[id];if(tcan(n))return;G.tal[id]=1;calc();cm();R.t()}
 function talReset(){if(G.gold<200*G.lv){tip('需要 '+200*G.lv+' 金幣');return}G.gold-=200*G.lv;G.tal={};calc();R.t()}
 const baseName=b=>BN[b.z]+KT[kind(b)],pct=x=>(x*100).toFixed(x<.01?3:2)+'%',sumw=w=>w.reduce((a,x)=>a+x,0);
-function dropInfo(b){const o=[];if(b.ex){const n=EQ.filter(x=>x.ex&&x.z===b.z&&x.rar===b.rar).length;o.push(b.rar===3?`${ZN[b.z][0]}首領「${B[b.z][0]}」：首次擊敗必得一件專屬史詩（${n} 件中隨機，每件 ${pct(1/n)}）`:`${ZN[b.z][0]}首領「${B[b.z][0]}」：重複擊敗時 ${pct(DT.boss.rep)} 掉專屬傳說（${n} 件中隨機，每件約 ${pct(DT.boss.rep/n)}）`);return o}
+function dropInfo(b){const o=[];if(b.ex){const n=EQ.filter(x=>x.ex&&x.z===b.z&&x.rar===b.rar&&!x.cut35).length;o.push(b.rar===3?`${ZN[b.z][0]}首領「${B[b.z][0]}」：首次擊敗必得一件專屬史詩（${n} 件中隨機，每件 ${pct(1/n)}）`:`${ZN[b.z][0]}首領「${B[b.z][0]}」：重複擊敗時 ${pct(DT.boss.rep)} 掉專屬傳說（${n} 件中隨機，每件約 ${pct(DT.boss.rep/n)}）`);return o}
 if(b.rar===4){o.push('歸屬：'+homeN(b)+(typeof b.home==='number'?'（在歸屬區域掉落權重 ×'+homeMul(b.home)+'，其他區域 ×0.15）':'（只在該平行世界掉落）'));o.push('物品等級 = 掉落地點的等級（上限 60）；需求等級 = 物品等級 − 3；開啟終極星圖後回到歸屬區域即可刷到 60 級');return o}
-if(b.rar===5){const n=EQ.filter(x=>x.rar===5).length;o.push(`界膜之頂首領：每次擊敗 ${pct(DT.rift.myth)} 掉落終極（${n} 件中隨機，每件約 ${pct(DT.rift.myth/n)}）`);return o}
+if(b.rar===5){const n=EQ.filter(x=>x.rar===5&&!x.cut35).length;o.push(`界膜之頂首領：每次擊敗 ${pct(DT.rift.myth)} 掉落終極（${n} 件中隨機，每件約 ${pct(DT.rift.myth/n)}）`);return o}
 for(let z=0;z<8;z++){const p=poolFor(b.rar,z);if(!p.includes(b))continue;const l=[],r=b.rar,pc=(w,k)=>w[r]>0?k*w[r]/sumw(w)/p.length:0,a=pc(DT.normal.w,DT.normal.p),e=pc(DT.elite.w,1),bs=pc(z<7?DT.boss.w:DT.rift.w,1);if(a)l.push('普通怪 '+pct(a));if(e)l.push('精英 '+pct(e));if(bs)l.push((z<7?'首領 ':'裂界首領 ')+pct(bs));if(l.length)o.push(`${ZN[z][0]}：${l.join('｜')}（每次擊殺）`)}
 if(!o.length)o.push('無法直接掉落，請用鑄造或合成取得');return o}
 const FC=b=>({gold:Math.round([300,600,1500,4000][b.rar]*(1+b.lv/30)),mat:[5,10,25,60][b.rar],mz:b.ex?b.z:matZ(b.lv),ess:[0,0,0,1][b.rar]});
@@ -1300,10 +1300,10 @@ ${f?`<div class="card"><b>基礎</b>${kv(Object.keys(b.b).map(k=>[scp(k,b.s)+s_(
 ${can?`<div class="card"><b>鑄造</b>（獲得全新詞綴的此裝備）<br>${c.gold} 金（持有 ${G.gold}）＋ ${MATN[c.mz]} ×${c.mat}（持有 ${G.mat[c.mz]}）${c.ess?`＋ 融合精華 ×${c.ess}（持有 ${G.ess}）`:''}<br><button data-a="forge" data-p='[${i}]'>鑄造</button></div>`:f?'<div class="mu">傳說與終極不能鑄造，只能掉落或以融合取得詞條。</div>':''}`)}
 function forge(i){const b=EQ[i],c=FC(b);if(!G.codex[i]||b.rar>3)return;if(G.gold<c.gold||G.mat[c.mz]<c.mat||G.ess<c.ess){tip('材料、金幣或融合精華不足');return}G.gold-=c.gold;G.mat[c.mz]-=c.mat;G.ess-=c.ess;addItem(genItem(i));cm();tip('已鑄造：'+b.n)}
 const CF={s:-1,k:'',r:-1,t:1,z:-1};
-function cgrid(){const l=EQ.map((b,i)=>[b,i]).filter(([b,i])=>(CF.s<0||b.s===CF.s)&&(!CF.k||kind(b)===CF.k)&&(CF.r<0||b.rar===CF.r)&&(CF.t===0||(CF.t===1)===!!G.codex[i])&&(CF.z<0||(b.ex?b.z===CF.z&&CF.z<7:b.rar===5?CF.z===7:poolFor(b.rar,CF.z).includes(b))));
+function cgrid(){const l=EQ.map((b,i)=>[b,i]).filter(([b,i])=>!b.cut35&&(CF.s<0||b.s===CF.s)&&(!CF.k||kind(b)===CF.k)&&(CF.r<0||b.rar===CF.r)&&(CF.t===0||(CF.t===1)===!!G.codex[i])&&(CF.z<0||(b.ex?b.z===CF.z&&CF.z<7:b.rar===5?CF.z===7:poolFor(b.rar,CF.z).includes(b))));
 $('#cg').innerHTML=`<div class="mu">符合 ${l.length} 件｜點選圖示查看</div><div class="g">${l.map(([b,i])=>{const f=G.codex[i];return`<button class="it${f?'':' off'}" style="border-color:${f?rc31(b):'#3d352c'};color:${f?rc31(b):'#6a5e50'}" data-a="cxM" data-p='[${i}]'>${f?icon(b,40):'<span class="ski" style="border-color:#3d352c">？</span>'}<span class="nm">${f?rm31(b)+b.n:'？？？'}</span><span class="lv">Lv${b.lv}</span></button>`}).join('')}</div>`}
-R.d=()=>{const op=(a,v)=>a.map(([x,t])=>`<option value="${x}" ${v==x?'selected':''}>${t}</option>`).join(''),got=Object.keys(G.codex).length;
-$('#v-d').innerHTML=`<div class="card"><h4>裝備圖鑑 ${got} / ${EQ.length}</h4><span class="mu">獲得過的裝備會永久記錄。點選查看基底、效果、掉落地點與機率，並可鑄造已發現的普通至史詩裝備。</span><br>${CF.t===1?`<span class="mu">預設只顯示已發現；尚有 ${EQ.length-got} 件未發現（可在下方切換「全部」或「未發現」）</span><br>`:''}${RAR.map((r,i)=>`<span style="color:${RC[i]}">${RM[i]}${Object.keys(G.codex).filter(k=>EQ[k].rar===i).length}/${EQ.filter(b=>b.rar===i).length}</span>`).join('　')}</div>
+R.d=()=>{const op=(a,v)=>a.map(([x,t])=>`<option value="${x}" ${v==x?'selected':''}>${t}</option>`).join(''),got=Object.keys(G.codex).filter(k=>EQ[k]&&!EQ[k].cut35).length;
+$('#v-d').innerHTML=`<div class="card"><h4>裝備圖鑑 ${got} / ${EQ.filter(b=>!b.cut35).length}</h4><span class="mu">獲得過的裝備會永久記錄。點選查看基底、效果、掉落地點與機率，並可鑄造已發現的普通至史詩裝備。</span><br>${CF.t===1?`<span class="mu">預設只顯示已發現；尚有 ${EQ.filter(b=>!b.cut35).length-got} 件未發現（可在下方切換「全部」或「未發現」）</span><br>`:''}${RAR.map((r,i)=>`<span style="color:${RC[i]}">${RM[i]}${Object.keys(G.codex).filter(k=>EQ[k]&&EQ[k].rar===i&&!EQ[k].cut35).length}/${EQ.filter(b=>b.rar===i&&!b.cut35).length}</span>`).join('　')}</div>
 <div><select data-ch="setCF" data-p='["s"]'><option value="-1">全部欄位</option>${SL.map((x,i)=>`<option value="${i}" ${CF.s===i?'selected':''}>${x}</option>`).join('')}</select><select data-ch="setCF" data-p='["k"]'>${op([['','全部種類'],...Object.keys(KT).filter(k=>k!=='s11').map(k=>[k,KT[k]])],CF.k)}</select><select data-ch="setCF" data-p='["r"]'><option value="-1">全部稀有度</option>${RAR.map((x,i)=>`<option value="${i}" ${CF.r===i?'selected':''}>${x}</option>`).join('')}</select><select data-ch="setCF" data-p='["t"]'>${op([[0,'全部'],[1,'已發現'],[2,'未發現']],CF.t)}</select><select data-ch="setCF" data-p='["z"]'><option value="-1">全部掉落區域</option>${ZN.map((z,i)=>`<option value="${i}" ${CF.z===i?'selected':''}>${z[0]}</option>`).join('')}</select></div><div id="cg"></div>`;cgrid()};
 function setCF(k,v){CF[k]=k==='k'?v:+v;cgrid()}
 const CB={r:0,s:-1};let FA=0,FB=0;const scl=i=>i.s>=10?10:i.s,shf=a=>a.map(x=>[rnd(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
@@ -1384,7 +1384,7 @@ function tlReward(o){const c=tlC(),L=60,z=G.zone;
  else if(o.t==='mat'){G.mat[z]+=10;logm('節點獎勵：'+MATN[z]+' ×10','#e7bd4b')}
  else if(o.t==='shard'){const n=c>=50?2:1;G.tl.sh+=n;logm('節點獎勵：星燼 ×'+n+'（持有 '+G.tl.sh+'）','#e7bd4b')}
  else if(o.t==='chest'){for(let i=0;i<2;i++)dropGear([0,0,40,40+c/4,20+c/6,0],1);logm('節點獎勵：寶箱 ×2','#e7bd4b')}}
-function tlKill(e){const t=G.tl,l=t.cur;if(e.boss)return;t.nk++;if(t.nk>=TLK){t.nk=0;const was=t.st[l];t.st[l]=Math.min(100,t.st[l]+20);tlReward(t.node[l]);mkReward(t.node[l]);if(t.node[l].mk==='echo'&&!ZS.boss)setTimeout(echoStart,0);t.off[l]=tlOffers();ban('通過節點：'+tlNodeTxt(t.node[l]),TLN[l].c);if(t.node[l].mk){delete t.node[l].mk;delete t.node[l].el;delete t.mra;calc()}if(was<100&&t.st[l]>=100){logm(TLN[l].n+' 錨定度已滿，可以挑戰界主','#e7bd4b');ban('錨定度已滿：可挑戰首領','#e7bd4b')}}}
+function tlKill(e){const t=G.tl,l=t.cur;if(e.boss)return;t.nk++;if(t.nk>=tlk34()){t.nk=0;const was=t.st[l];t.st[l]=Math.min(100,t.st[l]+20);tlReward(t.node[l]);mkReward(t.node[l]);if(t.node[l].mk==='echo'&&!ZS.boss)setTimeout(echoStart,0);t.off[l]=tlOffers();ban('通過節點：'+tlNodeTxt(t.node[l]),TLN[l].c);if(t.node[l].mk){delete t.node[l].mk;delete t.node[l].el;delete t.mra;calc()}if(was<100&&t.st[l]>=100){logm(TLN[l].n+' 錨定度已滿，可以挑戰界主','#e7bd4b');ban('錨定度已滿：可挑戰首領','#e7bd4b')}}}
 function tlBossWin(e){const t=G.tl,l=t.cur,c=t.c[l];G.st.tlb++;if(t.anc)t.anc[l]=0;G.ess+=3;t.kc[l]++;t.st[l]=0;dropGear(DT.rift.w,1);dropGear(DT.rift.w,1);
  t.pity[l]++;const my=TLN[l].my.map(MYI).filter(i=>i>=0);if(my.length&&(rnd()<Math.min(.15,.07+c/800)||t.pity[l]>=tlPityN(l))){const it=genItem(pick(my));cx23(it,.15);addItem(it);t.pity[l]=0;logm('界主掉落終極：'+EQ[it.id].n,'#ff5ad0');ban('終極掉落：'+EQ[it.id].n,'#ff5ad0')}
  const pl=TLN[l].bl,bi=ri(0,pl.length-1),p=pl[bi],big=c>=100,v0=p[1]+rnd()*(p[2]-p[1]),v=(p[0]==='mcnt'?Math.round(v0):+(v0*(big?1.5:1)).toFixed(p[1]>=1?0:3)),nb=[bi,v,big?1:0];
@@ -1399,7 +1399,7 @@ function tlM(l){const t=G.tl,d=TLN[l],b=B[d.z],my=d.my.join('、'),on=t.cur===l;
 modal(`<h3 style="margin:0;color:${d.c}">${d.n}</h3><div class="mu">${d.d}｜來源：${ZN[d.z][0]}（Lv60）</div>
 <div class="card">${kv([['夢蝕',`${t.c[l]}（怪物生命與攻擊 +${t.c[l]*2}%，稀有度與金幣提高）`],['錨定度',`${t.st[l]}%（每通過一個節點 +20%，滿 100% 可挑戰首領）`],['首領',`強化・${b[0]}`],['可掉終極',`${my}（保底 ${t.pity[l]}/${tlPityN(l)}）`],['目前烙印',tlBlessTxt(l,t.bl[l])],['已擊敗首領',t.kc[l]+' 次'],['本輪倒數',cdTxt29(l)],['最快擊敗',G.tl.fs29&&G.tl.fs29[l]?cdFmt29(G.tl.fs29[l]):'—'],['最高夢蝕',(G.tl.hi29&&G.tl.hi29[l])||t.c[l]]])}
 <button data-a="tlTogC" data-p='[${l}]'>${t.cu[l]?'擊敗首領後夢蝕上升，越快漲越多（點擊改為不增加）':'擊敗首領後夢蝕不變（點擊改為增加）'}</button></div>
-<div class="card"><b>目前節點：${tlNodeTxt(t.node[l])}</b><div class="mu">${tlNodeDesc(t.node[l])}｜每 ${TLK} 次擊殺通過一次，會自動重複目前節點（星痕只生效一次）${on?`｜進度 ${t.nk}/${TLK}`:''}</div>
+<div class="card"><b>目前節點：${tlNodeTxt(t.node[l])}</b><div class="mu">${tlNodeDesc(t.node[l])}｜每 ${tlk34()} 次擊殺通過一次（夢蝕越高要越多，怪物也生得越快），會自動重複目前節點（星痕只生效一次）${on?`｜進度 ${t.nk}/${tlk34()}`:''}</div>
 <b>下一批可選節點</b>（獎勵事先顯示，點擊即換）<div class="chiprow">${t.off[l].map((o,i)=>`<button data-a="tlPick" data-p='[${l},${i}]' title="${tlNodeDesc(o)}">${tlNodeTxt(o)}</button>`).join('')}</div></div>
 <div class="card"><b>烙印池</b>（擊敗首領隨機獲得 1 種，數值在範圍內隨機；夢蝕 100 以上為大烙印 ×1.5）${ul(d.bl.map(p=>`${KN[p[0]]} +${fmt(p[0],p[1])}～${fmt(p[0],p[2])}`))}</div>
 ${on?`<button data-a="tlLeave">離開平行世界</button>`:`<button data-a="tlGo" data-p='[${l}]'>進入平行世界</button>`}<button data-a="tlShopM">兌換傳說（碎片 ${t.sh}）</button>${t.bl[l]?`<button data-a="forgeBless" data-p='[${l}]'>重鑄烙印數值（2 星燼｜持有 ${G.tl.sh}）</button>`:''}`,'tl')}
@@ -1460,13 +1460,13 @@ function echoWin(e){const zb=e.echo,p=EQ.map((b,i)=>[b,i]).filter(([b])=>b.ex&&b
 /* 新傳說的持續效果 */
 const PC2=[],CRK=[],RPQ=[];
 function v12Tick(dt){v15Tick(dt);v16Tick(dt);const L=S.lg;if(!L)return;cxTick();thiefTick(dt);const zm0=curMk();zmkTick(dt);if(curMk()!==zm0)calc();const mv=Math.hypot(P.x-(P.lx||P.x),P.y-(P.ly||P.y));P.lx=P.x;P.ly=P.y;P.still=mv<.5?(P.still||0)+dt:0;
- if(L.o_trail&&mv>.5){P.trT=(P.trT||0)+dt;if(P.trT>=.5){P.trT=0;EN.forEach(q=>{if(q.hp>0&&Math.hypot(q.x-P.x,q.y-P.y)<55)hitE(q,.2*L.o_trail,'fire',{al:1,dot:1,nore:1,noap:1,noex:1})});pt(P.x,P.y,'#ff7a2a',3)}}
+ if(L.o_trail&&mv>.5){P.trT=(P.trT||0)+dt;if(P.trT>=.5){P.trT=0;EN.forEach(q=>{if(q.hp>0&&Math.hypot(q.x-P.x,q.y-P.y)<55)hitE(q,.2*L.o_trail,mel35(),{al:1,dot:1,nore:1,noap:1,noex:1,tg:mtg35(['ground'])})});pt(P.x,P.y,'#ff7a2a',3)}}
  if(L.o_pool&&P.hp>S.hp*.9&&P.dead<=0)P.hp-=S.hp*.02*dt;
- if(L.o_magnet){P.mgT=(P.mgT||0)+dt;if(P.mgT>=3){P.mgT=0;const tg=TG1&&TG1.hp>0?TG1:EN.find(q=>q.hp>0);if(tg){const n=tg.shk>0?2:1;for(let i=0;i<n;i++)hitE(tg,1.8*L.o_magnet,'elec',{al:1,noex:1});ring(tg.x,tg.y,30,ELC.elec,.4)}}}
+ if(L.o_magnet){P.mgT=(P.mgT||0)+dt;if(P.mgT>=3){P.mgT=0;const tg=TG1&&TG1.hp>0?TG1:EN.find(q=>q.hp>0);if(tg){const n=tg.shk>0?2:1;for(let i=0;i<n;i++)hitE(tg,1.8*L.o_magnet,mel35(),{al:1,noex:1,tg:mtg35([])});ring(tg.x,tg.y,30,ELC.elec,.4)}}}
  if(L.o_mark){P.mkT=(P.mkT||0)-dt;if(P.mkT<=0||!EN.some(q=>q.hp>0&&q.mk)){const c=EN.filter(q=>q.hp>0);if(c.length){EN.forEach(q=>q.mk=0);pick(c).mk=1}P.mkT=8}}
  if(L.o_host){P.hoT=(P.hoT||0)+dt;if(P.hoT>=5){P.hoT=0;if(AL.filter(a=>a.ho).length<3)AL.push({x:P.x+ri(-20,20),y:P.y+ri(-20,20),t:30,at:0,hp:1,mm:.5,ho:1})}}
  if(L.o_brood)AL.forEach(a=>{if(!a.sm&&!a.bd&&a.t<=dt*2){a.bd=1;for(let i=0;i<2;i++)AL.push({x:a.x+ri(-15,15),y:a.y+ri(-15,15),t:6,at:0,hp:1,mm:.3,sm:1})}});
- if(L.o_dragon){P.drT=(P.drT||0)+dt;if(P.drT>=10){const tg=TG1&&TG1.hp>0?TG1:EN.find(q=>q.hp>0);if(tg){P.drT=0;boom(tg.x,tg.y,100,3*L.o_dragon,'fire','龍息')}}}
+ if(L.o_dragon){P.drT=(P.drT||0)+dt;if(P.drT>=10){const tg=TG1&&TG1.hp>0?TG1:EN.find(q=>q.hp>0);if(tg){P.drT=0;boom(tg.x,tg.y,100,3*L.o_dragon,mel35(),'龍息',mtg35(['area']))}}}
  if(L.o_seer&&T>=(P.seerT||0)&&!P.seerR){P.seerR=1}
  for(const c of PC2){c.t-=dt;c.tk-=dt;if(c.tk<=0){c.tk=1;EN.forEach(q=>{if(q.hp>0&&Math.hypot(q.x-c.x,q.y-c.y)<70){hitE(q,.3,'corr',{al:1,dot:1,nore:1,noap:1,noex:1});applyS(q,'corr',1,{})}});pt(c.x,c.y,ELC.corr,4)}}
  for(const c of CRK){c.t-=dt;c.tk-=dt;if(c.tk<=0){c.tk=.5;EN.forEach(q=>{if(q.hp>0&&Math.hypot(q.x-c.x,q.y-c.y)<60)hitE(q,.3,'dark',{al:1,dot:1,nore:1,noap:1,noex:1})});pt(c.x,c.y,ELC.dark,4)}}
@@ -1965,7 +1965,7 @@ for(let i=0;i<n&&PT.length<360;i++){const a=i/n*6.283+rnd()*.3,sp=60+rnd()*140,c
 for(let i=0;i<(G.set.fx===1?3:8)&&PT.length<360;i++){const a=rnd()*6.283;PT.push({x:x+Math.cos(a)*r*.5,y:y+Math.sin(a)*r*.5,vx:-Math.cos(a)*40,vy:-Math.sin(a)*40-20,l:.9,t0:.9,c:'#ffffff',ty:'c',g:0,s:1.6,add:1})}
 FXR.push({x,y,r:r*1.15,c:c2,l:.4,t:.4});lightAdd(x,y,Math.max(70,r*1.6),c1,.45);lightAdd(x,y,Math.max(50,r),c2,.3)}
 function fxArc(x,y,a0,r,el){if(G.set.fx>=2)return;const c=ELC[el]||'#fff';for(let i=0;i<14&&PT.length<360;i++){const a=a0+(rnd()-.5)*1.2,sp=120+rnd()*120;PT.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:.45,t0:.45,c,ty:'l',g:0,s:2,add:1})}lightAdd(x+Math.cos(a0)*r*.5,y+Math.sin(a0)*r*.5,r,c,.3)}
-function boom(x,y,r,m,el,txt){ring(x,y,r,ELC[el],.45);ring(x,y,r*.6,'#fff',.3);fxe(x,y,el,16);ft(x,y-24,txt,ELC[el],true);SHK=Math.max(SHK,.12);if(txt&&RXC[txt])rxFx(x,y,r,el,RXC[txt]);else lightAdd(x,y,r*1.3,ELC[el]||'#fff',.3);EN.forEach(q=>{if(q.hp>0&&Math.hypot(q.x-x,q.y-y)<r)hitE(q,m,el,{al:1,dot:1,noex:1,nore:1,noap:1,xp:1})})}
+function boom(x,y,r,m,el,txt,tg5){ring(x,y,r,ELC[el],.45);ring(x,y,r*.6,'#fff',.3);fxe(x,y,el,16);ft(x,y-24,txt,ELC[el],true);SHK=Math.max(SHK,.12);if(txt&&RXC[txt])rxFx(x,y,r,el,RXC[txt]);else lightAdd(x,y,r*1.3,ELC[el]||'#fff',.3);EN.forEach(q=>{if(q.hp>0&&Math.hypot(q.x-x,q.y-y)<r)hitE(q,m,el,{al:1,dot:1,noex:1,nore:1,noap:1,xp:1,tg:tg5})})}
 function k18Light(){if(G.set.fx>=2)return;cx.save();cx.globalCompositeOperation='lighter';
 for(const l of LIG){const a=Math.max(0,l.t/l.t0);cx.globalAlpha=.6*a;const z=l.r*2*(1.25-.35*a);cx.drawImage(glowSpr(l.c),l.x-z/2,l.y-z/2,z,z)}
 if(G.set.fx<1){EN.forEach(e=>{if(e.hp>0){if(e.bn&&e.bn.t>0){cx.globalAlpha=.22+.06*Math.sin(T*9+e.x);cx.drawImage(glowSpr('#ff7a2a'),e.x-32,e.y-32,64,64)}else if(e.shk>0){cx.globalAlpha=.16;cx.drawImage(glowSpr('#ffe96a'),e.x-26,e.y-26,52,52)}else if(e.fz>0){cx.globalAlpha=.18;cx.drawImage(glowSpr('#cdeeff'),e.x-26,e.y-26,52,52)}}});
@@ -2440,7 +2440,7 @@ function altTxt(){return''}
 /* --- 開放說明卡排隊：一次一張，關掉才顯示下一張 --- */
 function ul21Tick(){if(!G)return;G.ul21=G.ul21||{};const k=Object.keys(UL21).find(k=>!G.ul21[k]&&G.lv>=UL21[k][0]);if(!k)return;const md=document.querySelector('#md .mod');if(md&&md.dataset)return;G.ul21[k]=1;const u=UL21[k];modal(`<h3 style="margin:0">🔓 開放：${u[1]}</h3><p>${u[2]}</p><button data-a="menuGo" data-p='["${k}"]'>前往${u[1]}</button>`)}
 /* --- 下一步：30 級後加入招牌玩法教學 --- */
-const goal210=goal21;goal21=function(){try{if(G.lv>=30&&!G.st.tut22&&!tlOn()&&!(ul21ok('t')&&tpts()>0)&&!(ul21ok('e')&&specPts()>bpUsed32()))return`<div class="goal21">🎯 招牌玩法：<b>丟藥劑 → 用風系技能把地面吹大 → 用能互動的元素引爆（0/1）</b> <button data-a="go" data-p='["k"]' style="padding:2px 10px;min-height:30px">技能</button></div>`}catch(x){}return goal210()};
+const goal210=goal21;goal21=function(){try{if(G.lv>=30&&!G.st.tut22&&!tlOn()&&!(ul21ok('t')&&tpts()>0)&&!(ul21ok('e')&&specPts()>bpUsed32()))return`<div class="goal21">🎯 招牌玩法：<b>丟藥劑 → 用風系技能把地面吹大 → 用落點或新星技能引爆（0/1）</b> <button data-a="go" data-p='["k"]' style="padding:2px 10px;min-height:30px">技能</button></div>`}catch(x){}return goal210()};
 /* --- 技能卡：風系定位 --- */
 const RXT22W='單體較弱，用來擴大地面與散播異常（命中讓異常 +1 秒並吹給周圍敵人）';
 /* --- 辭典瘦身：資料清單改到各頁查看 --- */
@@ -2576,7 +2576,7 @@ function gmDrill(u,ok){const it=byU(u);if(!it)return;soFix23(it);const b=EQ[it.i
  if(G.gold<f){tip('金幣不足（需要 '+f+'）');return}G.gold-=f;const old=it.so.filter(Boolean),n=soRoll23(b)+(b.mods&&b.mods.includes('y_fate')?1:0);it.so=Array(n).fill(null);old.forEach((x,i)=>{if(i<n)it.so[i]=x;else gmAdd23(x[0],x[1])});calc();cm();R.cur();logm(EQ[it.id].n+' 重新打孔：'+n+' 孔','#e7bd4b')}
 function soHtml23(it,btn){soFix23(it);const b=EQ[it.id];return it.so.map((x,i)=>{if(!x)return btn?`<button class="so23" data-a="gmPick" data-p='[${it.u},${i}]'>＋ 空孔</button>`:'<span class="so23 mu">◇</span>';const[k,v]=gmSt23(b.s,x[0],x[1]);return btn?`<span class="so23w"><button class="so23" data-a="gmPick" data-p='[${it.u},${i}]' style="border-color:${GM23[x[0]][1]}"><span style="color:${GM23[x[0]][1]}">${artIc('gem.'+x[0]+'.'+x[1],'◆',16)}</span> ${gmN23(x[0],x[1])}<br><span class="mu">${KN[k]} +${fmt(k,v)}</span></button><button class="so23x" data-a="gmOut" data-p='[${it.u},${i}]' title="取下（${gmFee23(it)} 金幣）">✕</button></span>`:`<span class="so23" style="color:${GM23[x[0]][1]}">${artIc('gem.'+x[0]+'.'+x[1],'◆',16)}</span>`}).join('')}
 function resTxt23(){const r=gmRes23(),a=[];for(const k of GMK23){const c=r.cnt[k]||0;if(!c)continue;const l=r.lv[k];a.push(`<span style="color:${GM23[k][1]}">${GM23[k][0]}</span> ${c} 顆${l?'：<b>'+['','標籤傷害 +12%','標籤傷害 +30%、異常持續 +10%','標籤傷害 +30%、異常持續 +10%、該元素傷害 +25%'][l]+'</b>':'（'+r.need[0]+' 顆啟動）'}`)}
- Object.values(r.pairs).forEach(n=>a.push(`<b>${n}</b>：這兩種元素互動傷害 ×1.15`));if(r.wind)a.push('<b>流相引風</b>：風吹散異常的範圍 +'+20*Math.min(2,r.wind)+'%');if(r.five)a.push('<b>五色星座</b>：所有傷害 ×1.08');return a}
+ Object.values(r.pairs).forEach(n=>a.push(`<b>${n}</b>：這兩種元素傷害各 +6%`));if(r.wind)a.push('<b>流相引風</b>：風吹散異常的範圍 +'+20*Math.min(2,r.wind)+'%');if(r.five)a.push('<b>五色星座</b>：所有傷害 ×1.08');return a}
 R.gem=()=>{const inv=[];for(const k of GMK23){const cells=GMT23.map((tn,t)=>{const n=gmCnt23(k+':'+t);return`<td>${n?`<b>${n}</b>`:'<span class="mu">0</span>'}${n>=3&&t<4?` <button data-a="gmMix" data-p='["${k}",${t}]' title="${500*(t+1)*(t+1)} 金幣">合成</button>`:''}</td>`}).join('');inv.push(`<tr><td style="color:${GM23[k][1]}">${artIc('gem.'+k+'.4','◆',16)} ${GM23[k][0]}</td>${cells}</tr>`)}
  const eqr=G.eq.map((u,si)=>{const it=u&&byU(u);if(!it)return'';const b=EQ[it.id];return`<div class="card"><b style="color:${itC(it)}">${SL[b.s]}｜${itN(it)}</b> <span class="mu">${btTxt(it)}</span><div>${soHtml23(it,1)}</div><button data-a="gmDrill" data-p='[${u}]'>重新打孔（${drFee23(it)} 金幣）</button></div>`}).join('');
  $('#v-gem').innerHTML=`<div class="card"><h4>星核鑲嵌</h4><div class="mu">把星核鑲進裝備的孔裡。武器上加該元素的技能傷害，防具與飾品各有不同效果。同色星核湊滿 3／6／9 顆會啟動<b>星座共鳴</b>；同一件裝備上鑲著能互動的兩色（火＋朽、火＋寂、瞬＋寂、火＋肉、虛＋觀）會強化那個互動。3 顆同階可以合成高一階。</div></div>
@@ -2608,10 +2608,10 @@ const k19D23d=k19D;k19D=function(e){let m=k19D23d(e);const L=S.lg||{};if(L.s_hea
 const EYE23=[];
 const k20React23=k20React;k20React=function(e,el,cr,v,o){k20React23(e,el,cr,v,o);try{if(!o||o.al||o.dot||!o.tg||!o.tg.includes('wind')||!e)return;const L=S.lg||{};
  if(L.w_cyc&&T>=(P.cyT||0)){P.cyT=T+.25;const q=EN.filter(q=>q!==e&&q.hp>0&&!q.crys&&Math.hypot(q.x-e.x,q.y-e.y)<160).sort((a,b)=>Math.hypot(a.x-e.x,a.y-e.y)-Math.hypot(b.x-e.x,b.y-e.y))[0];if(q){DD.push({a:[e.x,e.y,q.x,q.y],t:.15});setTimeout(()=>{if(q.hp>0)hitE(q,.4,'phys',NO19)},0)}}
- if(L.y_eye&&T>=(e.eyT||0)&&EYE23.length<8){e.eyT=T+3;EYE23.push({e,t:T+3})}}catch(x){}};
+ if(L.y_eye&&T>=(e.eyT||0)&&EYE23.length<8){e.eyT=T+3;EYE23.push({e,t:T+3,c:ctx35()})}}catch(x){}};
 const k22Tick23=k22Tick;k22Tick=function(dt){k22Tick23(dt);try{if(!P||!G)return;const L=S.lg||{};
  if(L.c_song&&P.bf&&P.bf.length)P.mp=Math.min(S.mp,P.mp+S.mp*.01*dt);
- for(let i=EYE23.length-1;i>=0;i--){const y=EYE23[i];if(T>=y.t){EYE23.splice(i,1);const x=y.e.x,yy=y.e.y;ring(x,yy,110,'#cfeee0',.5);ft(x,yy-30,'颶眼','#cfeee0',true);EN.forEach(q=>{if(q.hp>0&&Math.hypot(q.x-x,q.y-yy)<110)hitE(q,1.5,'phys',NO19)});windSw(x,yy,110)}}}catch(x){}};
+ for(let i=EYE23.length-1;i>=0;i--){const y=EYE23[i];if(T>=y.t){EYE23.splice(i,1);const x=y.e.x,yy=y.e.y;ring(x,yy,110,'#cfeee0',.5);ft(x,yy-30,'颶眼','#cfeee0',true);EN.forEach(q=>{if(q.hp>0&&Math.hypot(q.x-x,q.y-yy)<110)hitE(q,1.5,(y.c&&y.c.el)||'phys',Object.assign({},NO19,{tg:y.c?y.c.tg:[]}))});windSw(x,yy,110)}}}catch(x){}};
 
 /* ===== 第 23 版 E：劇情（序章、區域卡、首領台詞、記憶、轉折、覆界之瞳、結局） ===== */
 const MEM23=['我不屬於這裡。是有人把我從天上扯下來的。','沼底那座沉下去的神龕……是我的。曾經有人向我祈禱。','這裡埋的是我的同伴。它們比我先熄滅。','我的心跳，曾經就是這個世界的時間。','我的祭司把我獻給了「它」，換取自己永遠不被遺忘。','他看見了：一隻覆蓋無數世界的眼睛。','我想起來了。我是初觀者，萬物曾因我的注視而存在。'];
@@ -2710,7 +2710,7 @@ const k19Fin24=k19Fin;k19Fin=function(S0){k19Fin24(S0);try{const L=S0.lg||{},k=S
  /* 磐石之軀：另外傷害減免 +12%（承傷量測未達 -20%） */if(S0.sp&&hs(S0.sp,'armor',2))S0.dr=Math.min(.75,(S0.dr||0)+.12);
  /* 激昂：增益生效時攻速 +20% */}catch(x){}};
 const dodge24=dodge;dodge=function(){const d0=P&&P.dcd;dodge24();if(P&&P.dcd>0&&P.dcd!==d0)P.yp24T=T+3};
-const spHit24=spHit;spHit=function(e,v,el,cr,m){const r=spHit24(e,v,el,cr,m);try{const L=S.lg||{};if(L.y_gaze&&cr&&e&&T>=(P.gz24T||0)){P.gz24T=T+.25;const x=e.x,y=e.y;setTimeout(()=>EN.forEach(q=>{if(q!==e&&q.hp>0&&!q.crys&&Math.hypot(q.x-x,q.y-y)<100)hitE(q,.5,el||'phys',NO19)}),0)}}catch(x){}return r};
+const spHit24=spHit;spHit=function(e,v,el,cr,m){const r=spHit24(e,v,el,cr,m);try{const L=S.lg||{};if(L.y_gaze&&cr&&e&&T>=(P.gz24T||0)){P.gz24T=T+.25;const x=e.x,y=e.y,c5=ctx35();setTimeout(()=>EN.forEach(q=>{if(q!==e&&q.hp>0&&!q.crys&&Math.hypot(q.x-x,q.y-y)<100)hitE(q,.5,el||'phys',Object.assign({},NO19,{tg:c5.tg}))}),0)}}catch(x){}return r};
 const k20React24=k20React;k20React=function(e,el,cr,v,o){k20React24(e,el,cr,v,o);try{const L=S.lg||{};if(L.y_cleave&&o&&!o.al&&!o.dot&&o.tg&&o.tg.includes('melee')&&e&&rnd()<.25)setTimeout(()=>{if(e.hp>0)hitE(e,.6,el||'phys',NO19)},0)}catch(x){}};
 const cast24=cast;cast=function(n,fc,rp){const r=cast24.apply(this,arguments);try{if(r!==false&&S.lg&&S.lg.y_sea&&!rp){P.sea24=(P.sea24||0)+1;if(P.sea24>=5){P.sea24=0;P.sea24T=T+4;ft(P.x,P.y-40,'星海','#9fd8ff',true)}}}catch(x){}return r};
 /* --- 傳說的隨機詞綴：和傳說詞條同標籤的詞綴權重 ×3 --- */
@@ -2904,11 +2904,11 @@ function monHtml25(){const b=monB25(),zs=mi=>ZN.map((z,i)=>z[3]&&z[3].includes&&
 try{EQ.forEach(b=>{if(MX25[b.n]!==undefined){b.src=['只由「'+M[MX25[b.n]][0]+'」掉落'];b.home='m'}})}catch(x){}
 const homeN25=homeN;homeN=function(b){return b&&MX25[b.n]!==undefined?M[MX25[b.n]][0]:homeN25(b)};
 /* 專屬傳說效果 */
-const spHit25c=spHit;spHit=function(e,v,el,cr,m){spHit25c.apply(this,arguments);try{const L=S.lg;if(L.x_ghost&&el==='ice'&&rnd()<.15&&e&&e.hp>0){ft(e.x,e.y-28,'幽魂','#9fdcff');hitE(e,(m||1)*.6,'ice',{al:1,nore:1,noap:1,sum:1})}}catch(x){}};
+const spHit25c=spHit;spHit=function(e,v,el,cr,m){spHit25c.apply(this,arguments);try{const L=S.lg;if(L.x_ghost&&el==='ice'&&rnd()<.15&&e&&e.hp>0){ft(e.x,e.y-28,'幽魂','#9fdcff');hitE(e,(m||1)*.6,'ice',{al:1,nore:1,noap:1,sum:1,tg:ctx35().tg})}}catch(x){}};
 const k20M25c=k20M;k20M=function(e,el,o){let m=k20M25c(e,el,o);try{const L=S.lg;if(L.x_stitch&&el==='blood'&&P.hp>=S.hp*.9)m*=1.2;if(L.x_knight&&e&&e.el)m*=1.2;if(L.x_thief&&el==='dark'&&P.mp>=S.mp*.99)m*=1.2}catch(x){}return m};
 const killE25d=killE;killE=function(e){const was=e&&!e.dc&&!e.crys;killE25d.apply(this,arguments);try{if(!was)return;const L=S.lg;if(L.x_stitch)heal(S.hp*.03);if(L.x_thief)P.mp=Math.min(S.mp,P.mp+S.mp*.02)}catch(x){}};
 const hurtP25c=hurtP;hurtP=function(raw,src,e,pure){const h=P.hp;const r=hurtP25c.apply(this,arguments);try{if(S.lg.x_worm&&P.hp<h&&rnd()<.1&&T>=(P.wm25||0)){P.wm25=T+.5;boom(P.x,P.y,90,S.ar*.5/Math.max(1,S.atk),'phys','震地')}}catch(x){}return r};
-const dodge25c=dodge;dodge=function(){const d0=P&&P.dcd;dodge25c.apply(this,arguments);try{if(S.lg.x_bat&&P.dcd>0&&P.dcd!==d0){EN.filter(q=>q.hp>0).sort((a,b)=>Math.hypot(a.x-P.x,a.y-P.y)-Math.hypot(b.x-P.x,b.y-P.y)).slice(0,3).forEach(q=>{DD.push({a:[P.x,P.y,q.x,q.y],t:.2});hitE(q,.4,'fire',{al:1,nore:1,sum:1})})}}catch(x){}};
+const dodge25c=dodge;dodge=function(){const d0=P&&P.dcd;dodge25c.apply(this,arguments);try{if(S.lg.x_bat&&P.dcd>0&&P.dcd!==d0){EN.filter(q=>q.hp>0).sort((a,b)=>Math.hypot(a.x-P.x,a.y-P.y)-Math.hypot(b.x-P.x,b.y-P.y)).slice(0,3).forEach(q=>{DD.push({a:[P.x,P.y,q.x,q.y],t:.2});hitE(q,.4,mel35(),{al:1,nore:1,sum:1,tg:mtg35(['proj'])})})}}catch(x){}};
 const v23L25c=v23L;v23L=function(g,L){v23L25c(g,L);try{LG25.forEach(a=>{if(L[a[0]])a[3].forEach(([k,v])=>g[k]=(g[k]||0)+v*L[a[0]])})}catch(x){}};
 
 /* ===== 第 25 版：混沌改制、裝備資料結構、裝備格標記、美術接口 ===== */
@@ -3210,7 +3210,7 @@ function myN26(){return EQ.filter((b,i)=>b.rar===5&&G.codex[i]).length}
 const dropGear26d=dropGear;dropGear=function(w,boss){try{const z=tlOn()||G.starOn?-1:G.zone;const b=z>=0?czB26(z):0;if(b&&w&&w[4]){w=w.slice();w[4]*=1+b}}catch(x){}return dropGear26d(w,boss)};
 const k20M26d=k20M;k20M=function(e,el,o){let m=k20M26d(e,el,o);try{if(ul26ok('d'))m*=1+Math.min(.2,.01*(S.my26||0))}catch(x){}return m};
 const calc26d=calc;calc=function(){calc26d.apply(this,arguments);try{if(S)S.my26=myN26()}catch(x){}};
-function cdHead26(){const L=EQ.filter(b=>b.rar===4).length,My=EQ.filter(b=>b.rar===5).length,gl=EQ.filter((b,i)=>b.rar===4&&G.codex[i]).length,gm=myN26(),on=ul26ok('d');
+function cdHead26(){const L=EQ.filter(b=>b.rar===4&&!b.cut35).length,My=EQ.filter(b=>b.rar===5).length,gl=EQ.filter((b,i)=>b.rar===4&&!b.cut35&&G.codex[i]).length,gm=myN26(),on=ul26ok('d');
  const zr=ZN.slice(0,7).map((z,i)=>{const l=LZ26(i);if(!l.length)return'';const n=l.filter(([b,k])=>G.codex[k]).length,b=czB26(i);return`<div class="cz26"><span>${z[0]}</span><span class="bar26"><i style="width:${Math.round(n/l.length*100)}%"></i></span><span class="mu">${n}/${l.length}</span>${b?` <b style="color:#ff8a3a">傳說 +${b*100}%</b>`:''}</div>`}).join('');
  return`<div class="card cd26"><h4>已收集 ${gl+gm}／${L+My}</h4><span class="mu">傳說 ${gl}/${L}｜終極 ${gm}/${My}（每件 +1% 全傷害，目前 +${Math.min(20,gm)}%）${on?'':'｜🔒 收集獎勵在 Lv22 開放'}<br>每區傳說集滿 25%／50%／100%，在該區掉傳說的機率 +5%／+10%／+20%。所有角色共用。</span>${zr}</div>`}
 const Rd26=Rd25;R.d=function(){Rd26();try{const el=$('#v-d');if(el&&el.insertAdjacentHTML){el.insertAdjacentHTML('afterbegin',cdHead26());el.insertAdjacentHTML('afterbegin',subHtml('d'))}}catch(x){}};
@@ -3294,7 +3294,7 @@ SPEC.sum.ab[0][1]=String(SPEC.sum.ab[0][1]).replace('×1.4','×1.24');SPEC.sum.a
 /* P2-1：劇情卡、區域卡只在戰場頁跳出 */
 const sqTick27=sqTick23;sqTick23=function(){if(typeof cur!=='undefined'&&cur!=='b')return;return sqTick27.apply(this,arguments)};
 /* P2-3：裝備圖鑑只留一個總進度 */
-cdHead26=function(){const L=EQ.filter(b=>b.rar===4).length,My=EQ.filter(b=>b.rar===5).length,gl=EQ.filter((b,i)=>b.rar===4&&G.codex[i]).length,gm=myN26(),on=ul26ok('d'),all=Object.keys(G.codex).length;
+cdHead26=function(){const L=EQ.filter(b=>b.rar===4&&!b.cut35).length,My=EQ.filter(b=>b.rar===5).length,gl=EQ.filter((b,i)=>b.rar===4&&!b.cut35&&G.codex[i]).length,gm=myN26(),on=ul26ok('d'),all=Object.keys(G.codex).length;
  const zr=ZN.slice(0,7).map((z,i)=>{const l=LZ26(i);if(!l.length)return'';const n=l.filter(([b,k])=>G.codex[k]).length,b=czB26(i);return`<div class="cz26"><span>${z[0]}</span><span class="bar26"><i style="width:${Math.round(n/l.length*100)}%"></i></span><span class="mu">${n}/${l.length}</span>${b?` <b style="color:#ff8a3a">傳說 +${b*100}%</b>`:''}</div>`}).join('');
  return`<div class="card cd26"><h4>已發現 ${all}／${EQ.length}｜傳說 ${gl}／${L}｜終極 ${gm}／${My}</h4><span class="mu">各區傳說集滿 25%／50%／100%，在該區掉傳說的機率 +5%／+10%／+20%；每件終極 +1% 全傷害（目前 +${Math.min(20,gm)}%）。${on?'':'🔒 收集獎勵在 Lv22 開放。'}所有角色共用。</span>${zr}</div>`};
 const Rd27=R.d;R.d=function(){Rd27.apply(this,arguments);try{const el=$('#v-d');if(el&&typeof el.innerHTML==='string')el.innerHTML=el.innerHTML.replace(/<h4>裝備圖鑑 \d+ \/ \d+<\/h4>/,'')}catch(x){}};
@@ -3322,7 +3322,7 @@ const TY27={
  wind:{n:'風',cl:[21],sp:[['wind']],ks:['q_tailw','q_galeye']},
  dot:{n:'持續傷害',cl:[4],sp:[['dot'],['toxin']],ks:['q_plague']}};
 function ty27(k){if(TY27[k])return TY27[k];const m=/^el_(\w+)$/.exec(k);if(m){const e=m[1],c=ELC27[e];return{n:'單一元素：'+ELN27[e],cl:[c],sp:[[ELS27[e]]],ks:TN.filter(n=>n.ks&&n.arm===c).map(n=>n.id),el:[e]}}
- const r=/^rx_(\w+)_(\w+)$/.exec(k);if(r){const a=r[1],b=r[2],p=RXP27.find(q=>(q[0]===a&&q[1]===b)||(q[0]===b&&q[1]===a));return{n:'元素互動',rx:p?p[2]:(a==='phys'||b==='phys'?'擊碎':''),cl:[ELC27[a],ELC27[b],4].filter(x=>x!==undefined),sp:[['prism',1],['dot',2],...[a,b].filter(e=>ELS27[e]).map(e=>[ELS27[e]])],ks:['k2b','k1a','q_eov','q_mix'],el:[a,b]}}
+ const r=/^rx_(\w+)_(\w+)$/.exec(k);if(r){const a=r[1],b=r[2],p=RXP27.find(q=>(q[0]===a&&q[1]===b)||(q[0]===b&&q[1]===a));return{n:'傳說互動',rx:p?p[2]:(a==='phys'||b==='phys'?'擊碎':''),cl:[ELC27[a],ELC27[b],4].filter(x=>x!==undefined),sp:[['prism',1],['dot',2],...[a,b].filter(e=>ELS27[e]).map(e=>[ELS27[e]])],ks:['k2b','k1a','q_eov','q_mix'],el:[a,b]}}
  return null}
 /* 標籤分數 */
 function tagSc27(){const s={},sk=[];(G.sk||[]).slice(0,4).forEach(n=>{if(!n||!SK[n])return;try{const d=SK[n],base=tagsOf(d,d.t).map(t=>TGK[t]).filter(Boolean),o=sm(n),all=(o.tags||[]).map(t=>TGK[t]).filter(Boolean);
@@ -3338,11 +3338,11 @@ function play27(force){const{s,sk}=tagSc27(),rx=rx5m27(),c={};const v=k=>s[k]||0
  let best=null;RXP27.forEach(([a,b,n])=>{if(v(a)>=1&&v(b)>=1){const sc=v(a)+v(b)+(rx[n]||0)/6;if(!best||sc>best.sc)best={a,b,n,sc}}});
  if(!best){let bn=null;Object.keys(rx).forEach(n=>{if(rx[n]>=6&&(!bn||rx[n]>rx[bn]))bn=n});if(bn){const p=RXP27.find(q=>q[2]===bn);if(p&&(v(p[0])>0||v(p[1])>0))best={a:p[0],b:p[1],n:bn,sc:2+rx[bn]/6}}}
  if(!best&&force){const o=els.slice().sort((x,y)=>v(y)-v(x));const a=o[0]||'fire';const p=RXP27.find(q=>q[0]===a||q[1]===a);if(p)best={a:p[0],b:p[1],n:p[2],sc:1}}
- if(best)c['rx_'+best.a+'_'+best.b]=best.sc*1.5;
+ if(best&&rxOn35(best.a,best.b))c['rx_'+best.a+'_'+best.b]=best.sc*1.5;
  els.forEach(e=>{if(etot>0&&v(e)/etot>=.6&&v(e)>=2)c['el_'+e]=v(e)});
  c.sum=v('minion');c.mp=v('melee')&&v('phys')?(v('melee')+v('phys'))/2:0;c.proj=v('proj');c.gnd=(v('ground')+v('nova')+v('area'))/2;c.pot=v('potion')*1.2;c.aura=(v('aura')+v('buff'))/2;c.wind=v('wind')*1.1;c.dot=v('dot');
  const ks=Object.keys(c).filter(k=>c[k]>0).sort((a,b)=>c[b]-c[a]);let main=ks[0]||'mp',sec=ks.find(k=>k!==main&&c[k]>=.5&&!(main.startsWith('rx_')&&k.startsWith('el_')))||null;
- if(force&&best){main='rx_'+best.a+'_'+best.b;sec=ks.find(k=>k!==main&&!k.startsWith('el_'))||null}
+ if(force&&best&&rxOn35(best.a,best.b)){main='rx_'+best.a+'_'+best.b;sec=ks.find(k=>k!==main&&!k.startsWith('el_'))||null}
  const surv=DT27.filter(t=>t>=T-600).length>=3;
  return{main,sec,sc:c,best,rx,sk,surv}}
 function ksNm27(id){const n=TBY[id];return n?n.name:id}
@@ -3374,7 +3374,7 @@ function tOther27(){G.set.tor27=G.set.tor27?0:1;R.t()}
 const Rt27=R.t;R.t=function(){Rt27.apply(this,arguments);try{const el=$('#v-t');if(!el||!ul26ok('t'))return;const o=el.querySelector&&el.querySelector('.ta26');if(o&&o.remove)o.remove();const p=play27(),t=ty27(p.main),tb=p.sec?ty27(p.sec):null;
  ins26(el,`<div class="card rc27"><h4>依技能推薦　<span class="chip26">${t.n}</span>${tb?`<span class="chip26">${tb.n}</span>`:''}</h4><div class="mu" style="line-height:1.6">${recTxt27(p)}</div>
  <div style="margin-top:4px">剩 ${tpts()} 點${G.lv<=30?'｜30 級前重置免費':''}</div>
- <button class="pri27" data-a="recGo27">依技能推薦</button><button data-a="recGo27" data-p='["rx"]'>元素互動</button><button data-a="tOther27">其他路線${G.set.tor27?' ▲':' ▼'}</button><button data-a="talReset">重置${G.lv<=30?'（免費）':'（'+fmtN(200*G.lv)+' 金）'}</button>
+ <button class="pri27" data-a="recGo27">依技能推薦</button><button data-a="tOther27">其他路線${G.set.tor27?' ▲':' ▼'}</button><button data-a="talReset">重置${G.lv<=30?'（免費）':'（'+fmtN(200*G.lv)+' 金）'}</button>
  ${G.set.tor27?`<div style="margin-top:4px">${Object.keys(TA26).map(k=>`<button data-a="tAuto26" data-p='["${k}"]'>${TA26[k][1]}路線</button>`).join('')}</div>`:''}</div>`)}catch(x){}};
 /* 專精：推薦卡＋★；自動專精 */
 function spNext27(p){for(const x of recSp27(p)){if(!G.specs.some(s=>s.id===x[0]&&s.ab===x[1]))return x}return null}
@@ -4074,6 +4074,181 @@ const gl21v33=gl21;gl21=function(L){let o=gl21v33(L);try{const i=o.findIndex(r=>
  o.splice(i<0?o.length:i,0,...N);
  const nm={};for(const k in SPEC)nm[SPEC[k].n]=k;const at=(k,j)=>{for(const id of BDO32){const f=BD32[id].f.find(f=>f[0]===k&&f[1]===j);if(f)return BD32[id].n+'盤「'+SPEC[k].ab[j][0]+'」'}return''};const NUM='①②③';
  o=o.map(r=>{if(r[0]==='專精')return r;let t=String(r[2]).replace(/、專精「超速轉化」/g,'');t=t.replace(/(、)?([^\s、，。（）：]{2}專精)([①②③])(（[^）]*）)?(除外)?/g,(m,c,n,d,x,y)=>{const k=nm[n];const z=k?at(k,NUM.indexOf(d)):'';if(z)return(c||'')+z+(x||'')+(y||'');return y?'\u0000':''}).replace(/（\u0000）/g,'').replace(/\u0000/g,'');t=t.replace(/(瘟疫盤「異常擴散」)擴散、③共鳴/g,'$1與「異常共鳴」').replace(/（([^\s（）]{2}專精)「([^」]+)」[^）]*）/g,(m,n,e)=>{const k=nm[n];if(k){const j=SPEC[k].ab.findIndex(q=>q[0]===e);const z=j>=0?at(k,j):'';if(z)return m.replace(n+'「'+e+'」',z)}return''});return t===r[2]?r:[r[0],r[1],t]})}catch(x){}return o};
+
+/* ===== 第 34 版：平行世界生怪與節點需求、自動挑戰界主、引導冷卻卡住 ===== */
+VER='v34';try{VERD='2026-12-15'}catch(x){}
+/* 節點需求：夢蝕 0 為 12 次，每 100 夢蝕 +6，最多 60；生怪速度：每 75 夢蝕 +1 倍，最多 ×6.5；同時在場上限：每 75 夢蝕 +1，最多 +3（上限加太多，打不動時會被圍死） */
+function tlk34(){try{if(!tlOn())return 25;return Math.min(60,Math.round(12+tlC()*.06))}catch(x){return 25}}
+function spM34(){try{if(!tlOn())return 1;return Math.min(6.5,1+tlC()/75)}catch(x){return 1}}
+function spA34(){try{if(!tlOn())return 0;return Math.min(3,Math.floor(tlC()/75))}catch(x){return 0}}
+/* 平行世界自動挑戰界主：錨定度滿就開打；輸了 30 秒後再試；連輸 3 次暫停（夢蝕上升開關照舊） */
+function atl34On(){return !!(G&&G.set&&G.set.atl34)}
+function atl34(){try{if(!atl34On()||!tlOn()||ZS.boss||ZS.echoF||P.dead>0||TRI)return;const t=G.tl,l=t.cur;if(l<0||l===undefined||t.st[l]<100)return;if((t.al34||0)>=3)return;if(T<(t.at34||0))return;
+ t.anc=t.anc||[0,0,0,0,0];if(!t.anc[l]&&G.gold<anchorC()){t.at34=T+60;logm('自動挑戰界主：金幣不夠付界錨（需要 '+fmtN(anchorC())+' 金），60 秒後再看','#8cf');return}
+ startBoss();if(ZS.boss)logm('自動挑戰界主','#8cf');else t.at34=T+30}catch(x){}}
+function togAtl34(){G.set.atl34=G.set.atl34?0:1;try{if(G.tl)G.tl.al34=0}catch(x){}ban('平行世界自動挑戰界主：'+(G.set.atl34?'開':'關'),'#8cf');try{if(G.tl&&G.tl.cur>=0&&$('#md .mod [data-a="togAtl34"]'))tlM(G.tl.cur)}catch(x){}}
+let ATL34C=0;
+const step34=step;step=function(dt){const r=step34.apply(this,arguments);try{ATL34C+=dt;if(ATL34C>=1){ATL34C=0;atl34()}}catch(x){}return r};
+const die34=die;die=function(){const b=ZS.boss,tb=tlOn()&&b;die34.apply(this,arguments);try{if(tb&&P.dead>0){const t=G.tl;t.at34=T+30;if(atl34On()){t.al34=(t.al34||0)+1;if(t.al34>=3)logm('自動挑戰界主：連輸 3 次，先暫停。可以換裝、退回夢蝕，或手動再挑戰','#8cf')}}}catch(x){}};
+const tlBossWin34=tlBossWin;tlBossWin=function(e){const r=tlBossWin34.apply(this,arguments);try{G.tl.al34=0;G.tl.at34=T+3}catch(x){}return r};
+function atl34Btn(){const t=G.tl,n=(t&&t.al34)||0;return`<button data-a="togAtl34" style="${atl34On()?'border-color:#8cf;color:#8cf':''}">自動挑戰界主：${atl34On()?'開':'關'}${atl34On()&&n>=3?'（連輸 3 次已暫停，點兩下重新開始）':''}</button>`}
+const tlM34=tlM;tlM=function(l){tlM34.apply(this,arguments);try{const m=$('#md .mod');if(!m)return;const b=m.querySelector('[data-a="tlTogC"]');if(b&&!m.querySelector('[data-a="togAtl34"]'))b.insertAdjacentHTML('afterend',' '+atl34Btn())}catch(x){}};
+const goal34=goal21;goal21=function(){let r=goal34();try{if(tlOn()&&atl34On()&&!ZS.boss){const t=G.tl,l=t.cur;if(l>=0&&t.st[l]>=100){if((t.al34||0)>=3)r+=`<div class="goal21">🎯 自動挑戰界主已暫停（連輸 3 次）：換裝或退回夢蝕後，在平行世界詳情重開</div>`;else if(T<(t.at34||0))r+=`<div class="goal21">🎯 ${Math.ceil(t.at34-T)} 秒後自動挑戰界主</div>`}}}catch(x){}return r};
+function v34Init(g){try{g.set=g.set||{};if(g.set.atl34===undefined)g.set.atl34=1;if(g.tl){g.tl.al34=0;g.tl.at34=0}}catch(x){}}
+const mig34=mig;mig=function(g){const r=mig34.apply(this,arguments);try{if(r)v34Init(r)}catch(x){}return r};
+try{CHL.unshift(['v34',VERD,'平行世界生怪更快、自動挑戰界主、冷卻卡住修正',['平行世界通過節點要的擊殺數跟著夢蝕變：夢蝕 0 只要 12 次（原本 25），100 要 18、200 要 24、300 要 30，最多 60','夢蝕越高，怪物補得越快：100 時約 2.3 倍、200 時約 3.7 倍、300 時 5 倍，最多 6.5 倍，漲得比需求快；場上同時最多多 3 隻，打得動才會變快','平行世界也能自動挑戰界主：錨定度滿就開打，輸了 30 秒後再試，連輸 3 次先暫停；「擊敗首領後夢蝕上升」開關照舊','修正：帶「引導」的技能，引導結束時目標剛好消失或魔力不夠，冷卻會卡在 99 秒；現在改成 0.5 秒後再試','說明：傷害技能的冷卻跟攻擊速度走，冷卻縮減（含智力「聰慧冷卻」）只影響非傷害技能，兩者不會相乘變成增加']])}catch(x){}
+
+/* ===== v35：傳說精簡、觸發效果跟著技能與主元素 ===== */
+VER='v35';try{VERD='2026-12-15'}catch(x){}
+var CTX35=null,ME35={t:-9,el:'phys',tg:['phys']};
+function ctx35(){return CTX35||{el:null,tg:[]}}
+function tg35(tags,extra){const a=(tags||[]).map(x=>TGK[x]||x).filter(x=>TAGK[x]);(extra||[]).forEach(x=>{if(!a.includes(x))a.push(x)});return a}
+function me35(){if(ME35.t<=T&&T-ME35.t<2)return ME35;let best=null,bv=-1;try{const as=Math.min(3,S.as||1);for(let i=0;i<skN();i++){const n=G.sk[i];if(!n||!SK[n]||!wk(n)||!ALLD.includes(SK[n].t))continue;const o=sm(n),el=o.el||'phys',tk=(o.tags||[]).map(x=>TGK[x]).filter(Boolean),tb=tk.reduce((a,k)=>a+(S.tb[k]||0),0),hits=(o.n||1)*(1+(o.ch||0)*.4)*(o.cnt||1),cd=Math.max(.25,(o.cd||4)/as*(S.cdm||1)),v=(o.m||0)*hits*(1+(el==='phys'?S.dp:S.ds)+tb)/cd;if(v>bv){bv=v;best=el}}}catch(x){}ME35={t:T,el:best||'phys'};return ME35}
+function mel35(){return me35().el}
+function mtg35(extra){return tg35([],[mel35()].concat(extra||[]))}
+const hitE35=hitE;hitE=function(e,m,el,o){if(o&&!o.al&&!o.dot&&o.tg){const pv=CTX35;CTX35={el,tg:o.tg};try{return hitE35.apply(this,arguments)}finally{CTX35=pv}}return hitE35.apply(this,arguments)};
+/* 傳說詞條：只留改變玩法的；終極的專屬詞條保留 */
+const KEEP35=new Set(('tri nochain chan blood aura2 burst undead lord shadow storm k_burn k_shock k_chill k_bleed k_decay k_corr '+
+'r_infuse r_super r_plasma r_frostbite r_darkfire r_toxarc r_void retal m_critret m_lucky m_phantom m_plague m_glass '+
+'n_rage2 n_echo n_star n_chain n_soul n_beat n_focus y_omni y_end y_world y_imm y_heart y_all y_oath o_trail o_spore '+
+'o_still o_brood o_icebr o_magnet o_over o_gear o_charge o_feast o_pool o_host o_rift o_mark o_seer o_dawn o_ashrobe '+
+'o_dragon o_zero o_redmoon o_replay w_cyc w_dust g_met g_five y_eye y_legion y_fate y_gaze y_cleave y_sea y_tear x_ghost x_worm x_bat '+
+'y_pyre y_rot y_mem y_stars y_path y_lamp '+
+'x35_as x35_fi x35_hp x35_ar x35_db x35_ret x35_boom x35_spl').split(' '));
+/* 新傳說：數值互通（單向、不成迴圈）與技能形態 */
+[['x35_as','疾咒','攻速加成的一半也套用到非攻擊技能的冷卻（例：攻速 +40% → 冷卻快 20%）'],['x35_fi','霜焰同源','火焰技能傷害加成也套用到冰冷技能'],['x35_hp','巨人之力','每 100 點最大生命，物理傷害 +1%（最多 +50%）'],['x35_ar','星圖','技能範圍加成的一半也算作全域傷害加成（物理與元素）'],['x35_db','緋宴','黑暗技能傷害加成也套用到鮮血技能'],['x35_ret','迴旋','投射物飛到最遠處後折返，回程可以再命中敵人'],['x35_boom','炸裂彈','投射物命中時爆炸，對周圍 55 內的敵人造成 50% 傷害（沿用技能的元素與標籤）'],['x35_spl','橫掃','近戰技能命中時，同時以 50% 傷害打到周圍 70 內另外 2 個敵人（沿用技能的元素與標籤）']].forEach(a=>{LG.push(a);LGN[a[0]]=a});
+const SET35={'迴路之環':['x35_as'],'融冰之戒':['x35_fi'],'巨人腿甲':['x35_hp'],'倒懸星圖護符':['x35_ar'],'緋宴束腰':['x35_db'],'流相護肩':['x35_ret'],'星爆手甲':['x35_boom'],'凱歌之盔':['x35_spl'],'拾骸者骨盔':['n_soul'],'眠星之燈':['y_lamp','k_burn'],'覆界之淚':['y_tear','m_plague','k_corr']};
+const CUT35={};
+EQ.forEach(b=>{if(b.rar<4)return;if(SET35[b.n])b.mods=SET35[b.n].slice();const k=b.mods.filter(m=>KEEP35.has(m));if(k.length)b.mods=k;else b.cut35=1});
+EQ.forEach((b,i)=>{if(!b.cut35)return;let best=-1,bs=1e9;EQ.forEach((c,j)=>{if(c.cut35||c.rar!==b.rar||c.s!==b.s)return;const sc=Math.abs(c.lv-b.lv)+(c.wt!==b.wt?200:0)+(c.ot!==b.ot?100:0)+(!!c.ex!==!!b.ex?30:0)+(b.ex&&c.z!==b.z?20:0);if(sc<bs){bs=sc;best=j}});CUT35[i]=best});
+for(let i=LG.length-1;i>=0;i--)if(!KEEP35.has(LG[i][0]))LG.splice(i,1);
+(function(){const N=(k,n,t)=>{const a=LGN[k];if(!a)return;if(n)a[1]=n;if(t)a[2]=t};
+N('burst',0,'暴擊使目標爆炸，對周圍造成 50% 同元素傷害');
+N('y_gaze',0,'暴擊時對目標周圍 100 內的敵人造成 50% 同元素傷害');
+N('n_star','星環','每施放 5 次攻擊技能，放出一次 150% 同元素新星');
+N('y_world',0,'近戰技能命中時 25% 機率引發 80% 同元素餘震（範圍 75，內置冷卻 0.3 秒）');
+N('o_zero',0,'敵人被冰凍時冰凍時間 +1 秒，並受到 150% 同元素爆裂傷害');
+N('y_eye',0,'風系技能命中時在目標留下颶眼，3 秒後爆開（150% 同元素傷害，範圍 110），並把附近的地面吹大');
+N('retal',0,'受擊時放出一次主元素新星，造成 80% 傷害（4 秒冷卻）');
+N('storm',0,'移動時每 1.5 秒放出一次主元素新星');
+N('shadow',0,'翻滾冷卻減半，並在原地放出主元素新星');
+N('o_trail',0,'移動時對身邊（55 範圍）每秒造成 40% 主元素傷害');
+N('x_bat',0,'移速 +8%；翻滾時放出 3 隻蝙蝠（各 40% 主元素傷害）');
+N('o_dragon',0,'火焰抗性 +40%；每 10 秒對目標吐息（300% 主元素傷害）');
+N('o_magnet',0,'每 3 秒對目標落雷 1 次（180% 主元素傷害）；目標麻痺時改為 2 次');
+N('n_soul',0,'擊殺時 25% 機率引爆屍體，造成 100% 主元素傷害');
+N('o_icebr',0,'擊碎：物理暴擊命中冰凍中的敵人，或物理命中冰晶時擊碎，半徑 70 爆炸 180% 物理傷害，周圍 90 內敵人 +2 層冰冷（標籤：物理、範圍）');
+N('r_super',0,'超導：閃電命中冰冷或冰凍的敵人時解除冰冷，向 130 內 3 隻敵人放出 120% 閃電電弧，目標 8 秒內受到的傷害 +30%（標籤：閃電、連鎖）');
+N('r_plasma',0,'電漿：閃電命中燃燒中的敵人時消耗燃燒，半徑 90 爆炸（75% ＋每層燃燒 27%）閃電傷害並暈眩 1 秒（標籤：閃電、範圍）');
+N('r_frostbite','融化','融化：火焰命中冰冷或冰凍的敵人時解除冰凍（冰冷留一半），半徑 75 爆炸 135% 火焰傷害（標籤：火焰、範圍）');
+N('r_infuse','血泉','沸血：火焰命中流血的敵人，或鮮血命中燃燒的敵人時，半徑 75 爆炸（45% ＋每層 15%）鮮血傷害，回復 3% 生命並讓周圍敵人流血；每 10 點力量傷害 +1%（標籤：鮮血、範圍）');
+N('r_toxarc',0,'毒雷：閃電命中腐蝕的敵人，或腐蝕命中麻痺的敵人時，把最多 3 層腐蝕傳給 130 內 6 隻敵人，各受 75% 腐蝕傷害；每 10 點敏捷傷害 +1%（標籤：腐蝕、連鎖）');
+N('r_darkfire',0,'冥霜：冰冷命中暗蝕的敵人，或黑暗命中冰冷／冰凍的敵人時，半徑 80 爆炸 120% 黑暗傷害，範圍內敵人冰冷並暗蝕；每 10 點智力傷害 +1%（標籤：黑暗、範圍）');
+N('r_void',0,'寂滅：神聖命中暗蝕的敵人時移除暗蝕，半徑 85 爆炸 290% 神聖傷害並回復 6% 生命（標籤：神聖、範圍）');
+N('y_omni',0,'命中身上有 2 種以上異常的敵人時，傷害 +6%（最多 11 層，6 秒內沒有再觸發就歸零）')})();
+(function(){const R={'烈焰法師':'精銳法師','毒風':'蝕風','血風':'撕裂颶風','雷風':'麻痺風矢'};Object.values(SK).forEach(d=>(d.b||[]).forEach(b=>{if(R[b[0]])b[0]=R[b[0]]}))})();
+const poolFor35=poolFor;poolFor=function(){return poolFor35.apply(this,arguments).filter(b=>!b.cut35)};
+const genItem35=genItem;genItem=function(idx,il){if(EQ[idx]&&EQ[idx].cut35&&CUT35[idx]>=0)idx=CUT35[idx];return genItem35.call(this,idx,il)};
+function fixIt35(it){if(!it)return 0;const b=EQ[it.id];if(!b||b.rar<4)return 0;if(b.cut35&&CUT35[it.id]>=0){it.id=CUT35[it.id];it.mods=EQ[it.id].mods.slice();return 1}if(it.mods){const k=it.mods.filter(m=>KEEP35.has(m));if(k.length!==it.mods.length){it.mods=k.length?k:b.mods.slice();return 1}}return 0}
+const mig35=mig;mig=function(g){g=mig35.apply(this,arguments)||g;try{if(g&&!g.v35lg){g.v35lg=1;let n=0;(g.items||[]).forEach(it=>{n+=fixIt35(it)});const t=g.tt32;if(t&&typeof t==='object')Object.keys(t).forEach(k=>{const x=t[k];if(x&&x.mods){const b=EQ[x.id];if(b&&b.cut35&&CUT35[x.id]>=0){x.id=CUT35[x.id];x.mods=EQ[x.id].mods.slice();x.n=EQ[x.id].n;n++}else{const kk=x.mods.filter(m=>KEEP35.has(m));if(kk.length!==x.mods.length){x.mods=kk.length?kk:(b?b.mods.slice():[]);n++}}}});if(g.hunt&&EQ[g.hunt.id]&&EQ[g.hunt.id].cut35)g.hunt.id=CUT35[g.hunt.id];g.v35n=n}}catch(x){}return g};
+const gl35=gl21;gl21=function(L){const o=gl35(L);try{o.push(['戰鬥','主元素','你裝備的技能裡傷害最高的那一個的元素。\n• 風暴行者、影舞、反擊新星、星燼足跡、蝠群、龍鱗、磁極、魂火造成主元素傷害，並吃該元素的技能加成\n• 爆裂之心、觀星、星環、滅世、絕對零度、風暴之眼沿用觸發它的技能的元素與標籤'])}catch(x){}return o};
+try{CHL.unshift(['v35',VERD,'傳說改版：移除元素互動、只留改變玩法的傳說、新增數值互通與技能形態傳說',['移除全域元素互動與複合元素：引爆、二段效果、星核互動組合都拿掉；擊碎、超導、電漿、融化、沸血、毒雷、冥霜、寂滅改成穿上對應傳說才會觸發，並標明傷害類型與標籤','傳說裝備從 150 件精簡到 74 件（66 件保留＋8 件新傳說），純數值詞條移除；終極 20 件保留','新增數值互通傳說：疾咒（攻速→冷卻）、霜焰同源（火焰加成→冰冷）、巨人之力（生命→物理）、星圖（範圍→傷害）、緋宴（黑暗加成→鮮血），全部單向、不會互相疊加成迴圈','新增技能形態傳說：迴旋（投射物折返）、炸裂彈（投射物命中爆炸）、橫掃（近戰同時打到周圍）','爆裂之心、觀星、星環（原星爆）、滅世、絕對零度、風暴之眼沿用觸發技能的元素與標籤；風暴行者、影舞、反擊新星、星燼足跡、蝠群、龍鱗、磁極、魂火改用主元素（傷害最高的已裝備技能）','藥劑地面改成被落點或新星技能命中就引爆；反應大師改為範圍大師；元素反應傷害／範圍的天賦改成元素增傷／技能範圍','舊存檔：被移除的傳說換成同部位保留的傳說；改名：星爆→星環、冥霜之觸→融化、沸血之心→血泉；技能分支：烈焰法師→精銳法師、毒風→蝕風、血風→撕裂颶風、雷風→麻痺風矢']])}catch(x){}
+
+/* ===== 第 35 版 B：移除全域元素互動；互動改成傳說效果；數值互通與技能形態傳說 ===== */
+/* 傳說互動：只有穿著對應傳說時才觸發，傷害吃標籤加成 */
+const RXL35=[
+ {k:'o_icebr',n:'擊碎',a:['phys'],on:'冰凍',el:'phys',tg:['phys','area'],t:'物理暴擊命中冰凍中的敵人'},
+ {k:'r_super',n:'超導',a:['elec'],on:'冰冷／冰凍',el:'elec',tg:['elec','chain'],t:'閃電命中冰冷或冰凍的敵人'},
+ {k:'r_plasma',n:'電漿',a:['elec'],on:'燃燒',el:'elec',tg:['elec','area'],t:'閃電命中燃燒中的敵人'},
+ {k:'r_frostbite',n:'融化',a:['fire'],on:'冰冷／冰凍',el:'fire',tg:['fire','area'],t:'火焰命中冰冷或冰凍的敵人'},
+ {k:'r_infuse',n:'沸血',a:['fire','blood'],on:'流血／燃燒',el:'blood',tg:['blood','area'],t:'火焰命中流血的敵人，或鮮血命中燃燒的敵人'},
+ {k:'r_toxarc',n:'毒雷',a:['elec','corr'],on:'腐蝕／麻痺',el:'corr',tg:['corr','chain'],t:'閃電命中腐蝕的敵人，或腐蝕命中麻痺的敵人'},
+ {k:'r_darkfire',n:'冥霜',a:['ice','dark'],on:'暗蝕／冰冷',el:'dark',tg:['dark','area'],t:'冰冷命中暗蝕的敵人，或黑暗命中冰冷／冰凍的敵人'},
+ {k:'r_void',n:'寂滅',a:['holy'],on:'暗蝕',el:'holy',tg:['holy','area'],t:'神聖命中暗蝕中的敵人'}];
+const RXPL35={'fire+ice':'r_frostbite','elec+ice':'r_super','elec+fire':'r_plasma','blood+fire':'r_infuse','corr+elec':'r_toxarc','dark+ice':'r_darkfire','dark+holy':'r_void','ice+phys':'o_icebr'};
+function rxOn35(a,b){const k=RXPL35[[a,b].sort().join('+')];return !!(k&&S&&S.lg&&S.lg[k])}
+function rxCd35(e,k){const f='rx35'+k;if(T<(e[f]||0))return false;e[f]=T+1;return true}
+function rxB35(e,r,m,d,txt){boom(e.x,e.y,r,m,d.el,txt,d.tg)}
+react0=function(e,el,cr,v,o){if(!e||(e.hp<=0&&!e.crys)||(o&&(o.al||o.dot)))return;const L=S.lg||{};
+ const fz=e.fz>0,chl=!!(e.ch&&e.ch.s>0),bn=!!(e.bn&&e.bn.t>0),ps=!!(e.ps&&e.ps.t>0),bl=!!(e.bl&&e.bl.t>0),dk=e.dk>0,sh=e.shk>0,D=k=>RXL35.find(x=>x.k===k);
+ if(L.o_icebr&&el==='phys'&&(cr||e.crys)&&fz&&rxCd35(e,'ib')){e.fz=0;rxB35(e,70,1.8,D('o_icebr'),'擊碎！');near19(e,90).forEach(q=>applyS(q,'chill',2,{}));return}
+ if(L.r_super&&el==='elec'&&(fz||chl)&&rxCd35(e,'su')){e.fz=0;e.ch=null;e.sc=8;e.scv=.3;rxT(e,'超導！','elec','ice',70);const d=D('r_super');near19(e,130,3+(S.sx.arcs||0)).forEach(q=>{DD.push({a:[e.x,e.y,q.x,q.y],t:.2});hitE(q,1.2,'elec',Object.assign({},NO19,{tg:d.tg}))});return}
+ if(L.r_plasma&&el==='elec'&&bn&&rxCd35(e,'pl')){const n=e.bn.s;e.bn=null;e.fz=Math.max(e.fz||0,e.boss?.4:1);rxB35(e,90,.75+.27*n,D('r_plasma'),'電漿！');return}
+ if(L.r_frostbite&&el==='fire'&&(fz||chl)&&rxCd35(e,'me')){const h0=fz?1:Math.floor(e.ch.s/2);e.fz=0;e.ch=h0>0?{s:h0,t:3}:null;e.sl=0;rxB35(e,75,1.35,D('r_frostbite'),'融化！');return}
+ if(L.r_infuse&&((el==='fire'&&bl)||(el==='blood'&&bn))&&rxCd35(e,'bo')){const n=el==='fire'?e.bl.s:e.bn.s;rxB35(e,75,(.45+.15*n)*ASc20(L,0),D('r_infuse'),'沸血！');heal(S.hp*.03);near19(e,90).forEach(q=>applyS(q,'bleed',2,{}));return}
+ if(L.r_toxarc&&((el==='elec'&&ps)||(el==='corr'&&sh))&&rxCd35(e,'tx')){const s=ps?Math.min(e.ps.s,3):2,d=D('r_toxarc');rxT(e,'毒雷！','corr','elec',70);near19(e,130,6).forEach(q=>{DD.push({a:[e.x,e.y,q.x,q.y],t:.2});applyS(q,'corr',s,{});hitE(q,.75*ASc20(L,1),'corr',Object.assign({},NO19,{tg:d.tg}))});return}
+ if(L.r_darkfire&&((el==='ice'&&dk)||(el==='dark'&&(fz||chl)))&&rxCd35(e,'gr')){rxB35(e,80,1.2*ASc20(L,2),D('r_darkfire'),'冥霜！');near19(e,80).forEach(q=>{applyS(q,'chill',2,{});applyS(q,'decay',1,{})});return}
+ if(L.r_void&&el==='holy'&&dk&&rxCd35(e,'vo')){e.dk=0;rxB35(e,85,2.9,D('r_void'),'寂滅！');heal(S.hp*.06);return}};
+cpSet=function(){};
+/* 萬象：命中身上有 2 種以上異常的敵人 */
+let RO35=null;
+react=function(e,el,cr,v,o){RO35=o||null;try{k20React(e,el,cr,v,o)}finally{RO35=null}
+ try{if(S.lg.y_omni&&e&&!(o&&(o.al||o.dot))&&T>=(P.om35||0)){const n=[e.fz>0,!!(e.ch&&e.ch.s>0),!!(e.bn&&e.bn.t>0),!!(e.ps&&e.ps.t>0),!!(e.bl&&e.bl.t>0),e.dk>0,e.shk>0].filter(Boolean).length;if(n>=2){P.om35=T+.25;P.omn=T<(P.omT||0)?Math.min(11,(P.omn||0)+1):1;P.omT=T+6}}}catch(x){}};
+/* 藥劑地面：被落點或新星技能命中就引爆（不再看元素組合） */
+gReact=function(){return true};
+rxM=function(){return 1.25*(S.ks&&S.ks.q_mix?1.5:1)};
+k20RX=function(){return 1};
+Object.keys(GBN).forEach(k=>delete GBN[k]);Object.keys(GCP).forEach(k=>delete GCP[k]);
+k20Ground=function(e,el){const o=RO35;if(!PZ.length||!el||!e||!o||!o.tg||!(o.tg.includes('ground')||o.tg.includes('nova')))return;for(const z of PZ){if(z.t>0&&!z.cr&&Math.hypot(e.x-z.x,e.y-z.y)<z.r){gBlast(z,el);return}}};
+k20TelZ=function(t){if(!t||t.pz||!t.el||!PZ.length)return;for(const z of PZ.slice()){if(z.t>0&&!z.cr&&Math.hypot(t.x-z.x,t.y-z.y)<z.r+(t.r||0)*.5)gBlast(z,t.el)}};
+/* 數值：天賦與專精的舊互動數值改成通用數值；數值互通傳說只讀一次快照（不會形成迴圈） */
+const calc35=calc;calc=function(){const r=calc35.apply(this,arguments);try{if(!S||!S.tb)return r;const sx=S.sx||{},L=S.lg||{},tb=S.tb;
+ S.ds+=sx.rxm||0;S.area+=sx.rrx||0;tb.chain=(tb.chain||0)+.05*(sx.arcs||0);
+ if(S.ks&&S.ks.k2b){tb.area=(tb.area||0)+.4*S.ks.k2b;S.area+=.2*S.ks.k2b}
+ if(typeof hs==='function'&&hs(S.sp,'prism',1))S.ds+=.25;
+ const pr=S.gr23&&S.gr23.pairs;if(pr)Object.keys(pr).forEach(k=>{const p=PAIR23.find(q=>q[0]+q[1]===k);if(p){tb[p[0]]=(tb[p[0]]||0)+.06;tb[p[1]]=(tb[p[1]]||0)+.06}});
+ S.rx=1;S.rrad=1;
+ const sn={fire:tb.fire||0,dark:tb.dark||0,area:S.area||0,as:S.as||1,hp:S.hp||0};S.x35=sn;
+ if(L.x35_as){const f=1+.5*Math.max(0,Math.min(3,sn.as)-1);S.cdr=Math.min(.7,1-(1-(S.cdr||0))/f)}
+ if(L.x35_fi)tb.ice=(tb.ice||0)+sn.fire;
+ if(L.x35_db)tb.blood=(tb.blood||0)+sn.dark;
+ if(L.x35_hp)S.dp+=Math.min(.5,sn.hp/10000);
+ if(L.x35_ar){S.dp+=sn.area*.5;S.ds+=sn.area*.5}
+ }catch(x){}return r};
+/* 技能形態傳說：炸裂彈、橫掃 */
+const hitE35b=hitE;hitE=function(e,m,el,o){const L=S.lg||{};if(o&&o.tg&&!o.al&&!o.dot){if(L.x35_boom&&!o.ex&&!o.noex&&o.tg.includes('proj'))o=Object.assign({},o,{ex:55});
+ if(L.x35_spl&&o.tg.includes('melee')&&e&&e.hp>0){const q=near19(e,70,2),r=hitE35b.call(this,e,m,el,o);q.forEach(x=>{if(x.hp>0)hitE35b(x,m*.5,el,{al:1,noex:1,nore:1,noap:1,tg:o.tg})});return r}}
+ return hitE35b.apply(this,[e,m,el,o].concat([].slice.call(arguments,4)))};
+/* 迴旋：投射物飛到終點後折返，回程可再命中 */
+const step35=step;step=function(dt){try{if(S&&S.lg&&S.lg.x35_ret&&P)for(const p of PR){if(p.l>0&&p.l<=dt*1.05&&!p.rt&&!p.dw&&p.o&&p.o.tg&&p.o.tg.includes('proj')&&!p.o.al){const sp=Math.hypot(p.vx,p.vy)||300,a=Math.atan2(P.y-p.y,P.x-p.x);p.rt=1;p.vx=Math.cos(a)*sp;p.vy=Math.sin(a)*sp;p.l=Math.min(1.2,Math.hypot(P.x-p.x,P.y-p.y)/sp+.15);p.h=[];p.pi=Math.max(p.pi||0,0)}}}catch(x){}return step35.apply(this,arguments)};
+/* ===== 文字：移除元素互動說明 ===== */
+try{
+ SXT.rxm='元素增傷 +@';SXT.rrx='技能範圍 +@';SXT.arcs='連鎖傷害 +#×5%（裝備超導核心時超導電弧 +# 道）';
+ SPEC.prism.ab[0]=['元素共鳴','所有元素的異常機率 +15%'];SPEC.prism.ab[1]=['元素強化','元素增傷 +25%，連鎖技能多連鎖 1 次'];SPEC.prism.ab[2]=['範圍擴散','技能範圍 +30%'];
+ SPEC.storm.ab[2]=['雷弧擴展','連鎖傷害 +10%'];
+ PAIR23.forEach((p,i)=>{p[2]=['火毒共鳴','霜火共鳴','雷霜共鳴','血火共鳴','聖暗共鳴'][i]||p[2]});
+ const KT='範圍技能傷害 +40%、技能範圍 +20%；代價：持續傷害 ×0.75';
+ const fixS=s=>typeof s!=='string'?s:s.replace(/元素反應範圍/g,'技能範圍').replace(/元素反應傷害/g,'元素增傷').replace(/超導電弧 \+(\d+) 道/g,(a,n)=>'連鎖傷害 +'+(5*n)+'%（超導核心電弧 +'+n+' 道）')
+  .replace('所有元素互動的效果 ×2、範圍 ×1.3；代價：持續傷害 ×0.75',KT).replace('（持續傷害與元素互動）','（持續傷害）').replace('站在藥劑地面上的敵人觸發元素互動時效果 ×1.5','藥劑地面引爆傷害 ×1.5').replace('反應大師','範圍大師');
+ const fixO=o=>{if(!o||typeof o!=='object')return;for(const k of Object.keys(o)){const v=o[k];if(typeof v==='string')o[k]=fixS(v);else if(Array.isArray(v)||(v&&typeof v==='object'&&!v.nodeType))fixO(v)}};
+ [KSD,K17,TN].forEach(fixO);
+ Object.values(SPEC).forEach(sp=>(sp.ab||[]).forEach(a=>{if(typeof a[1]==='string')a[1]=a[1].replace('元素互動爆炸','傳說互動爆炸').replace('與元素互動','與傳說互動')}));
+ UL21.gem[2]='裝備有 1～5 個孔，可以鑲入星核。同色星核湊滿 3 顆啟動星座共鳴；同一件裝備上鑲著特定兩色，那兩種元素傷害各 +6%。';
+ SKUD.icefall='從天而降的冰屬性技能：落地處生成冰晶（視同只剩 1 點生命、已凍結的敵人；穿著碎冰連鎖、超導核心或融化詞條的傳說時，可觸發對應的傳說互動）';
+ W23.forEach(r=>{if(typeof r[2]==='string')r[2]=r[2].replace('兩種本相在同一處互相否定，現實出現裂縫，所以會爆炸、融化、引爆：這就是元素互動。','兩種本相在同一處互相否定，現實會出現裂縫；只有少數傳說裝備能把這種裂縫引成爆炸。').replace(/同一件裝備上鑲著火＋朽、火＋寂、瞬＋寂、火＋肉、虛＋觀，那個互動傷害 ×1\.15/,'同一件裝備上鑲著火＋朽、火＋寂、瞬＋寂、火＋肉、虛＋觀，那兩種元素傷害各 +6%')});
+}catch(x){console.error('v35b text',x)}
+Object.keys(RXT21).forEach(k=>delete RXT21[k]);
+rxTxt21=function(el){const a=RXL35.filter(d=>S.lg&&S.lg[d.k]&&d.a.includes(el)).map(d=>d.n);return a.length?a.join('、'):'—'};
+tip21p=function(){if(G&&!G.tp21){G.tp21=1;tip('藥劑地面：用落點或新星技能砸中就會整片引爆；風系技能能把地面吹大')}};
+/* 辭典 */
+const GLX35=['元素互動一句話','互動傷害類型','屬性聯動的傳說詞條'];
+const gl35b=gl21;gl21=function(L){let o=gl35b(L);try{const cls=o.find(r=>r[1]==='屬性與元素的分類');o=o.filter(r=>r[0]!=='元素互動'&&!GLX35.includes(r[1]));if(cls)o.push(['戰鬥','屬性與元素的分類',String(cls[2]).split('\n').filter(l=>!/互動/.test(l)).join('\n')]);o=o.map(r=>{let b=String(r[2]);
+ b=b.replace('兩種本相在同一處互相否定，現實出現裂縫，所以會爆炸、融化、引爆：這就是元素互動。','兩種本相在同一處互相否定，現實會出現裂縫；只有少數傳說裝備能把這種裂縫引成爆炸。')
+  .replace(/同一件裝備上鑲著([^，]*)，那個互動傷害 ×1\.15/,'同一件裝備上鑲著$1，那兩種元素傷害各 +6%')
+  .replace('最後用能互動的元素引爆','最後用落點或新星技能引爆')
+  .replace('• 物理暴擊命中冰凍目標會觸發「擊碎」','• 穿著「碎冰連鎖」時，物理暴擊命中冰凍目標會觸發「擊碎」')
+  .replace('超導：+30%','超導（超導核心）：+30%')
+  .replace('、元素互動（引爆、擊碎、超導電弧）','、傳說互動（擊碎、電漿等）').replace('爆炸傷害不再觸發元素互動或附加異常','爆炸傷害不再觸發傳說互動或附加異常')
+  .replace('。可被引爆（對腐蝕目標）。','。').replace('被火焰命中會「引爆」。','').replace('火焰命中流血的敵人觸發「沸血」，流血不會被消耗。','')
+  .replace('冰凍目標被物理暴擊會「擊碎」，被閃電命中會「超導」。','')
+  .replace('每觸發一次元素反應，傷害 +6%（最多 11 層，6 秒內未觸發則歸零）','命中身上有 2 種以上異常的敵人時，傷害 +6%（最多 11 層，6 秒內沒有再觸發就歸零）')
+  .replace('◆ 互動強化：元素互動傷害 ×1.4，連鎖技能多連鎖 1 次','◆ 元素強化：元素增傷 +25%，連鎖技能多連鎖 1 次');
+ return[r[0],r[1],b.trim()]});
+ const tn={phys:'物理',fire:'火焰',ice:'冰冷',elec:'閃電',blood:'鮮血',dark:'黑暗',corr:'腐蝕',holy:'神聖',area:'範圍',chain:'連鎖'};
+ const nm=k=>{const b=EQ.find(x=>x.rar>=4&&!x.cut35&&(x.mods||[]).includes(k));return b?b.n:''};
+ o.push(['傳說互動','總覽','元素之間沒有共通的互動。只有穿著特定傳說裝備時，對應的「傳說互動」才會觸發：\n• 每種互動同一隻敵人每秒最多一次\n• 互動傷害吃標籤加成（例：電漿＝閃電、範圍），也吃該元素的增傷\n• 互動傷害不會再觸發互動，也不會暴擊\n• 藥劑地面不看元素：被落點或新星技能砸中就整片引爆']);
+ o.push(['技能','冰晶','從天而降的冰屬性技能（冰屬性的落點技能與位移落地）會在落點生成冰晶，最多同時 6 個、持續 6 秒。冰晶視同只剩 1 點生命、已凍結的敵人：穿著擊碎、超導、融化對應的傳說時，打中冰晶就會觸發那個傳說互動。冰晶不會攻擊、不掉寶、不算擊殺。冰凍藥劑落地也會生成冰晶。']);
+ RXL35.forEach(d=>{const lg=LGN[d.k]||[];o.push(['傳說互動',d.n,(nm(d.k)?'來源：'+nm(d.k)+'（'+(lg[1]||d.n)+'）\n':'')+(lg[2]||d.t)+'\n傷害類型：'+tn[d.el]+'｜標籤：'+d.tg.map(x=>tn[x]||x).join('、')])})}catch(x){console.error('v35b gl',x)}return o};
 
 /* ===== 啟動 ===== */
 let acc=0,last=performance.now();
