@@ -874,7 +874,7 @@ ZS.kt+=dt;if(ZS.kt>=10){ZS.kt=0;if(!ZS.boss)G.kps=G.kps*.8+ZS.kw/10*.2;ZS.kw=0}
 TG1=target();const r=rm();
 if(!ZS.boss){ZS.sp-=dt;const tgt=6+Math.min(4,Math.floor(zL()/12))+r.el+spA34();if(ZS.sp<=0&&EN.filter(x=>!x.crys).length<tgt){ZS.sp=1/spM34();ZS.n++;spawn(ZS.n%(10-r.el*2)===0)}}
 pAI(dt);k19Tick(dt);EN.forEach(e=>{if(e.hp>0)eAI(e,dt);if(e.rfL>0){e.rfL-=dt}});EN=EN.filter(e=>e.hp>0);
-for(const p of PR){(p.tr=p.tr||[]).push([p.x,p.y]);if(p.tr.length>7)p.tr.shift();if(p.k!=='arrow'&&G.set.fx<2&&rnd()<.3)fxe(p.x,p.y,p.el,1);p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.o&&p.o.tg&&p.o.tg.includes('wind'))windSw(p.x,p.y,16);p.l-=dt;for(const e of EN){if(e.hp>0&&!p.h.includes(e)&&Math.hypot(e.x-p.x,e.y-p.y)<e.r+5){hitE(e,p.m,p.el,p.o);if(S.ks.q_boom&&e.hp>0&&rnd()<.3*S.ks.q_boom)hitE(e,p.m,p.el,Object.assign({},p.o,{al:1,ex:0}));if(S.lg.o_dawn&&!p.dw&&rnd()<.3)for(let i=0;i<3&&PR.length<150;i++){const a=rnd()*6.283;PR.push({x:e.x,y:e.y,vx:Math.cos(a)*380,vy:Math.sin(a)*380,l:.6,m:p.m*.4,el:'holy',o:Object.assign({},p.o,{ex:0}),pi:0,h:[e],chp:0,k:p.k,dw:1})}if(p.chp>0)chainP(p,e);if(p.pi>0){p.pi--;p.h.push(e);if(S.ks.q_pierce)p.m*=1+.15*S.ks.q_pierce}else p.l=0;break}}}
+for(const p of PR){(p.tr=p.tr||[]).push([p.x,p.y]);if(p.tr.length>7)p.tr.shift();if(p.k!=='arrow'&&G.set.fx<2&&rnd()<.3)fxe(p.x,p.y,p.el,1);p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.o&&p.o.tg&&p.o.tg.includes('wind'))windSw(p.x,p.y,16);p.l-=dt;for(const e of EN){if(e.hp>0&&!p.h.includes(e)&&Math.hypot(e.x-p.x,e.y-p.y)<e.r+5){hitE(e,p.m,p.el,p.o);if(S.ks.q_boom&&e.hp>0&&rnd()<.3*S.ks.q_boom)hitE(e,p.m,p.el,Object.assign({},p.o,{al:1,ex:0}));if(S.lg.o_dawn&&!p.dw&&rnd()<.3)for(let i=0;i<3&&PR.length<150;i++){const a=rnd()*6.283;PR.push({x:e.x,y:e.y,vx:Math.cos(a)*380,vy:Math.sin(a)*380,l:.6,m:p.m*.4,el:'holy',o:Object.assign({},p.o,{ex:0,tg:elTg36(p.o&&p.o.tg,'holy')}),pi:0,h:[e],chp:0,k:p.k,dw:1})}if(p.chp>0)chainP(p,e);if(p.pi>0){p.pi--;p.h.push(e);if(S.ks.q_pierce)p.m*=1+.15*S.ks.q_pierce}else p.l=0;break}}}
 PR=PR.filter(p=>p.l>0&&p.x>-20&&p.x<W+20&&p.y>-20&&p.y<H+20);
 for(const p of EP){(p.tr=p.tr||[]).push([p.x,p.y]);if(p.tr.length>7)p.tr.shift();p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt;if(Math.hypot(P.x-p.x,P.y-p.y)<P.r+4){hurtP(p.dmg,p.src,p.e);p.l=0}}EP=EP.filter(p=>p.l>0);
 for(const t of TL){t.l+=dt;if(t.l>=t.tot){t.done=1;resTel(t)}}TL=TL.filter(t=>!t.done);
@@ -1468,8 +1468,8 @@ function v12Tick(dt){v15Tick(dt);v16Tick(dt);const L=S.lg;if(!L)return;cxTick();
  if(L.o_brood)AL.forEach(a=>{if(!a.sm&&!a.bd&&a.t<=dt*2){a.bd=1;for(let i=0;i<2;i++)AL.push({x:a.x+ri(-15,15),y:a.y+ri(-15,15),t:6,at:0,hp:1,mm:.3,sm:1})}});
  if(L.o_dragon){P.drT=(P.drT||0)+dt;if(P.drT>=10){const tg=TG1&&TG1.hp>0?TG1:EN.find(q=>q.hp>0);if(tg){P.drT=0;boom(tg.x,tg.y,100,3*L.o_dragon,mel35(),'龍息',mtg35(['area']))}}}
  if(L.o_seer&&T>=(P.seerT||0)&&!P.seerR){P.seerR=1}
- for(const c of PC2){c.t-=dt;c.tk-=dt;if(c.tk<=0){c.tk=1;EN.forEach(q=>{if(q.hp>0&&Math.hypot(q.x-c.x,q.y-c.y)<70){hitE(q,.3,'corr',{al:1,dot:1,nore:1,noap:1,noex:1});applyS(q,'corr',1,{})}});pt(c.x,c.y,ELC.corr,4)}}
- for(const c of CRK){c.t-=dt;c.tk-=dt;if(c.tk<=0){c.tk=.5;EN.forEach(q=>{if(q.hp>0&&Math.hypot(q.x-c.x,q.y-c.y)<60)hitE(q,.3,'dark',{al:1,dot:1,nore:1,noap:1,noex:1})});pt(c.x,c.y,ELC.dark,4)}}
+ for(const c of PC2){c.t-=dt;c.tk-=dt;if(c.tk<=0){c.tk=1;EN.forEach(q=>{if(q.hp>0&&Math.hypot(q.x-c.x,q.y-c.y)<70){hitE(q,.3,'corr',{al:1,dot:1,nore:1,noap:1,noex:1,tg:['corr','area']});applyS(q,'corr',1,{})}});pt(c.x,c.y,ELC.corr,4)}}
+ for(const c of CRK){c.t-=dt;c.tk-=dt;if(c.tk<=0){c.tk=.5;EN.forEach(q=>{if(q.hp>0&&Math.hypot(q.x-c.x,q.y-c.y)<60)hitE(q,.3,'dark',{al:1,dot:1,nore:1,noap:1,noex:1,tg:['dark','ground']})});pt(c.x,c.y,ELC.dark,4)}}
  for(let i=PC2.length-1;i>=0;i--)if(PC2[i].t<=0)PC2.splice(i,1);for(let i=CRK.length-1;i>=0;i--)if(CRK[i].t<=0)CRK.splice(i,1);
  for(let i=RPQ.length-1;i>=0;i--)if(T>=RPQ[i].t){const n=RPQ[i].n;RPQ.splice(i,1);P.cd[n]=0;cast(n,1,1)}}
 function lgMul2(e,el){const L=S.lg;let m=emMul(el);if(e.boss&&L.o_crown)m*=1+.2*L.o_crown*(e.hp<e.mh*.5?2:1);if(e.boss)m*=S.colBoss||1;if(L.o_frost&&e.ch&&e.ch.s>0)m*=1+.04*Math.min(5,e.ch.s)*L.o_frost;if(L.o_glac&&e.fz>0)m*=1+.25*L.o_glac;
@@ -2607,7 +2607,7 @@ const k19D23d=k19D;k19D=function(e){let m=k19D23d(e);const L=S.lg||{};if(L.s_hea
 /* 風系命中：颶心的小旋風、風暴之眼的颶眼 */
 const EYE23=[];
 const k20React23=k20React;k20React=function(e,el,cr,v,o){k20React23(e,el,cr,v,o);try{if(!o||o.al||o.dot||!o.tg||!o.tg.includes('wind')||!e)return;const L=S.lg||{};
- if(L.w_cyc&&T>=(P.cyT||0)){P.cyT=T+.25;const q=EN.filter(q=>q!==e&&q.hp>0&&!q.crys&&Math.hypot(q.x-e.x,q.y-e.y)<160).sort((a,b)=>Math.hypot(a.x-e.x,a.y-e.y)-Math.hypot(b.x-e.x,b.y-e.y))[0];if(q){DD.push({a:[e.x,e.y,q.x,q.y],t:.15});setTimeout(()=>{if(q.hp>0)hitE(q,.4,'phys',NO19)},0)}}
+ if(L.w_cyc&&T>=(P.cyT||0)){P.cyT=T+.25;const q=EN.filter(q=>q!==e&&q.hp>0&&!q.crys&&Math.hypot(q.x-e.x,q.y-e.y)<160).sort((a,b)=>Math.hypot(a.x-e.x,a.y-e.y)-Math.hypot(b.x-e.x,b.y-e.y))[0];if(q){DD.push({a:[e.x,e.y,q.x,q.y],t:.15});setTimeout(()=>{if(q.hp>0)hitE(q,.4,'phys',Object.assign({},NO19,{tg:['phys','wind']}))},0)}}
  if(L.y_eye&&T>=(e.eyT||0)&&EYE23.length<8){e.eyT=T+3;EYE23.push({e,t:T+3,c:ctx35()})}}catch(x){}};
 const k22Tick23=k22Tick;k22Tick=function(dt){k22Tick23(dt);try{if(!P||!G)return;const L=S.lg||{};
  if(L.c_song&&P.bf&&P.bf.length)P.mp=Math.min(S.mp,P.mp+S.mp*.01*dt);
@@ -2711,7 +2711,7 @@ const k19Fin24=k19Fin;k19Fin=function(S0){k19Fin24(S0);try{const L=S0.lg||{},k=S
  /* 激昂：增益生效時攻速 +20% */}catch(x){}};
 const dodge24=dodge;dodge=function(){const d0=P&&P.dcd;dodge24();if(P&&P.dcd>0&&P.dcd!==d0)P.yp24T=T+3};
 const spHit24=spHit;spHit=function(e,v,el,cr,m){const r=spHit24(e,v,el,cr,m);try{const L=S.lg||{};if(L.y_gaze&&cr&&e&&T>=(P.gz24T||0)){P.gz24T=T+.25;const x=e.x,y=e.y,c5=ctx35();setTimeout(()=>EN.forEach(q=>{if(q!==e&&q.hp>0&&!q.crys&&Math.hypot(q.x-x,q.y-y)<100)hitE(q,.5,el||'phys',Object.assign({},NO19,{tg:c5.tg}))}),0)}}catch(x){}return r};
-const k20React24=k20React;k20React=function(e,el,cr,v,o){k20React24(e,el,cr,v,o);try{const L=S.lg||{};if(L.y_cleave&&o&&!o.al&&!o.dot&&o.tg&&o.tg.includes('melee')&&e&&rnd()<.25)setTimeout(()=>{if(e.hp>0)hitE(e,.6,el||'phys',NO19)},0)}catch(x){}};
+const k20React24=k20React;k20React=function(e,el,cr,v,o){k20React24(e,el,cr,v,o);try{const L=S.lg||{};if(L.y_cleave&&o&&!o.al&&!o.dot&&o.tg&&o.tg.includes('melee')&&e&&rnd()<.25){const tg6=o.tg;setTimeout(()=>{if(e.hp>0)hitE(e,.6,el||'phys',Object.assign({},NO19,{tg:tg6}))},0)}}catch(x){}};
 const cast24=cast;cast=function(n,fc,rp){const r=cast24.apply(this,arguments);try{if(r!==false&&S.lg&&S.lg.y_sea&&!rp){P.sea24=(P.sea24||0)+1;if(P.sea24>=5){P.sea24=0;P.sea24T=T+4;ft(P.x,P.y-40,'星海','#9fd8ff',true)}}}catch(x){}return r};
 /* --- 傳說的隨機詞綴：和傳說詞條同標籤的詞綴權重 ×3 --- */
 const TAGW24=[[/火焰|燃燒|焚/,['tb_fire']],[/冰|凍|寂/,['tb_ice']],[/閃電|麻痺|雷|瞬/,['tb_elec']],[/鮮血|流血|吸血|血/,['tb_blood','ls']],[/黑暗|暗蝕|暗|虛/,['tb_dark']],[/腐蝕|毒|朽/,['tb_corr']],[/風/,['tb_wind']],[/光環/,['tb_aura']],[/增益/,['tb_buff']],[/藥劑/,['tb_potion']],[/落點|隕/,['tb_ground']],[/新星/,['tb_nova']],[/護盾/,['tb_shield']],[/治療|回血/,['tb_heal','rg']],[/位移|翻滾|移速/,['tb_move','mv']],[/暴擊/,['crit','critd']],[/召喚/,['tb_minion']],[/投射物|箭/,['tb_proj']],[/近戰/,['tb_melee']],[/範圍/,['area','tb_area']],[/異常|持續/,['tb_dot']],[/攻速|攻擊速度/,['as']],[/護甲|減免|生命/,['ar','hp','dr']],[/魔力/,['mpr']]];
@@ -2904,10 +2904,10 @@ function monHtml25(){const b=monB25(),zs=mi=>ZN.map((z,i)=>z[3]&&z[3].includes&&
 try{EQ.forEach(b=>{if(MX25[b.n]!==undefined){b.src=['只由「'+M[MX25[b.n]][0]+'」掉落'];b.home='m'}})}catch(x){}
 const homeN25=homeN;homeN=function(b){return b&&MX25[b.n]!==undefined?M[MX25[b.n]][0]:homeN25(b)};
 /* 專屬傳說效果 */
-const spHit25c=spHit;spHit=function(e,v,el,cr,m){spHit25c.apply(this,arguments);try{const L=S.lg;if(L.x_ghost&&el==='ice'&&rnd()<.15&&e&&e.hp>0){ft(e.x,e.y-28,'幽魂','#9fdcff');hitE(e,(m||1)*.6,'ice',{al:1,nore:1,noap:1,sum:1,tg:ctx35().tg})}}catch(x){}};
+const spHit25c=spHit;spHit=function(e,v,el,cr,m){spHit25c.apply(this,arguments);try{const L=S.lg;if(L.x_ghost&&el==='ice'&&rnd()<.15&&e&&e.hp>0){ft(e.x,e.y-28,'幽魂','#9fdcff');hitE(e,(m||1)*.6,'ice',{al:1,nore:1,noap:1,sum:1,tg:elTg36(ctx35().tg,'ice')})}}catch(x){}};
 const k20M25c=k20M;k20M=function(e,el,o){let m=k20M25c(e,el,o);try{const L=S.lg;if(L.x_stitch&&el==='blood'&&P.hp>=S.hp*.9)m*=1.2;if(L.x_knight&&e&&e.el)m*=1.2;if(L.x_thief&&el==='dark'&&P.mp>=S.mp*.99)m*=1.2}catch(x){}return m};
 const killE25d=killE;killE=function(e){const was=e&&!e.dc&&!e.crys;killE25d.apply(this,arguments);try{if(!was)return;const L=S.lg;if(L.x_stitch)heal(S.hp*.03);if(L.x_thief)P.mp=Math.min(S.mp,P.mp+S.mp*.02)}catch(x){}};
-const hurtP25c=hurtP;hurtP=function(raw,src,e,pure){const h=P.hp;const r=hurtP25c.apply(this,arguments);try{if(S.lg.x_worm&&P.hp<h&&rnd()<.1&&T>=(P.wm25||0)){P.wm25=T+.5;boom(P.x,P.y,90,S.ar*.5/Math.max(1,S.atk),'phys','震地')}}catch(x){}return r};
+const hurtP25c=hurtP;hurtP=function(raw,src,e,pure){const h=P.hp;const r=hurtP25c.apply(this,arguments);try{if(S.lg.x_worm&&P.hp<h&&rnd()<.1&&T>=(P.wm25||0)){P.wm25=T+.5;boom(P.x,P.y,90,S.ar*.5/Math.max(1,S.atk),'phys','震地',['phys','area'])}}catch(x){}return r};
 const dodge25c=dodge;dodge=function(){const d0=P&&P.dcd;dodge25c.apply(this,arguments);try{if(S.lg.x_bat&&P.dcd>0&&P.dcd!==d0){EN.filter(q=>q.hp>0).sort((a,b)=>Math.hypot(a.x-P.x,a.y-P.y)-Math.hypot(b.x-P.x,b.y-P.y)).slice(0,3).forEach(q=>{DD.push({a:[P.x,P.y,q.x,q.y],t:.2});hitE(q,.4,mel35(),{al:1,nore:1,sum:1,tg:mtg35(['proj'])})})}}catch(x){}};
 const v23L25c=v23L;v23L=function(g,L){v23L25c(g,L);try{LG25.forEach(a=>{if(L[a[0]])a[3].forEach(([k,v])=>g[k]=(g[k]||0)+v*L[a[0]])})}catch(x){}};
 
@@ -4249,6 +4249,32 @@ const gl35b=gl21;gl21=function(L){let o=gl35b(L);try{const cls=o.find(r=>r[1]===
  o.push(['傳說互動','總覽','元素之間沒有共通的互動。只有穿著特定傳說裝備時，對應的「傳說互動」才會觸發：\n• 每種互動同一隻敵人每秒最多一次\n• 互動傷害吃標籤加成（例：電漿＝閃電、範圍），也吃該元素的增傷\n• 互動傷害不會再觸發互動，也不會暴擊\n• 藥劑地面不看元素：被落點或新星技能砸中就整片引爆']);
  o.push(['技能','冰晶','從天而降的冰屬性技能（冰屬性的落點技能與位移落地）會在落點生成冰晶，最多同時 6 個、持續 6 秒。冰晶視同只剩 1 點生命、已凍結的敵人：穿著擊碎、超導、融化對應的傳說時，打中冰晶就會觸發那個傳說互動。冰晶不會攻擊、不掉寶、不算擊殺。冰凍藥劑落地也會生成冰晶。']);
  RXL35.forEach(d=>{const lg=LGN[d.k]||[];o.push(['傳說互動',d.n,(nm(d.k)?'來源：'+nm(d.k)+'（'+(lg[1]||d.n)+'）\n':'')+(lg[2]||d.t)+'\n傷害類型：'+tn[d.el]+'｜標籤：'+d.tg.map(x=>tn[x]||x).join('、')])})}catch(x){console.error('v35b gl',x)}return o};
+
+/* ===== 第 36 版：造成傷害、範圍或效果的傳說詞條標明傷害類型與標籤 ===== */
+VER='v36';try{VERD='2026-12-15'}catch(x){}
+const EL36=['phys','fire','elec','ice','blood','dark','corr','holy'];
+function elTg36(tg,el){const a=(tg||[]).filter(x=>!EL36.includes(x)&&x!==el);a.unshift(el);return a}
+/* F＝沿用觸發它的技能；M＝主元素；其他＝固定元素 */
+const LT36={
+ burst:['F'],y_world:['F','觸發它的近戰技能'],y_gaze:['F'],y_cleave:['F','觸發它的近戰技能'],o_zero:['F'],y_eye:['F','觸發它的風系技能'],x35_boom:['F','觸發它的投射物技能'],x35_spl:['F','觸發它的近戰技能'],
+ x35_ret:['F','原本的投射物技能'],o_gear:['F','原本的投射物技能'],o_replay:['F','原本的攻擊技能'],n_star:['F','觸發它的攻擊技能',['nova']],
+ shadow:['M',['nova']],storm:['M',['nova']],retal:['M',['nova']],n_soul:['M',['area']],o_trail:['M',['ground']],
+ o_dragon:['M',['area']],o_magnet:['M',[]],x_bat:['M',['proj']],
+ o_spore:['corr',['corr','area']],o_rift:['dark',['dark','ground']],w_cyc:['phys',['phys','wind']],x_worm:['phys',['phys','area']],
+ o_brood:['phys',['minion']],o_host:['phys',['minion']],
+ o_dawn:['S','holy','投射物技能'],x_ghost:['S','ice','冰冷技能']
+};
+function tagTxt36(k){const d=LT36[k],tn=x=>TAGK[x]||x;if(d){
+ if(d[0]==='F')return'〔傷害與標籤：跟'+(d[1]||'觸發它的技能')+'相同'+(d[2]?'，另加「'+d[2].map(tn).join('、')+'」':'')+'〕';
+ if(d[0]==='M')return'〔傷害：主元素｜標籤：主元素'+(d[1].length?'、'+d[1].map(tn).join('、'):'')+'〕';
+ if(d[0]==='S')return'〔傷害：'+tn(d[1])+'｜標籤：'+tn(d[1])+'，其餘跟觸發它的'+d[2]+'相同〕';
+ return'〔傷害：'+tn(d[0])+'｜標籤：'+d[1].map(tn).join('、')+'〕'}
+ const r=(typeof RXL35!=='undefined'?RXL35:[]).find(x=>x.k===k);if(r)return'〔傷害：'+tn(r.el)+'｜標籤：'+r.tg.map(tn).join('、')+'〕';
+ if(k==='m_plague')return'〔效果：腐蝕異常，不造成傷害〕';return''}
+(function(){try{Object.keys(LGN).forEach(k=>{const a=LGN[k];if(!a||typeof a[2]!=='string')return;const s=tagTxt36(k);if(!s)return;
+ a[2]=a[2].replace(/（沿用技能的元素與標籤）/,'').replace(new RegExp('^'+a[1]+'：'),'').replace(/（標籤：[^）]*）$/,'').replace(/〔[^〕]*〕$/,'')+s})}catch(x){console.error('v36 lt',x)}})();
+const gl36=gl21;gl21=function(a){const o=gl36.apply(this,arguments);try{o.push(['傳說詞條','標籤怎麼看','會自己造成傷害、範圍或效果的傳說詞條，最後都有〔 〕標明：\n• 〔傷害：火焰｜標籤：火焰、範圍〕：固定元素，吃這些標籤的技能加成\n• 〔傷害：主元素｜標籤：主元素、新星〕：主元素是傷害最高的已裝備技能的元素\n• 〔傷害與標籤：跟觸發它的技能相同〕：觸發它的技能吃什麼加成，這個效果就吃什麼加成\n• 〔效果：…，不造成傷害〕：只附加異常，不吃傷害加成'])}catch(x){console.error('v36 gl',x)}return o};
+try{CHL.unshift(['v36',VERD,'傳說詞條標明傷害類型與標籤',['會自己造成傷害、範圍或效果的傳說詞條，說明最後都用〔 〕標出傷害類型與適用標籤（共 37 條）','颶心、九重、孢子、裂隙、巨蟲甲殼原本不吃任何標籤加成，現在補上對應標籤（例：孢子＝腐蝕、範圍；裂隙＝黑暗、落點）','晨曦的神聖光矢、幽魂寒燈的幽魂改用自己的元素標籤，不再吃原技能的元素加成','辭典「傳說詞條」新增「標籤怎麼看」']])}catch(x){}
 
 /* ===== 啟動 ===== */
 let acc=0,last=performance.now();
