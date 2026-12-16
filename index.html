@@ -1071,7 +1071,7 @@ function mv(i,d){const j=i+d;if(j<0||j>3)return;[G.sk[i],G.sk[j]]=[G.sk[j],G.sk[
 function cd2(n){const k=SK[n],c=G.cond[n]||(k.t==='spin'?3:1);G.cond[n]=c%5+1;R.k()}
 R.p=()=>{const star=G.star?`<div class="card" style="border-left:4px solid #e7bd4b"><h4>✦ 終極星圖</h4><span class="mu">已取得。開啟後所有區域的怪物提升至 Lv60，裝備掉落也以 Lv60 為準。</span><br><button data-a="togStar" style="${G.starOn?'border-color:#e7bd4b;color:#e7bd4b':''}">${G.starOn?'星圖：已啟用（點擊關閉）':'星圖：未啟用（點擊啟用）'}</button></div>`:`<div class="card"><h4>✦ 終極星圖</h4><span class="mu">達到 Lv60 取得：將所有區域提升至 60 等。</span></div>`;
 $('#v-p').innerHTML=star+ZN.map((z,i)=>{if(i===7)return'';const open=i<=G.zmax,bs=B[i],mon=[...new Set(z[5])].slice(0,4).map(m=>M[m][0]).join('、')+(i>=6?'…':''),L=G.starOn?60:i<7?z[2]:60+G.rift.d,ex=EQ.filter(b=>b.ex&&b.z===i&&i<7).map(b=>b.n).join('、')||'終極裝備（15%）',k=Math.min(G.kps,.2)*60,gm=(3.5*(1+.1*(L-1))).toFixed(0),xm=(M[z[5][0]][6]*Math.pow(1.06,L-1)).toFixed(0),sb=SUBS(i);
-if(i!==G.zone&&!ZOP[i])return`<div class="card zc" style="border-left:4px solid ${z[4]}"><b>${z[0]}</b> <span class="mu">${G.starOn&&i<7?'星圖 Lv60':'Lv'+(i<7?z[1]+'–'+z[2]:'60+')}</span><span style="float:right">${open?`<button data-a="setZone" data-p='[${i}]'>前往</button>`:'<span class="dn">未解鎖</span>'}<button data-a="zTog" data-p='[${i}]'>展開</button></span></div>`;return`<div class="card" style="border-left:4px solid ${z[4]}"><h4>${z[0]} <span class="mu">${G.starOn&&i<7?'星圖 Lv60':'Lv'+(i<7?z[1]+'–'+z[2]:'60+')}</span>${i!==G.zone?`<button data-a="zTog" data-p='[${i}]' style="float:right">收合</button>`:'<span class="up" style="float:right">目前區域</span>'}</h4><div class="mu">${z[6]}</div>${kv([['怪物',mon],['首領',bs[0]+bossTip25(i)],['專屬掉落',ex],['風險',i<3?'低':i<6?'中':'高'],['每分鐘預估',`${k.toFixed(1)} 擊殺｜${(k*gm).toFixed(0)} 金｜${(k*xm).toFixed(0)} 經驗`],G.star&&i<7?['區域精通',mstTxt(i)]:null,G.star&&i<7?['歸屬傳說收藏',colTxt(i)]:null,i===7?['目前層數',G.rift.d]:null,i===7?['裂界詞綴',G.rift.aff.map(a=>RA[a].n).join('；')||'無']:null])}${open?(i<7&&!G.starOn?sb.map((w,k2)=>`<button data-a="setZone" data-p='[${i},${k2}]' style="${G.zone===i&&(G.sz||0)===k2?'border-color:#e88b3a;color:#e88b3a':''}">${szN26(i,k2)}Lv${w[0]}–${w[1]}${G.zone===i&&(G.sz||0)===k2?'（目前）':''}</button>`).join(''):`<button data-a="setZone" data-p='[${i}]'>${G.zone===i?'目前區域':'前往'}</button>`):'<span class="dn">需擊敗前一區首領解鎖</span>'}</div>`}).join('')};
+if(i!==G.zone&&!ZOP[i])return`<div class="card zc" style="border-left:4px solid ${z[4]}"><b>${z[0]}</b> <span class="mu">${G.starOn&&i<7?'星圖 Lv60':'Lv'+(i<7?z[1]+'–'+z[2]:'60+')}</span><span style="float:right">${open?`<button data-a="setZone" data-p='[${i}]'>前往</button>`:'<span class="dn">未解鎖</span>'}<button data-a="zTog" data-p='[${i}]' aria-label="展開" style="min-width:40px">▸</button></span></div>`;return`<div class="card" style="border-left:4px solid ${z[4]}"><h4>${z[0]} <span class="mu">${G.starOn&&i<7?'星圖 Lv60':'Lv'+(i<7?z[1]+'–'+z[2]:'60+')}</span>${i!==G.zone?`<button data-a="zTog" data-p='[${i}]' style="float:right" aria-label="收起">▾</button>`:'<span class="up" style="float:right">目前區域</span>'}</h4><div class="mu">${z[6]}</div>${kv([['怪物',mon],['首領',bs[0]+bossTip25(i)],['專屬掉落',ex],['風險',i<3?'低':i<6?'中':'高'],['每分鐘預估',`${k.toFixed(1)} 擊殺｜${(k*gm).toFixed(0)} 金｜${(k*xm).toFixed(0)} 經驗`],G.star&&i<7?['區域精通',mstTxt(i)]:null,G.star&&i<7?['歸屬傳說收藏',colTxt(i)]:null,i===7?['目前層數',G.rift.d]:null,i===7?['裂界詞綴',G.rift.aff.map(a=>RA[a].n).join('；')||'無']:null])}${open?(i<7&&!G.starOn?sb.map((w,k2)=>`<button data-a="setZone" data-p='[${i},${k2}]' style="${G.zone===i&&(G.sz||0)===k2?'border-color:#e88b3a;color:#e88b3a':''}">${szN26(i,k2)}Lv${w[0]}–${w[1]}${G.zone===i&&(G.sz||0)===k2?'（目前）':''}</button>`).join(''):`<button data-a="setZone" data-p='[${i}]'>${G.zone===i?'目前區域':'前往'}</button>`):'<span class="dn">需擊敗前一區首領解鎖</span>'}</div>`}).join('')};
 function togStar(){if(!G.star)return;G.starOn^=1;initBattle();R.p()}
 function setZone(z,sz){if(G.tl)G.tl.cur=-1;G.zone=z;G.sz=sz||0;initBattle();cm();go('b')}
 const enhC=(n,lv)=>({g:n>10?Math.round(20000*Math.pow(1.6,n-10)):Math.round((n<=5?100*n:500*n)*(1+(lv||1)/20)),m:n<=5?2*n:5*n});
@@ -3374,7 +3374,7 @@ function tOther27(){G.set.tor27=G.set.tor27?0:1;R.t()}
 const Rt27=R.t;R.t=function(){Rt27.apply(this,arguments);try{const el=$('#v-t');if(!el||!ul26ok('t'))return;const o=el.querySelector&&el.querySelector('.ta26');if(o&&o.remove)o.remove();const p=play27(),t=ty27(p.main),tb=p.sec?ty27(p.sec):null;
  ins26(el,`<div class="card rc27"><h4>依技能推薦　<span class="chip26">${t.n}</span>${tb?`<span class="chip26">${tb.n}</span>`:''}</h4><div class="mu" style="line-height:1.6">${recTxt27(p)}</div>
  <div style="margin-top:4px">剩 ${tpts()} 點${G.lv<=30?'｜30 級前重置免費':''}</div>
- <button class="pri27" data-a="recGo27">依技能推薦</button><button data-a="tOther27">其他路線${G.set.tor27?' ▲':' ▼'}</button><button data-a="talReset">重置${G.lv<=30?'（免費）':'（'+fmtN(200*G.lv)+' 金）'}</button>
+ <button class="pri27" data-a="recGo27">依技能推薦</button><button data-a="tOther27">其他路線${G.set.tor27?' ▾':' ▸'}</button><button data-a="talReset">重置${G.lv<=30?'（免費）':'（'+fmtN(200*G.lv)+' 金）'}</button>
  ${G.set.tor27?`<div style="margin-top:4px">${Object.keys(TA26).map(k=>`<button data-a="tAuto26" data-p='["${k}"]'>${TA26[k][1]}路線</button>`).join('')}</div>`:''}</div>`)}catch(x){}};
 /* 專精：推薦卡＋★；自動專精 */
 function spNext27(p){for(const x of recSp27(p)){if(!G.specs.some(s=>s.id===x[0]&&s.ab===x[1]))return x}return null}
@@ -4647,6 +4647,84 @@ SMC38=null;try{smp().v++}catch(x){}
 /* 打完界主（沒開重複挑戰）：只切到星圖，角色留在原世界繼續刷 */
 rpJump41=function(){RPJ41=0;if(!tlOn()||rp41On()||ZS.boss)return;go('p2');ban('選下一個世界；還沒選之前會繼續刷這個世界','#ffd34d')};
 try{CHL.unshift(['v42',VERD,'星圖相鄰就相連',['星圖上不再有道路：相鄰的世界一律相連','完成一個世界，旁邊 6 個世界都會開放','詞綴疊加照相鄰算：相鄰世界的詞綴都會疊上來，夢蝕 150 以上隔一格的也會疊','打完界主切到星圖時，角色留在原世界繼續刷，選了下一個世界才離開']])}catch(x){}
+/* ===== 第 43 版：稱號劇情成就移到選單、檢視卡片可收合、天賦與專精合併 ===== */
+VER='v43';try{VERD='2026-12-16'}catch(x){}
+/* ---- 分頁：角色只剩 角色｜技能｜天賦・專精；稱號・劇情・成就只從選單進 ---- */
+try{const T43=[['h','角色'],['k','技能'],['t','天賦・專精']];['h','k','t','e'].forEach(k=>SUBT[k]=T43);delete SUBT.ach;delete SUBT.cst}catch(x){}
+try{const b=document.querySelector('nav button[data-v="h"]');if(b)b.dataset.g='h,k,e,t'}catch(x){}
+try{if(UL21.t)UL21.t[1]='天賦・專精'}catch(x){}
+{const f=go;go=function(v){if(v==='e')v='t';arguments[0]=v;return f.apply(this,arguments)}}
+{const f=menuM;menuM=function(){const m0=modal;modal=function(h,c){h=String(h).replace(`<button data-a="menuGo" data-p='["e"]'>專精</button>`,'').replace(`data-p='["t"]'>天賦</button>`,`data-p='["t"]'>天賦・專精</button>`);return m0(h,c)};try{return f.apply(this,arguments)}finally{modal=m0}}}
+/* ---- 檢視用卡片：點標題收起／展開，只用箭頭 ---- */
+try{document.head.insertAdjacentHTML('beforeend',`<style id="st43">
+b.ch43{display:block}.ch43{cursor:pointer;position:relative;padding-right:28px!important;user-select:none;-webkit-tap-highlight-color:transparent}
+.ch43>.ar43{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:24px;text-align:center;font-size:16px;color:#c9b79c;line-height:1}
+.ch43>.ar43::after{content:'▾'}.card.cl43>.ch43>.ar43::after{content:'▸'}
+.card.cl43>:not(.ch43){display:none!important}.card.cl43>.ch43{margin-bottom:0}
+.hd43 .pts43{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.hd43 .pts43>span{flex:1;min-width:92px;border:1px solid #4a3d30;border-radius:8px;padding:5px 8px;background:#1b1612;font-size:13px}.hd43 .pts43 b{display:block;font-size:17px}
+.sum43 .g43{margin:8px 0 2px;color:#e7bd4b;font-size:13px;font-weight:700;border-bottom:1px solid #3a3027;padding-bottom:2px}
+.sum43 .r43{display:grid;grid-template-columns:1fr auto;gap:0 8px;padding:3px 0;border-bottom:1px dashed #2e2620;font-size:14px}.sum43 .r43 b{text-align:right}.sum43 .r43 small{grid-column:1/3;color:#9a8f80;font-size:12px}
+.tg43{display:inline-block;font-size:11px;padding:0 5px;border-radius:6px;margin-left:4px;vertical-align:1px}.tg43.t{color:#e88b3a;border:1px solid #e88b3a}.tg43.s{color:#8cf;border:1px solid #8cf}
+.sum43 .fx43{padding:4px 0;border-bottom:1px dashed #2e2620;font-size:14px}.sum43 .fx43 .mu{font-size:12px}
+.sec43>.card{background:#15110e;border-color:#3a3027}.sec43 #tsv{margin:0 -6px;width:calc(100% + 12px)}
+</style>`)}catch(x){}
+function ck43(v,t){return v+':'+String(t||'').replace(/[\d\s.,:：／/()（）%+−\-｜|★☆·・、]/g,'').slice(0,10)}
+const COLV43=['h','k','ach','d','mon','p3','cst','tem','g','i'];
+function col43(root,v,allowB){if(!root||!root.querySelectorAll)return;G.set.cl43=G.set.cl43||{};const C=G.set.cl43;
+ root.querySelectorAll('.card').forEach(c=>{if(c.dataset.c43)return;const f=c.firstElementChild;if(!f||!(f.tagName==='H4'||allowB&&f.tagName==='B'))return;if(c.classList.contains('nc43'))return;
+  const k=c.dataset.k43||ck43(v,f.textContent);c.dataset.c43=k;f.classList.add('ch43');f.setAttribute('data-a','tog43');f.setAttribute('data-p',JSON.stringify([k]));f.setAttribute('role','button');f.setAttribute('aria-expanded',C[k]?'false':'true');
+  f.insertAdjacentHTML('beforeend','<span class="ar43" aria-hidden="true"></span>');if(C[k])c.classList.add('cl43')})}
+function tog43(k){G.set.cl43=G.set.cl43||{};const C=G.set.cl43;if(C[k])delete C[k];else C[k]=1;
+ document.querySelectorAll('[data-c43]').forEach(c=>{if(c.dataset.c43!==k)return;c.classList.toggle('cl43',!!C[k]);const h=c.firstElementChild;if(h&&h.setAttribute)h.setAttribute('aria-expanded',C[k]?'false':'true')});
+ if(!C[k]&&k==='t:tree')try{tfit();tlab()}catch(x){}}
+COLV43.forEach(v=>{const f=R[v];if(!f)return;R[v]=function(){const r=f.apply(this,arguments);try{col43($('#v-'+v),v,v==='ach')}catch(x){}return r}});
+{const f=statM;statM=function(){const r=f.apply(this,arguments);try{col43($('#md .mod'),'st',1)}catch(x){}return r}}
+/* ---- 天賦・專精合併：一頁看點數、數值、效果，再往下是天賦樹與專精盤 ---- */
+const SPK43={hp:['最大生命',1],ar:['護甲',1],mp:['最大魔力',1],mpr:['魔力回復',1],as:['攻擊速度',1],tk:['受到傷害',1],dotm:['持續傷害',1],mnm:['召喚物傷害',1],mcap:['召喚上限',0]};
+const GRP43=[['屬性',k=>['str','agi','int','vit'].includes(k)],['召喚',k=>/^(mdur|mas|mcnt|mnm|mcap|tb_minion)$/.test(k)],['異常',k=>/^(pr_|lk_)/.test(k)||/^(sdur|burn|pois|pdur|dt_)/.test(k)],['傷害',k=>/^tb_/.test(k)&&k!=='tb_shield'&&k!=='tb_buff'&&k!=='tb_aura'||/^(dp|ds|more|crit|critd|as|cmul|atk|wd|dotm)$/.test(k)],['防禦與回復',k=>/^(hp|ar|arp|dr|rg|ls|th|evr|tk|mp|mpr|tb_shield)$/.test(k)],['其他',()=>true]];
+const st43=s=>String(s||'').replace(/<br\s*\/?>/g,'；').replace(/<[^>]*>/g,'').replace(/；\s*$/,'');
+const ps43=v=>(Math.round(v*1000)/10)+'%';
+function tal43(){const o={},fx=[],ks={};TN.forEach(n0=>{if(n0.root||!G.tal[n0.id])return;if(n0.ks){ks[n0.id]=1;return}
+  const n=n0.opts?n0.opts[tEnd(n0.arm)]:n0,ad=(k,v)=>{if(k&&v&&KN[k]!==undefined)o[k]=(o[k]||0)+v};ad(n.k,n.v);ad(n.k2,n.v2);if(n.sx)for(const q in n.sx)ad(q,n.sx[q]);
+  const d=st43(n.d),i=d.indexOf('獨特：');if(i>=0)fx.push(['t',n.name,d.slice(i+3)])});
+ try{k19F(ks)}catch(x){}Object.keys(ks).forEach(id=>{const n=TBY[id];if(n)fx.push(['t','◆ '+n.name,st43(n.d)+(ks[id]<1?'（同群第 2 個質變，效果 70%）':'')])});return{o,fx}}
+function spec43(){const o={},x={},fx=[],b=G.bd32&&BD32[G.bd32];if(!b)return{o,x,fx};
+ (G.bp32||[]).forEach(k=>{const i=+k.slice(1);if(k[0]==='p'){const m=(b.p[i]||[])[1]||{};for(const q in m){const v=m[q];
+   if(q==='tb'){for(const e in v){const kk='tb_'+e;if(KN[kk]!==undefined)o[kk]=(o[kk]||0)+v[e];else x['tb_'+e]=[TAGK&&TAGK[e]?TAGK[e]+'傷害':e,(x['tb_'+e]?x['tb_'+e][1]:0)+v[e],0]}}
+   else if(q==='dt'){for(const e in v){const kk='dt_'+e,p=x[kk];x[kk]=[({blood:'流血',phys:'物理'}[e]||e)+'傷害',p?(1+p[1])*(1+v[e])-1:v[e],1]}}
+   else if(q==='cmul')o.critd=(o.critd||0)+v;else if(SPK43[q]){const p=x[q],mu=SPK43[q][1];x[q]=[SPK43[q][0],p?(mu?(q==='tk'?1-(1-p[1])*(1-v):(1+p[1])*(1+v)-1):p[1]+v):v,mu]}
+   else if(KN[q]!==undefined)o[q]=(o[q]||0)+v;else x[q]=[q,(x[q]?x[q][1]:0)+v,0]}}
+  else{const f=bfx32(G.bd32,i);if(f)fx.push(['s','◆ '+f.n,st43(f.d)])}});return{o,x,fx}}
+function sum43(){const T=tal43(),S=ul26ok('e')?spec43():{o:{},x:{},fx:[]},rows=[];
+ new Set([...Object.keys(T.o),...Object.keys(S.o)]).forEach(k=>{const a=T.o[k]||0,c=S.o[k]||0,v=a+c;if(Math.abs(v)<1e-9)return;
+  let nt=a&&c?`天賦 +${fmt(k,a)}｜專精 +${fmt(k,c)}`:'';try{if(['str','agi','int'].includes(k)&&TC21N[k])nt=`另讓${TC21N[k]}技能 +${ps43(v*.004)}（每點 0.4%）`}catch(x){}rows.push([k,KN[k]||k,(v>0?'+':'')+fmt(k,v),nt,a&&c?'':a?'t':'s'])});
+ Object.keys(S.x).forEach(k=>{const[l,v,mu]=S.x[k];const tv=k==='tk'?'−'+ps43(v):k==='mcap'?'+'+v:'+'+ps43(v);rows.push([k,l,tv,mu?'乘算，跟其他來源相乘':'','s'])});
+ const tag=s=>s==='t'?'<span class="tg43 t">天賦</span>':s==='s'?'<span class="tg43 s">專精</span>':'';
+ const used=new Set();let h='';GRP43.forEach(([g,fn])=>{const rs=rows.filter(r=>!used.has(r)&&fn(r[0]));if(!rs.length)return;rs.forEach(r=>used.add(r));
+  h+=`<div class="g43">${g}</div>`+rs.map(r=>`<div class="r43"><span>${r[1]}${tag(r[4])}</span><b class="up">${r[2]}</b>${r[3]?`<small>${r[3]}</small>`:''}</div>`).join('')});
+ const fx=[...S.fx,...T.fx];
+ return`<div class="card sum43" data-k43="t:sum"><h4>加成總覽 <span class="mu" style="font-size:12px">天賦＋專精</span></h4>`+(h||'<div class="mu">還沒有點任何天賦或專精。</div>')+
+  `<div class="g43">效果（${fx.length}）</div>`+(fx.length?fx.map(f=>`<div class="fx43"><b>${f[1]}</b>${tag(f[0])}<div class="mu">${f[2]}</div></div>`).join(''):'<div class="mu">還沒有特殊效果。專精盤的 ◆ 效果與天賦的質變、末梢獨特效果會列在這裡。</div>')+
+  `<div class="mu" style="margin-top:6px">只列天賦與專精本身給的加成；裝備、星座與其他來源請看角色頁的完整人物數值。</div></div>`}
+function hd43(){const sp=ul26ok('e'),pts=sp?specPts():0,u=sp?bpUsed32():0,tl=tpts();
+ return`<div class="card hd43 nc43"><b style="font-size:16px">天賦・專精</b><div class="pts43"><span>天賦點<b class="${tl>0?'up':''}">剩 ${tl}</b><small class="mu">共 ${TOTP()}</small></span><span>專精點<b class="${pts-u>0?'up':''}">${sp?'剩 '+(pts-u):'Lv6 開放'}</b><small class="mu">${sp?'共 '+pts:''}</small></span><span>特殊效果<b>${sp?bfN32():0} / 3</b><small class="mu">同時生效</small></span></div>
+ <div class="mu">天賦樹給基礎數值、末梢獨特與質變；專精盤選一種流派，點路線與 ◆ 效果。兩邊的加成合在下面的總覽。</div><div style="margin-top:4px"><button data-a="jmp43" data-p='["t:tree"]'>天賦樹</button><button data-a="jmp43" data-p='["t:spec"]'>專精盤</button></div></div>`}
+function jmp43(k){const c=document.querySelector(`[data-c43="${k}"]`)||document.querySelector(`[data-k43="${k}"]`);if(!c)return;if(G.set.cl43&&G.set.cl43[k])tog43(k);try{c.scrollIntoView({block:'start',behavior:'smooth'})}catch(x){}}
+const Rt43=R.t,Re43=R.e;
+function mg43(){const el=$('#v-t');if(!el||!el.querySelector)return;const kids=[...el.children],tc=kids.find(c=>c.classList&&c.classList.contains('card')&&/^天賦樹/.test((c.firstElementChild&&c.firstElementChild.textContent)||''));
+ const sub=el.querySelector('.subt'),top=document.createElement('div');top.innerHTML=hd43()+sum43();
+ if(tc){const sec=document.createElement('div');sec.className='card sec43';sec.dataset.k43='t:tree';const st=kids.indexOf(tc),styl=kids.slice(0,st).filter(c=>c.tagName==='STYLE');
+  tc.parentNode.insertBefore(sec,tc);while(tc.firstChild)sec.appendChild(tc.firstChild);tc.remove();styl.forEach(s=>sec.appendChild(s));kids.slice(st+1).forEach(c=>sec.appendChild(c))}
+ const ss=document.createElement('div');ss.className='card sec43';ss.dataset.k43='t:spec';
+ if(ul26ok('e')){Re43();const ee=$('#v-e');const t=document.createElement('div');t.innerHTML=ee.innerHTML;ee.innerHTML='';const hc=t.firstElementChild;
+  if(hc&&hc.classList.contains('card')){while(hc.firstChild)ss.appendChild(hc.firstChild);hc.remove()}else ss.innerHTML='<h4>專精盤</h4>';while(t.firstChild)ss.appendChild(t.firstChild)}
+ else ss.innerHTML=`<h4>專精盤</h4><div class="mu">專精在 Lv6 開放。到時會出現 7 種專精盤，選一種之後點路線與特殊效果。</div>`;
+ el.appendChild(ss);const ref=sub?sub.nextSibling:el.firstChild;while(top.firstChild)el.insertBefore(top.firstChild,ref);
+ try{tfit();tlab()}catch(x){}}
+R.t=function(){const r=Rt43.apply(this,arguments);try{if(ul26ok('t'))mg43();col43($('#v-t'),'t')}catch(x){console.error(x)}return r};
+R.e=function(){if(cur==='t'||cur==='e')return R.t();return Re43.apply(this,arguments)};
+/* 其他文字式收合鈕改成箭頭 */
+try{CHL.unshift(['v43',VERD,'天賦與專精合併、卡片可收合',['稱號・劇情・成就從角色分頁移到選單','檢視用的卡片點標題就能收起或展開，只用箭頭表示，收合狀態會記住','天賦與專精合成一頁「天賦・專精」：上面看兩邊點數，接著是合併的加成總覽（數值與效果），再往下是天賦樹與專精盤','選單裡的專精與天賦合成一個入口']])}catch(x){}
 
 /* ===== 啟動 ===== */
 let acc=0,last=performance.now();
