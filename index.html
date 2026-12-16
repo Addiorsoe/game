@@ -1350,7 +1350,7 @@ modal(`<h3 style="margin:0">掉落篩選</h3><div class="mu">沒通過篩選的�
 
 /* ===== 第 11 版：終極獨有詞條 ===== */
 const ELR=['fire','ice','elec','blood','dark','corr'];
-const heartEl=()=>ELR[Math.floor(T/4)%6];
+const heartEl=()=>ELR[Math.floor(T/4)%ELR.length];
 
 /* ===== 第 11 版：平行世界＋灰燼夢蝕 ===== */
 const MYI=n=>EQ.findIndex(b=>b.n===n);
@@ -1479,7 +1479,7 @@ function lgMul2(e,el){const L=S.lg;let m=emMul(el);if(e.boss&&L.o_crown)m*=1+.2*
  if(L.o_charge&&P.chgOn)m*=2;if(curMk()==='tide'&&el!==tideEl())m*=.7;if(curMk()==='spec')m*=1;return m}
 
 
-function exT1(it){const f=it.af[0];if(!f)return;const a=AFX.find(x=>x.k===f[0]);if(!a)return;let v=a.v*ilv(it)*TIERS[0][1];f[1]=a.int?Math.max(1,Math.round(v)):+v.toFixed(3);f[2]=0}
+function exT1(it){const f=it.af[0];if(!f)return;const a=afEnt(f[0],EQ[it.id]);if(!a)return;let v=a.v*ilv(it)*TIERS[0][1];f[1]=a.int?Math.max(1,Math.round(v)):+v.toFixed(3);f[2]=0}
 const LTC31=['','#E88B3A','#FF6FB0','#FF3B3B'],LTM31=['','◆','❖','✦'],LTN31=['','珍寶','稀世','終極'],rarN31=b=>b&&b.lt?LTN31[b.lt]:RAR[b.rar],itC=it=>{const b=EQ[it.id];return b.lt?LTC31[b.lt]:rc31(b)},itN=it=>{const b=EQ[it.id];return(b.lt?LTM31[b.lt]:rm31(b))+b.n};
 const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
 function mstTxt(z){const m=G.mst[z],n=mstStar(z),nx=MSTC[n];return`${stars(n)}（擊殺 ${m.k}｜首領 ${m.b}｜歸屬傳說 ${m.l}）${nx?'｜下一星：'+nx[0]+' → '+nx[1]:''}`}
@@ -1521,7 +1521,7 @@ function eqRow(){return`<div class="card"><b>已裝備</b> <span class="mu">點�
 function pickFu(u){FU=u;RK=-1;LKS=[];R.f()}
 /* 星痕補完 */
 const MK2={tal:['天賦回響','#e7bd4b','節點內天賦末梢機制的效果 ×1.5','通過時得星燼 ×1（12 個換永久天賦點 +1，最多 +5）'],thief:['灰燼竊賊','#5fc86a','每 25 擊殺出現 1 隻逃跑的竊賊，10 秒內沒打死就逃走','擊殺竊賊掉 3～5 件稀有以上裝備＋大量金幣'],forge:['烙印熔爐','#e88b3a','—','通過時得星燼 ×1：在平行世界詳情重擲該線烙印的數值（保留大烙印）'],tide:['元素潮汐','#5ad0d8','隨機指定 1 種元素，怪物對其他元素傷害有 30% 抗性','掉落的裝備必含該元素詞綴，且該詞綴為 T1～T2']};
-const tideEl=()=>{const n=tlOn()?G.tl.node[G.tl.cur]:G.zmk;return n&&n.el||'fire'};
+const tideEl=()=>{const n=tlOn()?G.tl.node[G.tl.cur]:G.zmk;const e0=n&&n.el||'fire';return ({blood:'phys',dark:'corr',holy:'elec'})[e0]||e0};
 const curMk2=()=>{if(tlOn())return curMk();const z=G.zmk;return z&&T<z.until&&G.starOn&&G.zone<7?z.mk:''};
 function spawnThief(){const e=mkE(pick(ZN[G.zone][5]),false,ri(40,W-40),ri(40,H*.5));e.hp*=4;e.mh=e.hp;e.th=1;e.thT=10;e.n='灰燼竊賊';e.spd*=1.5;e.atk*=.3;EN.push(e);ban('灰燼竊賊出現！10 秒內擊殺','#5fc86a');logm('灰燼竊賊出現了','#5fc86a')}
 function thiefTick(dt){EN.forEach(e=>{if(!e.th||e.hp<=0)return;e.thT-=dt;const a=Math.atan2(e.y-P.y,e.x-P.x);e.x=clamp(e.x+Math.cos(a)*e.spd*dt,10,W-10);e.y=clamp(e.y+Math.sin(a)*e.spd*dt,10,H-10);e.at=9;if(e.thT<=0){e.hp=0;e.dc=1;EN=EN.filter(x=>x!==e);ft(e.x,e.y-20,'逃走了','#5fc86a',true);logm('灰燼竊賊逃走了','#888')}})}
@@ -2702,7 +2702,7 @@ const k20M24=k20M;k20M=function(e,el,o){let m=k20M24(e,el,o);const L=S.lg||{};if
  if(L.f_pyre2&&e.bn&&e.bn.t>0)m*=1.1;if(L.i_fist&&e.fz>0)m*=1.15;if(L.b_cape&&P.hp<S.hp*.5)m*=1.15;
  if(L.y_sea&&T<(P.sea24T||0))m*=1.5;if(L.y_mem)m*=1+Math.min(.21,.03*memN23());
  if(L.y_stars&&P.hp>S.hp*.8)m*=1.2;if(L.y_path&&T<(P.yp24T||0))m*=1.3;
- if(L.y_lamp&&(el==='fire'||el==='holy'))m*=1.25;
+ if(L.y_lamp&&(el==='fire'||el==='elec'))m*=1.25;
  if(L.y_tear){const n=!!(e.bn&&e.bn.t>0)+!!(e.ps&&e.ps.t>0)+!!(e.bl&&e.bl.t>0)+!!(e.shk>0)+!!(e.dk>0)+!!((e.ch&&e.ch.t>0)||e.fz>0);m*=1+.06*n}
  return m};
 const k19D24=k19D;k19D=function(e){let m=k19D24(e);const L=S.lg||{};if(L.y_stars&&P.hp<S.hp*.3)m*=.8;if(L.y_path&&T<(P.yp24T||0))m*=.85;return m};
@@ -2848,11 +2848,11 @@ function skRes25(n){try{const t=TG1;if(!t||!t.res25||!res25On())return'';const d
 /* 辭典 */
 const gl21v25b=gl21;gl21=function(L){let o=gl21v25b(L);try{o=o.filter(r=>!/二段/.test(r[1])&&!/二段：/.test(String(r[2])));
  o.push(['戰鬥','抗性與穿透','• 12 級起怪物有抗性（依種類固定，不隨等級變化），上限 60%。目標資訊會顯示抗性圖示，例如 🔥−25（怕火）、❄60（抗冰）\n• 實際抗性 ＝ 怪物抗性 − 減抗 − 你的穿透，最低可以降到 −60%（負數就是多受傷害）\n• 物理另外吃護甲；「物理穿透」＝無視護甲\n• 減抗是掛在敵人身上的效果，召喚物與持續傷害也吃得到；穿透只對你自己的命中有效\n• 減抗來源：燃燒／冰冷／麻痺／流血／暗蝕 各降該元素抗性 10%，腐蝕每層 2%（最多 16%）；冥寒（冰、暗 −15%）、聖痕（聖 −20%）、殘焰（火 −10%）；輔助「破相」；腐朽光環；同色 6 顆星核；破相之戒。減抗總量最多 40%\n• 你的抗性：防具與飾品的抗性詞綴、防具上的星核、鋼鐵專精③。上限 60%。12 級起怪物的元素攻擊吃你的抗性，但會隨怪物等級變強（60 級 ×1.3）']);
- o.push(['戰鬥','傷害類型','共 8 種：物理、火焰、冰冷、閃電、鮮血、黑暗、腐蝕、神聖。風系技能屬於物理。每種傷害只吃自己類型的加成、穿透與怪物抗性，加上通用加成（全傷害、技能標籤）。飄字顏色就是傷害類型。']);
+ o.push(['戰鬥','傷害類型','共 5 種：物理、火焰、冰冷、閃電、腐蝕。風系技能屬於物理。每種傷害只吃自己類型的加成、穿透與怪物抗性，加上通用加成（全傷害、技能標籤）。飄字顏色就是傷害類型。']);
  o.push(['戰鬥','互動傷害類型','互動的傷害屬於主動的那一方：引爆＝火焰、擊碎＝物理、超導＝閃電、融化＝火焰、電漿＝閃電、沸血＝鮮血、毒雷＝腐蝕、冥霜＝黑暗（不吃冰冷加成）、寂滅＝神聖。「互動傷害 +X%」類的加成仍然通用。'])}catch(x){}return o};
 /* 質變：元素掌握、壓制、風化文字 */
 try{TN.forEach(n=>{if(n.id==='k2a')n.d='全元素穿透 +10%；命中負抗性的敵人時傷害 +10%';if(n.id==='q_supp')n.d='元素異常造成的減抗效果 ×1.5（燃燒降火抗 10% → 15%…）'})}catch(x){}
-const k20M25b=k20M;k20M=function(e,el,o){let m=k20M25b(e,el,o);try{const k=S.ks||{},L=S.lg||{};if(e&&e.res25){const neg=effRes25(e,el,o||{})<0;if(k.k2a&&neg)m*=1.1;if(L.x_codex&&neg)m*=1+.15*L.x_codex;if(L.x_crypt&&o&&o.tg&&o.tg.includes('proj')&&effRes25(e,'dark',o)<0)m*=1+.3*L.x_crypt}}catch(x){}return m};
+const k20M25b=k20M;k20M=function(e,el,o){let m=k20M25b(e,el,o);try{const k=S.ks||{},L=S.lg||{};if(e&&e.res25){const neg=effRes25(e,el,o||{})<0;if(k.k2a&&neg)m*=1.1;if(L.x_codex&&neg)m*=1+.15*L.x_codex;if(L.x_crypt&&o&&o.tg&&o.tg.includes('proj')&&effRes25(e,'corr',o)<0)m*=1+.3*L.x_crypt}}catch(x){}return m};
 SUP['破相']={lv:8,ok:DMG,m:{pz25:1},d:'命中後 4 秒，敵人對這個技能元素的抗性 −12%'};
 
 /* ===== 第 25 版：怪物圖鑑、怪物卡、怪物專屬傳說 ===== */
@@ -4201,7 +4201,7 @@ const calc35=calc;calc=function(){const r=calc35.apply(this,arguments);try{if(!S
  const sn={fire:tb.fire||0,dark:tb.dark||0,area:S.area||0,as:S.as||1,hp:S.hp||0};S.x35=sn;
  if(L.x35_as){const f=1+.5*Math.max(0,Math.min(3,sn.as)-1);S.cdr=Math.min(.7,1-(1-(S.cdr||0))/f)}
  if(L.x35_fi)tb.ice=(tb.ice||0)+sn.fire;
- if(L.x35_db)tb.blood=(tb.blood||0)+sn.dark;
+ if(L.x35_db)tb.corr=(tb.corr||0)+(tb.phys||0);
  if(L.x35_hp)S.dp+=Math.min(.5,sn.hp/10000);
  if(L.x35_ar){S.dp+=sn.area*.5;S.ds+=sn.area*.5}
  }catch(x){}return r};
@@ -4725,6 +4725,565 @@ R.t=function(){const r=Rt43.apply(this,arguments);try{if(ul26ok('t'))mg43();col4
 R.e=function(){if(cur==='t'||cur==='e')return R.t();return Re43.apply(this,arguments)};
 /* 其他文字式收合鈕改成箭頭 */
 try{CHL.unshift(['v43',VERD,'天賦與專精合併、卡片可收合',['稱號・劇情・成就從角色分頁移到選單','檢視用的卡片點標題就能收起或展開，只用箭頭表示，收合狀態會記住','天賦與專精合成一頁「天賦・專精」：上面看兩邊點數，接著是合併的加成總覽（數值與效果），再往下是天賦樹與專精盤','選單裡的專精與天賦合成一個入口']])}catch(x){}
+/* ===== 第 44 版：減法大改版（五種傷害、符文、前後綴、過濾器、星圖天賦樹） ===== */
+VER='v44';try{VERD='2026-12-16'}catch(x){}
+/* ---- 取消天賦與專精自動配點 ---- */
+try{at26=function(){};as27Tick=function(){};ps27Tick=function(){};recGo27=function(){};tAuto26=function(){};rpGo27=function(){G.rp27=null};}catch(x){}
+{const f=autoCard26;autoCard26=function(){let h=f.apply(this,arguments);try{h=h.replace(/<div style="margin:3px 0"><button data-a="togSet26" data-p='\["(at26|as27)"\]'[\s\S]*?<\/div>/g,'')}catch(x){}return h}}
+{const f=newGame;newGame=function(){const r=f.apply(this,arguments);try{G.set.at26=0;G.set.as27=0;G.rp27=null}catch(x){}return r}}
+{const f=mig;mig=function(g){const r=f.apply(this,arguments);try{const x=r||g;if(x&&x.set){x.set.at26=0;x.set.as27=0;x.rp27=null}}catch(e){}return r}}
+/* ---- 裝備夢蝕：圖示上的徽章與依數值的特效；地區掉落 ±20% ---- */
+function dmT44(d){return d>=500?5:d>=300?4:d>=200?3:d>=100?2:d>0?1:0}
+{const f=genItem;genItem=function(){const it=f.apply(this,arguments);try{if(DGI38&&it&&it.dm>0&&tlOn()&&!(DM40>0)){it.dm=Math.max(1,Math.round(it.dm*(.8+.4*rnd())))}}catch(x){}return it}}
+{const f=cls25;cls25=function(i){let s=f.apply(this,arguments);try{const t=dmT44(i&&i.dm||0);if(t)s+=' dm'+t}catch(x){}return s}}
+try{document.head.insertAdjacentHTML('beforeend',`<style id="st44a">
+.it .dmb44{position:absolute;top:1px;right:1px;font-size:9px;line-height:1;padding:1px 3px;border-radius:6px;background:#2a1640d0;color:#e6c8ff;border:1px solid #9a6cd0;font-weight:bold;pointer-events:none}
+.it.dm2 .dmb44{background:#3a1a58e0;color:#f0d8ff;border-color:#c08cff}
+.it.dm3 .dmb44,.it.dm4 .dmb44,.it.dm5 .dmb44{background:#4a1060;color:#fff;border-color:#ff8cf0}
+.it.dm1{box-shadow:inset 0 0 8px #8a5cc040}
+.it.dm2{box-shadow:inset 0 0 12px #a070ff70,0 0 4px #a070ff60}
+.it.dm3{box-shadow:inset 0 0 14px #c080ff90,0 0 6px #c080ffa0;animation:dmp44 2.4s ease-in-out infinite}
+.it.dm4,.it.dm5{box-shadow:inset 0 0 16px #ff80f0a0,0 0 8px #ff80f0c0;animation:dmp44 1.6s ease-in-out infinite}
+.it .dmf44{position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,transparent 35%,#ffd0ff40 50%,transparent 65%);background-size:250% 100%;animation:dms44 3s linear infinite}
+.it.dm5 .dmf44{outline:1px dashed #ffe08a90;outline-offset:-3px}
+@keyframes dmp44{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25)}}
+@keyframes dms44{0%{background-position:150% 0}100%{background-position:-100% 0}}
+@media (prefers-reduced-motion:reduce){.it.dm3,.it.dm4,.it.dm5,.it .dmf44{animation:none}}
+body.nofx .it.dm3,body.nofx .it.dm4,body.nofx .it.dm5,body.nofx .it .dmf44,body.rfx25 .it .dmf44{animation:none}
+</style>`)}catch(x){}
+
+/* ---- 傷害類型只留 物理、冰冷、火焰、閃電、腐蝕（鮮血→物理、黑暗→腐蝕、神聖→閃電） ---- */
+const ELM44={blood:'phys',dark:'corr',holy:'elec'};const elM44=el=>ELM44[el]||el;
+try{EL25.length=0;EL25.push('phys','fire','ice','elec','corr');EE25.length=0;EE25.push('fire','ice','elec','corr');ELR.length=0;ELR.push('phys','fire','ice','elec','corr')}catch(x){}
+try{ST.phys='bleed'}catch(x){}
+/* 技能：元素改掉（名稱保留），凋零分支改成附加腐蝕 */
+try{[SK,NSK,PSK].forEach(T0=>Object.values(T0).forEach(d=>{if(d.el&&ELM44[d.el])d.el=ELM44[d.el];(d.b||[]).forEach(b=>{const o=b[1];if(o&&o.ap)o.ap=o.ap.map(a=>a==='decay'?'corr':a);if(o&&o.el&&ELM44[o.el])o.el=ELM44[o.el]})}))}catch(x){}
+/* 怪物、首領、界主：攻擊類型與抗性 */
+function rsMap44(o,cap){const r={};for(const k in o){if(k.indexOf('_')>=0)continue;const k2=elM44(k);r[k2]=(r[k2]||0)+o[k]}for(const k in r){r[k]=Math.max(-.6,Math.min(k==='phys'?(cap||.3):.6,Math.round(r[k]*100)/100));if(!r[k])delete r[k]}return r}
+try{for(let i=0;i<MT25.length;i++)MT25[i]=elM44(MT25[i]);for(let i=0;i<MR25.length;i++)MR25[i]=rsMap44(MR25[i]);
+ for(let i=0;i<BT25.length;i++)BT25[i]=elM44(BT25[i]);
+ const B=[{phys:.4,corr:.4,elec:-.25},{corr:.4,phys:.4,fire:-.25},{ice:.4,corr:.4,fire:-.25},{elec:.4,phys:.4,ice:-.25},{phys:.4,corr:.4,elec:-.25},{corr:.4,ice:.4,elec:-.25},{fire:.4,elec:.4,corr:-.25},{phys:.3,fire:.3,ice:.3,elec:.3,corr:.3}];B.forEach((o,i)=>BR25[i]=o);
+ for(let i=0;i<WT25.length;i++)WT25[i]=elM44(WT25[i]);WR25[2]={phys:.4,elec:-.25};WR25[4]={fire:.25,ice:.25,corr:.25,phys:.25,elec:-.25};WR25[0]=rsMap44(WR25[0]);WR25[1]=rsMap44(WR25[1]);WR25[3]=rsMap44(WR25[3])}catch(x){}
+/* 命中：舊元素一律轉成新的五種；腐蝕命中可能附加暗蝕 */
+{const f=hitE;hitE=function(e,m,el,o){if(ELM44[el])el=ELM44[el];if(o&&o.tg&&o.tg.some&&o.tg.some(t=>ELM44[t])){o=Object.assign({},o,{tg:[...new Set(o.tg.map(elM44))]})}if(o&&o.el0&&ELM44[o.el0])o=Object.assign({},o,{el0:ELM44[o.el0]});
+ const r=f.call(this,e,m,el,o);try{if(el==='corr'&&e&&e.hp>0&&!(o&&(o.dot||o.al||o.noap))&&S.pr44dk>0&&rnd()<S.pr44dk)applyS(e,'decay',1,o||{})}catch(x){}return r}}
+{const f=boom;boom=function(x,y,r,m,el){if(ELM44[el])arguments[4]=ELM44[el];return f.apply(this,arguments)}}
+/* 數值：舊元素的加成、機率、穿透併入新元素 */
+function elFix44(){if(!S)return;const tb=S.tb||{};for(const a in ELM44){const b=ELM44[a];if(tb[a]){tb[b]=(tb[b]||0)+tb[a];delete tb[a]}if(S.lk&&S.lk[a]){S.lk[b]=(S.lk[b]||0)+S.lk[a];delete S.lk[a]}}
+ const pr=S.pr||{};S.pr44dk=pr.dark||0;pr.phys=(pr.phys||0)+(pr.blood||0);delete pr.blood;delete pr.dark}
+{const f=calc;calc=function(){const r=f.apply(this,arguments);try{elFix44()}catch(x){}return r}}
+/* 穿透與抗性（新） */
+resFin25=function(S0){const g=G25g||{},sp=S0.sp||{},k=S0.ks||{},L=S0.lg||{};const pen={},res={};
+ const gv=k=>(g[k]||0);EE25.forEach(el=>{pen[el]=gv('pen_'+el);res[el]=gv('res_'+el)+gv('res_all')});pen.all=gv('pen_all');
+ /* 舊存檔殘留的詞綴 */
+ pen.corr+=gv('pen_dark');pen.elec+=gv('pen_holy');res.corr+=gv('res_dark');res.elec+=gv('res_holy');
+ const SP={fire:'fire',frost:'ice',storm:'elec',toxin:'corr'};for(const id in SP)if(hs(sp,id,0))pen[SP[id]]+=.1;if(hs(sp,'prism',0))pen.all+=.06;
+ try{const t=S0.pen44||{};for(const el in t)if(pen[el]!==undefined)pen[el]+=t[el]}catch(x){}
+ if(L.x_beetle)pen.elec+=.15*L.x_beetle;if(L.x_knight)pen.all+=.1*L.x_knight;if(L.x_codex){pen.elec+=.15*L.x_codex;pen.corr+=.15*L.x_codex}
+ if(k.k2a)pen.all+=.1;if(hs(sp,'armor',2))EE25.forEach(el=>res[el]+=.1);
+ try{const rr=S0.rres44||{};for(const el in rr)if(res[el]!==undefined)res[el]+=rr[el];const rp=S0.rpen44||{};for(const el in rp)if(pen[el]!==undefined)pen[el]+=rp[el]}catch(x){}
+ EE25.forEach(el=>res[el]=Math.min(.6,res[el]));S0.pen25=pen;S0.res25=res;S0.gr25={}};
+/* 傳說：改寫跟舊元素有關的效果 */
+try{const T=(k,n,t)=>{const a=LGN[k];if(!a)return;if(n)a[1]=n;if(t)a[2]=t};
+ T('k_bleed',0,'物理技能命中有 35% 機率流血；流血傷害 ×1.6，擊殺流血敵人回復 2% 生命');
+ T('k_decay',0,'腐蝕技能命中有 35% 機率暗蝕；暗蝕使敵人傷害 -35%');
+ T('y_heart',0,'每 4 秒輪替一種傷害類型（物理→火→冰→電→腐），該類型傷害 ×1.6');
+ T('o_rift',0,'翻滾時在原地留下 2 秒虛空裂縫（每秒 60% 腐蝕傷害）〔傷害：腐蝕｜標籤：腐蝕、落點〕');
+ T('o_dawn',0,'投射物命中時 30% 機率分裂為 3 道光矢，每道 40% 傷害〔傷害：閃電｜標籤：閃電，其餘跟觸發它的投射物技能相同〕');
+ T('y_lamp',0,'火焰與閃電技能傷害 ×1.25');
+ T('x35_db',0,'物理技能傷害加成也套用到腐蝕技能');
+ T('x_codex',0,'閃電與腐蝕穿透 +15%；對負抗性的敵人傷害 +15%');T('x_crypt',0,'投射物命中腐蝕抗性為負的敵人時傷害 +30%');
+ T('r_infuse','血泉','沸血：火焰命中流血的敵人，或物理命中燃燒的敵人時，半徑 75 爆炸（45% ＋每層 15%）物理傷害，回復 3% 生命並讓周圍敵人流血；每 10 點力量傷害 +1%〔傷害：物理｜標籤：物理、範圍〕');
+ T('r_darkfire',0,'冰冷命中腐蝕的敵人，或腐蝕命中冰冷／冰凍的敵人時，半徑 80 爆炸 120% 腐蝕傷害，範圍內敵人冰冷並腐蝕；每 10 點智力傷害 +1%〔傷害：腐蝕｜標籤：腐蝕、範圍〕');
+ T('r_void',0,'閃電命中腐蝕 5 層以上的敵人時消耗全部腐蝕，半徑 85 爆炸 290% 閃電傷害並回復 6% 生命〔傷害：閃電｜標籤：閃電、範圍〕')}catch(x){}
+try{LT36.o_rift=['corr',['corr','ground']];LT36.o_dawn=['S','elec','投射物技能']}catch(x){}
+try{const D=(k,o)=>{const d=RXL35.find(x=>x.k===k);if(d)Object.assign(d,o)};
+ D('r_infuse',{a:['fire','phys'],on:'流血／燃燒',el:'phys',tg:['phys','area'],t:'火焰命中流血的敵人，或物理命中燃燒的敵人'});
+ D('r_darkfire',{a:['ice','corr'],on:'腐蝕／冰冷',el:'corr',tg:['corr','area'],t:'冰冷命中腐蝕的敵人，或腐蝕命中冰冷／冰凍的敵人'});
+ D('r_void',{a:['elec'],on:'腐蝕 5 層',el:'elec',tg:['elec','area'],t:'閃電命中腐蝕 5 層以上的敵人'});
+ for(const k in RXPL35)delete RXPL35[k];Object.assign(RXPL35,{'fire+ice':'r_frostbite','elec+ice':'r_super','elec+fire':'r_plasma','fire+phys':'r_infuse','corr+elec':'r_toxarc','corr+ice':'r_darkfire','ice+phys':'o_icebr'})}catch(x){}
+react0=function(e,el,cr,v,o){if(!e||(e.hp<=0&&!e.crys)||(o&&(o.al||o.dot)))return;const L=S.lg||{};el=elM44(el);
+ const fz=e.fz>0,chl=!!(e.ch&&e.ch.s>0),bn=!!(e.bn&&e.bn.t>0),ps=!!(e.ps&&e.ps.t>0),bl=!!(e.bl&&e.bl.t>0),sh=e.shk>0,D=k=>RXL35.find(x=>x.k===k);
+ if(L.o_icebr&&el==='phys'&&(cr||e.crys)&&fz&&rxCd35(e,'ib')){e.fz=0;rxB35(e,70,1.8,D('o_icebr'),'擊碎！');near19(e,90).forEach(q=>applyS(q,'chill',2,{}));return}
+ if(L.r_super&&el==='elec'&&(fz||chl)&&rxCd35(e,'su')){e.fz=0;e.ch=null;e.sc=8;e.scv=.3;rxT(e,'超導！','elec','ice',70);const d=D('r_super');near19(e,130,3+(S.sx.arcs||0)).forEach(q=>{DD.push({a:[e.x,e.y,q.x,q.y],t:.2});hitE(q,1.2,'elec',Object.assign({},NO19,{tg:d.tg}))});return}
+ if(L.r_void&&el==='elec'&&ps&&(e.ps.s||0)>=5&&rxCd35(e,'vo')){e.ps=null;rxB35(e,85,2.9,D('r_void'),'寂滅！');heal(S.hp*.06);return}
+ if(L.r_plasma&&el==='elec'&&bn&&rxCd35(e,'pl')){const n=e.bn.s;e.bn=null;e.fz=Math.max(e.fz||0,e.boss?.4:1);rxB35(e,90,.75+.27*n,D('r_plasma'),'電漿！');return}
+ if(L.r_frostbite&&el==='fire'&&(fz||chl)&&rxCd35(e,'me')){const h0=fz?1:Math.floor(e.ch.s/2);e.fz=0;e.ch=h0>0?{s:h0,t:3}:null;e.sl=0;rxB35(e,75,1.35,D('r_frostbite'),'融化！');return}
+ if(L.r_infuse&&((el==='fire'&&bl)||(el==='phys'&&bn))&&rxCd35(e,'bo')){const n=el==='fire'?e.bl.s:e.bn.s;rxB35(e,75,(.45+.15*n)*ASc20(L,0),D('r_infuse'),'沸血！');heal(S.hp*.03);near19(e,90).forEach(q=>applyS(q,'bleed',2,{}));return}
+ if(L.r_toxarc&&((el==='elec'&&ps)||(el==='corr'&&sh))&&rxCd35(e,'tx')){const s=ps?Math.min(e.ps.s,3):2,d=D('r_toxarc');rxT(e,'毒雷！','corr','elec',70);near19(e,130,6).forEach(q=>{DD.push({a:[e.x,e.y,q.x,q.y],t:.2});applyS(q,'corr',s,{});hitE(q,.75*ASc20(L,1),'corr',Object.assign({},NO19,{tg:d.tg}))});return}
+ if(L.r_darkfire&&((el==='ice'&&ps)||(el==='corr'&&(fz||chl)))&&rxCd35(e,'gr')){rxB35(e,80,1.2*ASc20(L,2),D('r_darkfire'),'冥霜！');near19(e,80).forEach(q=>{applyS(q,'chill',2,{});applyS(q,'corr',1,{})});return}};
+
+/* ---- 詞綴：前綴偏攻擊、後綴偏防禦或特殊；62 種精簡成 46 種；最多 3 條 ---- */
+const OLDV44={};try{AFX.forEach(a=>{if(OLDV44[a.k]===undefined)OLDV44[a.k]=a.v})}catch(x){}
+KN.tb_sup='輔助技能效果';try{PC.push('tb_sup')}catch(x){}try{EFV.tb_sup=.1}catch(x){}
+const WPS44=[0,1,9,10,11],ARM44=[2,3,4,5,6,7,8],ALL44=[0,1,2,3,4,5,6,7,8,9,10,11];
+const AFM44=1.5,ARMP44=.6;
+/* [鍵, 權重, 基準(舊×1.5), 部位, 群組, 等級, 整數, 只有稀有以上] */
+const PRE44=[['atk',100,.9,WPS44,'',1,1],['wd',40,.0025,[0],'',5],['crit',50,.0012,WPS44,'',1],['critd',40,.003,WPS44,'',10],['as',40,.0015,[0,5],'',10],
+ ['dp',40,.002,WPS44,'',1],['ds',40,.002,WPS44,'',1],['area',25,.001,[0,1,9],'',10],
+ ...['proj','melee','area','dot','minion','fire','ice','elec','corr'].map(t=>['tb_'+t,8,.003,WPS44,'tag',1]),
+ ['tb_wind',22,.002,WPS44,'',10],['tb_move',22,.002,[0,9,10,11],'',10],
+ ...['fire','ice','elec','corr'].map(e=>['pen_'+e,14,.0028,WPS44,'pen',14]),['pen_all',5,.0012,[0,9,10,11],'pen',30]];
+const SUF44=[['hp',100,6,[1,2,3,4,5,6,7,8,9,10,11],'',1,1],['ar',100,.9,[1,2,3,4,5,6,7,8,9],'',1,1],['l_arp',60,.0035,[1,2,3,4,5,6,7,8],'',8],
+ ['rg',30,.1,[1,2,3,4,5,6,7,8,9,10,11],'',1],['mpr',30,.03,ALL44,'',1],['dr',25,.0006,[1,3,4,6,7],'',12],['mv',30,.0008,[6,7,8],'',5],
+ ...['fire','ice','elec','corr'].map(e=>['res_'+e,20,.005,[1,2,3,4,5,6,7,8,9,10,11],'',12]),['res_all',8,.002,[1,2,3,4,5,6,7,8,9,10,11],'',24],
+ ['str',50,.35,[0,3,4,5,7,9,10,11],'attr',1,1],['agi',50,.35,[0,5,8,9,10,11],'attr',1,1],['int',50,.35,[0,1,2,9,10,11],'attr',1,1],['vit',50,.35,[1,2,3,4,6,7,9,10,11],'attr',1,1],
+ ['find',25,.0015,[2,6,9,10,11],'',1],['ls',25,.0003,[0,5,10,11],'',8],
+ ['tr_nova',12,.0015,[0,5,9,10,11],'',20,0,1],['tr_roll',12,.004,[0,7,8,9],'',20,0,1],['tr_shd',12,.0013,[1,3,4,6],'',20,0,1],['tb_sup',22,.002,[1,2,3,4,6,9],'',10]];
+const PSK44={};PRE44.forEach(a=>PSK44[a[0]]='P');SUF44.forEach(a=>PSK44[a[0]]='S');
+try{AFX.length=0;const mk=(a,ps,s,v)=>({k:a[0],w:a[1],v:+(v).toFixed(6),s,g:a[4]||'',int:a[6]?1:0,lv:a[5]||1,r3:a[7]?1:0,ps});
+ PRE44.forEach(a=>{AFX.push(mk(a,'P',a[3],a[2]*AFM44));if(a[0]!=='wd'){const s=a[0]==='as'?[5]:ARM44.filter(x=>!a[3].includes(x));if(s.length)AFX.push(Object.assign(mk(a,'P',s,a[2]*AFM44*ARMP44),{arm:1}))}});
+ SUF44.forEach(a=>AFX.push(mk(a,'S',a[3],a[2]*AFM44)))}catch(x){}
+const AFN44=[1,2,3,3,3,3];AFN.splice(0,6,...AFN44);
+const psCap44=s=>WPS44.includes(s)?{P:2,S:1}:{P:1,S:2};
+const afSide44=k=>PSK44[k]||'S';
+/* 擲詞綴：keep 是保留的詞綴（洗鍊用） */
+function rollAf44(b,LV,n,keep,K){const af=(keep||[]).map(f=>f.slice()),cap=psCap44(b.s),grp={},used={P:0,S:0};
+ af.forEach(f=>{used[afSide44(f[0])]++;const a=afEnt(f[0],b);if(a&&a.g)grp[a.g]=1});
+ const tw=TIERS.map((x,i)=>tierOk(i,LV)?x[2]:0);let g=0;
+ while(af.length<n&&g++<120){const sides=['P','S'].filter(s=>used[s]<cap[s]);if(!sides.length)break;
+  const c=AFX.filter(a=>a.s.includes(b.s)&&LV>=(a.lv||1)&&sides.includes(a.ps)&&!(a.r3&&b.rar<3)&&!af.some(f=>f[0]===a.k)&&!(a.g&&grp[a.g]));if(!c.length)break;
+  const wt=a=>a.w*(K&&K.has(a.k)?3:1)*(1/(cap[a.ps]-used[a.ps]>0?1:1));const t=c.reduce((x,a)=>x+wt(a),0);let r=rnd()*t,a=c[0];for(const x of c){r-=wt(x);if(r<0){a=x;break}}
+  if(a.g)grp[a.g]=1;used[a.ps]++;const ti=rollRar(tw);let v=a.v*Math.max(1,LV)*(TIERS[ti][0]+rnd()*(TIERS[ti][1]-TIERS[ti][0]));if(b.rar>=4)v*=.8;v=a.int?Math.max(1,Math.round(v)):+v.toFixed(4);af.push([a.k,v,ti])}
+ /* 前綴在前、後綴在後 */
+ return af.filter(f=>afSide44(f[0])==='P').concat(af.filter(f=>afSide44(f[0])==='S'))}
+let RERK44=null;
+{const f=genItem;genItem=function(idx,il){const it=f.apply(this,arguments);try{const b=EQ[idx];if(it&&b&&!it.cx){const LV=Math.min(60,Math.max(b.lv,il||0));let K=null;try{if(b.rar>=4)K=lgTagK24(b)}catch(x){}it.af=rollAf44(b,LV,AFN44[b.rar]||0,RERK44,K)}}catch(x){}return it}}
+{const f=rer;rer=function(){const it=byU(FU);let kp=[];RERK44=null;try{if(it&&it.af){kp=LKS.map(i=>it.af[i]).filter(Boolean);RERK44=kp}}catch(x){}try{return f.apply(this,arguments)}finally{RERK44=null;try{if(it&&it.af){it.af=it.af.filter(x=>afSide44(x[0])==='P').concat(it.af.filter(x=>afSide44(x[0])==='S'));if(kp.length)LKS=it.af.map((x,i)=>kp.includes(x)?i:-1).filter(i=>i>=0)}}catch(x){}}}}
+/* 潮汐：把同一邊的一條換成該元素 */
+tideFix=function(it){const el=elM44(tideEl()),b=EQ[it.id];if(!it.af||it.cx||!it.af.length)return;if(it.af.some(f=>f[0].endsWith('_'+el)))return;const i=ri(0,it.af.length-1),sd=afSide44(it.af[i][0]);
+ const c=AFX.filter(a=>a.s.includes(b.s)&&a.k.endsWith('_'+el)&&a.ps===sd&&ilv(it)>=(a.lv||1)&&!it.af.some(f=>f[0]===a.k));if(!c.length)return;const a=pick(c),ti=rnd()<.4?0:1,v0=a.v*Math.max(1,ilv(it))*(TIERS[ti][0]+rnd()*(TIERS[ti][1]-TIERS[ti][0]));it.af[i]=[a.k,a.int?Math.max(1,Math.round(v0)):+v0.toFixed(3),ti]};
+/* 輔助技能效果＝增益持續、光環效果、護盾吸收量一起加 */
+{const f=istat;istat=function(it){const g=f.apply(this,arguments);try{if(g&&g.tb_sup){const v=g.tb_sup;g.tb_buff=(g.tb_buff||0)+v;g.tb_aura=(g.tb_aura||0)+v;g.tb_shield=(g.tb_shield||0)+v;g.tb_sup=0;g.tb_sup44=v}}catch(x){}return g}}
+/* 舊裝備轉換：鍵改名、超過上限時保留最好的 */
+const AFREN44={tb_nova:'tb_area',tb_ground:'tb_area',tb_buff:'tb_sup',tb_aura:'tb_sup',tb_shield:'tb_sup',tb_heal:'tb_sup',tb_dark:'tb_corr',pen_dark:'pen_corr',pen_holy:'pen_elec',res_dark:'res_corr',res_holy:'res_elec',l_ar:'ar'};
+function afMig44(it){const b=it&&EQ[it.id];if(!b||!it.af||it.cx)return 0;const n0=JSON.stringify(it.af),LV=Math.max(1,b.lv);let L=[];
+ it.af.forEach(f=>{let k=AFREN44[f[0]]||f[0];if(!PSK44[k])return;const ov=OLDV44[f[0]],e=afEnt(k,b);if(!e||!e.s.includes(b.s))return;let r=ov?f[1]/(ov*LV):1;if(f[0]==='l_ar')r*=1.1/.9;let v=r*e.v*LV;v=e.int?Math.max(1,Math.round(v)):+v.toFixed(4);const t=f[2]!==undefined?f[2]:tierOf([k,v],b);const o=L.find(x=>x[0]===k);if(o){if(v>o[1]){o[1]=v;o[2]=t}}else L.push([k,v,t])});
+ const cap=psCap44(b.s),n=AFN44[b.rar]||0,sc=f=>(f[2]<0?-1:f[2])*10-f[1]/(afBase(f[0],b)||1);
+ const keep=[],grp={};const ord=L.slice().sort((a,c)=>sc(a)-sc(c));const used={P:0,S:0};
+ for(const f of ord){if(keep.length>=n)break;const sd=afSide44(f[0]),e=afEnt(f[0],b);if(used[sd]>=cap[sd])continue;if(e&&e.g&&grp[e.g])continue;if(e&&e.g)grp[e.g]=1;used[sd]++;keep.push(f)}
+ it.af=keep.filter(f=>afSide44(f[0])==='P').concat(keep.filter(f=>afSide44(f[0])==='S'));return JSON.stringify(it.af)!==n0?1:0}
+/* 物品詳情：固有 → 前綴／後綴 → 傳說 → 符文孔 → 比較；其餘收進「詳細資料」 */
+function afHtml44(it,b){const cap=psCap44(b.s),n=AFN44[b.rar]||0,P=it.af.filter(f=>afSide44(f[0])==='P'),S0=it.af.filter(f=>afSide44(f[0])==='S');
+ const li=a=>a.length?a.map(f=>affLi(f,b)).join(''):'<li class="mu">—</li>';
+ return`<b>前綴</b> <span class="mu">${P.length}/${cap.P}｜偏攻擊</span><ul class="al">${li(P)}</ul><b>後綴</b> <span class="mu">${S0.length}/${cap.S}｜偏防禦與特殊</span><ul class="al">${li(S0)}</ul><div class="mu">${['普通','魔法','稀有','史詩','傳說','終極'][b.rar]||''}最多 ${n} 條；${WPS44.includes(b.s)?'武器、副手、戒指、項鍊最多 2 前 1 後':'防具最多 1 前 2 後，防具上的前綴數值 ×0.6'}｜Lv${ilv(it)} 可出現 ${tierTxt(ilv(it))}</div>`}
+{const f=itM;itM=function(u){const r=f.apply(this,arguments);try{const it=byU(u),box=$('#md .mod>div');if(!it||!box||!box.querySelectorAll)return r;const b=EQ[it.id];
+ box.querySelectorAll(':scope>.card').forEach(c=>{const t=c.querySelector('b');const tx=t?t.textContent:'';
+  if(tx==='隨機詞綴'){c.innerHTML=afHtml44(it,b);c.classList.add('af44')}
+  else if(tx==='固定效果'){t.textContent='固有'}
+  else if(c.innerHTML.indexOf('>標籤<')>=0||(/標籤/.test(c.textContent)&&/來源/.test(c.textContent)&&!t)){c.outerHTML=`<details class="card dt44"><summary>詳細資料（標籤、來源、背景）</summary>${c.innerHTML}</details>`}})}catch(x){}return r}}
+try{document.head.insertAdjacentHTML('beforeend','<style id="st44c">details.dt44>summary{cursor:pointer;color:#c9b79c;list-style:none}details.dt44>summary::before{content:"▸ "}details.dt44[open]>summary::before{content:"▾ "}.af44 ul.al{margin:2px 0 6px}</style>')}catch(x){}
+
+/* ---- 符文：1～21 號，沒有上下級；同件裝備依序鑲入特定組合＝符文之語；3 顆合成下一號；最多 4 孔 ---- */
+const R44=[[1,'燼',['atk',6],['hp',25],['str',4]],[2,'霜',['crit',.01],['ar',20],['agi',4]],[3,'雷',['as',.02],['rg',2],['int',4]],[4,'蝕',['pen_corr',.02],['res_corr',.04],['vit',4]],
+ [5,'岩',['dp',.03],['hp',50],['mpr',.4]],[6,'風',['tb_wind',.05],['mv',.02],['find',.04]],[7,'焰',['pen_fire',.03],['res_fire',.06],['tb_fire',.04]],[8,'冰',['pen_ice',.03],['res_ice',.06],['tb_ice',.04]],
+ [9,'電',['pen_elec',.03],['res_elec',.06],['tb_elec',.04]],[10,'腐',['tb_corr',.06],['res_corr',.06],['tb_dot',.04]],[11,'鋼',['atk',20],['ar',60],['ls',.003]],[12,'刃',['critd',.1],['dr',.01],['crit',.015]],
+ [13,'藤',['tb_dot',.08],['rg',6],['tb_minion',.06]],[14,'盾',['ds',.06],['hp',140],['res_all',.03]],[15,'星',['crit',.025],['arp',.04],['critd',.1]],[16,'月',['as',.05],['dr',.02],['ds',.06]],
+ [17,'日',['dp',.08],['hp',240],['dp',.06]],[18,'淵',['pen_all',.04],['res_all',.05],['tb_area',.06]],[19,'界',['wd',.08],['arp',.08],['atk',35]],[20,'瞳',['critd',.2],['dr',.03],['find',.1]],[21,'覆',['more',.05],['hp',400],['more',.04]]];
+const RNG44=s=>s<=1?0:s>=9?2:1,RNGN44=['武器・副手','防具','飾品'];
+const rnN44=n=>n+'號・'+((R44[n-1]||[])[1]||'?');
+const rnC44=n=>n>=19?'#ff6a8a':n>=15?'#ff9a3c':n>=11?'#ffd34d':n>=6?'#8fc8ff':'#cfc4b0';
+/* 符文之語：[名稱, 順序, 可用部位群(0武器 1防具 2飾品), 數值, 特殊效果(傳說詞條), 說明] */
+const RW44=[
+ ['火種',[1,7],[0],{tb_fire:.1},['k_burn'],'火焰技能命中有 35% 機率燃燒；燃燒層數上限 10、燃燒傷害 ×1.5'],
+ ['寒徹',[2,8],[0],{tb_ice:.1},['k_chill'],'冰冷技能命中有 35% 機率累積冰冷；冰凍時間 +1 秒'],
+ ['驚雷',[3,9],[0],{tb_elec:.1},['k_shock'],'閃電技能命中有 35% 機率麻痺；麻痺增傷 30%，敵人死亡時麻痺擴散'],
+ ['蝕骨',[4,10],[0],{tb_corr:.1},['k_corr'],'腐蝕技能命中有 35% 機率腐蝕；腐蝕上限 10 層、每層護甲 -8%'],
+ ['撕裂',[5,11],[0],{dp:.1},['k_bleed'],'物理技能命中有 35% 機率流血；流血傷害 ×1.6，擊殺流血敵人回復 2% 生命'],
+ ['疾風',[6,3],[1],{mv:.08},['x_bat'],'翻滾時放出 3 隻蝙蝠（各 40% 主元素傷害）'],
+ ['熔核',[7,9,1],[0],{ds:.1},['r_plasma'],'電漿：閃電命中燃燒中的敵人時消耗燃燒爆炸並暈眩'],
+ ['霜電',[8,9,2],[0,2],{crit:.03},['r_super'],'超導：閃電命中冰冷的敵人時放出電弧，目標受到的傷害 +30%'],
+ ['融冰',[7,8,12],[0],{tb_area:.1},['r_frostbite'],'融化：火焰命中冰冷或冰凍的敵人時爆炸 135% 火焰傷害'],
+ ['毒雷',[10,9,4],[0,2],{pen_corr:.08},['r_toxarc'],'毒雷：閃電與腐蝕互相傳播腐蝕'],
+ ['血泉',[11,7,5],[0],{hp:200},['r_infuse'],'沸血：火焰命中流血、物理命中燃燒的敵人時爆炸並回血'],
+ ['堅壁',[14,11,6],[1],{arp:.1,dr:.03},['x_worm'],'傷害減免 +8%；受擊時 10% 機率震地造成護甲 50% 的物理傷害'],
+ ['瘟疫',[13,10,4],[1],{tb_dot:.1},['m_plague','o_spore'],'腐蝕中的敵人死亡時腐蝕擴散，並留下毒雲'],
+ ['觀星',[15,12,2],[2],{critd:.2},['y_gaze'],'暴擊時對目標周圍 100 內的敵人造成 50% 同元素傷害'],
+ ['迴響',[16,13,3],[2],{as:.06},['n_echo'],'攻擊技能施放後 20% 機率立即冷卻完畢'],
+ ['影舞',[16,6,2],[1],{mv:.05},['shadow'],'翻滾冷卻減半，並在原地放出主元素新星'],
+ ['星環',[17,15,12,9],[0],{more:.1},['n_star'],'每施放 5 次攻擊技能，放出一次 150% 同元素新星'],
+ ['九重',[12,11,5,1],[0],{tb_melee:.12},['y_cleave'],'近戰技能命中時 25% 機率再打一次（60% 傷害）'],
+ ['連發',[15,6,3,2],[0],{tb_proj:.12},['o_gear'],'每第 3 次投射物技能施放，額外連射一次（50% 傷害）'],
+ ['不朽',[18,14,11,6],[1],{hp:400},['y_imm'],'受到致命傷害時改為保留 50% 生命並無敵 2 秒（冷卻 60 秒）'],
+ ['萬象',[19,16,13,10],[2],{pen_all:.06},['y_tear'],'異常持續 +40%；敵人身上每有 1 種異常，受到的傷害 +6%'],
+ ['覆界',[21,20,19,18],[0],{more:.15},['burst','m_lucky'],'暴擊使目標爆炸；所有傷害的暴擊判定擲兩次取較佳']];
+const rwKey44=a=>a.join('-');
+function rnOk44(it){return it&&it.so&&it.so.length>0&&it.so.every(x=>typeof x==='number'&&x>=1&&x<=21)}
+function rwOf44(it){const o=[];try{if(!it||!it.so)return o;const b=EQ[it.id];if(!b)return o;const gp=RNG44(b.s),so=it.so;
+ const m=a=>RW44.find(w=>w[1].length===a.length&&w[2].includes(gp)&&w[1].every((n,i)=>n===a[i]));
+ if(rnOk44(it)){const w=m(so);if(w){o.push(w);return o}}
+ if((b.mods||[]).includes('g_five')&&so.length===4){[[0,2],[2,4]].forEach(([a,c])=>{const s=so.slice(a,c);if(s.every(x=>typeof x==='number')){const w=m(s);if(w)o.push(w)}})}}catch(x){}return o}
+/* 舊的星核系統停用 */
+try{gmSt23=function(){return['find',0]};gmRes23=function(){return{cnt:{},pairs:{},five:0,wind:0,lv:{},need:[3,6,9]}}}catch(x){}
+const SOW44=[[55,35,10,0],[40,40,17,3],[25,40,25,10],[15,30,35,20],[10,25,35,30],[0,15,35,50]];
+soRoll23=function(b){const n=rollRar(SOW44[b.rar]||SOW44[0])+1;return b.s===0?Math.max(2,n):n};
+soFix23=function(it){const b=EQ[it.id];if(!b)return;if(it.bt===undefined){const L=btL(b);if(L)it.bt=it.u%L.length}if(!it.so)it.so=Array(soRoll23(b)).fill(null);
+ it.so=it.so.map(x=>typeof x==='number'?x:(x&&x.length?rnFromGem44(x):null));
+ if((b.mods||[]).includes('g_five'))while(it.so.length<4)it.so.push(null);
+ while(it.so.length>4){const x=it.so.pop();if(x)rnAdd44(x,1)}};
+const GMRN44={fire:0,ice:1,elec:2,corr:0,blood:1,dark:2,holy:0,wind:1};
+function rnFromGem44(x){const t=Math.max(0,Math.min(4,x[1]|0));return Math.min(21,[1,4,7,11,15][t]+(GMRN44[x[0]]||0))}
+function rnAdd44(n,c){G.rn44=G.rn44||{};G.rn44[n]=(G.rn44[n]||0)+(c||1)}
+const rnCnt44=n=>(G.rn44&&G.rn44[n])||0;
+gmMul23=function(){const L=S.lg||{};return(L.g_smith?1.25:1)*(L.y_fate?1.5:1)};
+function rnSt44(s,n){const r=R44[n-1];return r?r[2+RNG44(s)]:null}
+{const f=istat;istat=function(it){const g=f.apply(this,arguments);try{const b=it&&EQ[it.id];if(b&&it.so){const m=(typeof S==='object'&&S&&S.lg)?gmMul23():1;it.so.forEach(x=>{if(typeof x!=='number')return;const d=rnSt44(b.s,x);if(d)g[d[0]]=(g[d[0]]||0)+d[1]*m})}}catch(x){}return g}}
+/* 符文之語：數值加進角色，特殊效果算作傳說詞條 */
+let RWA44=[];
+{const f=v23L;v23L=function(g,L){RWA44=[];try{const m=(L&&L.y_fate)?1.5:1;G.eq.forEach(u=>{const it=u&&byU(u);if(!it)return;rwOf44(it).forEach(w=>{RWA44.push(w[0]);for(const k in w[3])g[k]=(g[k]||0)+w[3][k]*m;w[4].forEach(x=>{L[x]=Math.max(L[x]||0,1)})})})}catch(x){}return f.apply(this,arguments)}}
+try{const T=(k,t)=>{if(LGN[k])LGN[k][2]=t};T('g_five','固定 4 個孔；前 2 孔與後 2 孔可以各自組成符文之語（同時啟動 2 組）');T('y_fate','符文與符文之語的數值 ×1.5');T('g_smith','鑲嵌的符文效果 +25%')}catch(x){}
+/* 掉落：精英 3%、首領 25%、平行世界界主必掉 1 顆；號碼越大越稀有 */
+function rnMax44(){if(tlOn()){const c=tlC();return Math.min(21,15+Math.floor(c/50))}return Math.min(15,3+2*(G.zone||0))}
+function rnRoll44(){const mx=rnMax44(),w=[];for(let n=1;n<=mx;n++)w.push(Math.pow(.78,n-1));return rollRar(w)+1}
+gmGive23=function(silent){const n=rnRoll44();rnAdd44(n,1);if(!silent)logm('獲得符文 '+rnN44(n),rnC44(n));return[n]};
+gmDrop23=function(e){if(!G||G.lv<12||!e)return;const p=e.boss?.25:e.el?.03:0;if(p&&rnd()<p){const[n]=gmGive23();ft(e.x,e.y-30,'符文 '+rnN44(n),rnC44(n))}};
+/* 操作 */
+const rnFee44=it=>Math.round(ilv(it)*100);
+const rnMixC44=n=>Math.round(100*n*n);
+gmPick=function(u,i){const it=byU(u);if(!it)return;soFix23(it);const b=EQ[it.id],gp=RNG44(b.s),rows=[];for(let n=21;n>=1;n--){const c=rnCnt44(n);if(!c)continue;const d=rnSt44(b.s,n);rows.push(`<button data-a="gmPut" data-p='[${u},${i},${n}]' style="border-color:${rnC44(n)};color:${rnC44(n)}"><b>${rnN44(n)}</b> ×${c}<br><span class="mu">${KN[d[0]]} +${fmt(d[0],d[1])}</span></button>`)}
+ const ws=RW44.filter(w=>w[2].includes(gp)&&w[1].length===it.so.length);
+ modal(`<h3 style="margin:0">鑲入 ${itN(it)} 第 ${i+1} 孔</h3><div class="mu">鑲上去免費；取下要付 ${rnFee44(it)} 金幣，符文會回到背包。${RNGN44[gp]}的符文效果如下。</div><div class="gm23g">${rows.join('')||'<div class="mu">背包裡沒有符文。Lv12 起精英 3%、首領 25% 掉落，界主必掉 1 顆。</div>'}</div>${ws.length?`<div class="card"><b>${it.so.length} 孔可以組成的符文之語</b>${ul(ws.map(w=>`<b>${w[0]}</b>：${w[1].map(rnN44).join(' → ')}`))}</div>`:''}`)};
+gmPut=function(u,i,n){const it=byU(u);if(!it||!it.so||i>=it.so.length||typeof n!=='number')return;if(!rnCnt44(n))return;if(typeof it.so[i]==='number')rnAdd44(it.so[i],1);G.rn44[n]--;it.so[i]=n;calc();cm();R.cur();const w=rwOf44(it);logm('鑲入 '+rnN44(n)+' → '+EQ[it.id].n+(w.length?'；符文之語「'+w.map(x=>x[0]).join('、')+'」啟動':''),rnC44(n));if(w.length)ban('符文之語「'+w.map(x=>x[0]).join('、')+'」啟動','#ffd34d')};
+gmOut=function(u,i){const it=byU(u);if(!it||!it.so||typeof it.so[i]!=='number')return;const f=rnFee44(it);if(G.gold<f){tip('金幣不足（需要 '+f+'）');return}G.gold-=f;rnAdd44(it.so[i],1);it.so[i]=null;calc();cm();R.cur()};
+gmMix=function(n){n=+n;if(!(n>=1&&n<21)||rnCnt44(n)<3)return;const c=rnMixC44(n);if(G.gold<c){tip('金幣不足（需要 '+fmtN(c)+'）');return}G.gold-=c;G.rn44[n]-=3;rnAdd44(n+1,1);logm('合成 '+rnN44(n+1),rnC44(n+1));R.cur()};
+function rnLk44(n){G.rnl44=G.rnl44||{};G.rnl44[n]=G.rnl44[n]?0:1;R.cur()}
+function rnMixAll44(){let k=0,gold=0;for(let n=1;n<21;n++){if(G.rnl44&&G.rnl44[n])continue;while(rnCnt44(n)>=3){const c=rnMixC44(n);if(G.gold<c)break;G.gold-=c;gold+=c;G.rn44[n]-=3;rnAdd44(n+1,1);k++}}
+ if(k){logm('一鍵合成：'+k+' 次，花費 '+fmtN(gold)+' 金幣','#ffd34d');ban('一鍵合成 '+k+' 次','#ffd34d')}else tip('沒有可以合成的符文（每種要 3 顆，鎖定的不合成）');R.cur()}
+gmDrill=function(u,n){const it=byU(u);if(!it)return;soFix23(it);const b=EQ[it.id],f=drFee23(it);if(b.mods&&b.mods.includes('g_five')){tip('五芒星甲固定 4 個孔');return}
+ if(!(n>=1&&n<=4)){modal(`<h3 style="margin:0">打孔：${itN(it)}</h3><p class="mu">選要打成幾個孔（最多 4）。已鑲的符文依序保留，放不下的退回背包。</p>${[1,2,3,4].map(k=>`<button data-a="gmDrill" data-p='[${u},${k}]' ${k===it.so.length?'disabled':''}>${k} 孔｜${fmtN(Math.round(f*(.5+k/4)))} 金</button>`).join('')}`);return}
+ const c=Math.round(f*(.5+n/4));if(G.gold<c){tip('金幣不足（需要 '+fmtN(c)+'）');return}G.gold-=c;const old=it.so.slice();it.so=Array(n).fill(null);old.forEach((x,i)=>{if(i<n)it.so[i]=x;else if(typeof x==='number')rnAdd44(x,1)});calc();cm();R.cur();logm('打孔：'+itN(it)+' → '+n+' 孔','#ffd34d')};
+soHtml23=function(it,btn){soFix23(it);const b=EQ[it.id];const w=rwOf44(it);return it.so.map((x,i)=>{if(typeof x!=='number')return btn?`<button class="so23" data-a="gmPick" data-p='[${it.u},${i}]'>＋ 空孔</button>`:'<span class="so23 mu">◇</span>';const d=rnSt44(b.s,x);const t=`${rnN44(x)}（${KN[d[0]]} +${fmt(d[0],d[1])}）`;return btn?`<button class="so23" data-a="gmOut" data-p='[${it.u},${i}]' style="border-color:${rnC44(x)};color:${rnC44(x)}" title="取下要 ${rnFee44(it)} 金幣">${t} ✕</button>`:`<span class="so23" style="color:${rnC44(x)}">${t}</span>`}).join(' ')+(w.length?`<div style="color:#ffd34d">符文之語：${w.map(x=>'<b>'+x[0]+'</b>（'+x[5]+'）').join('；')}</div>`:'')};
+/* 圖鑑 */
+function rwCodex44(){const g=['武器・副手','防具','飾品'];return`<div class="card"><h4>符文之語圖鑑</h4><div class="mu">把符文<b>依照順序</b>鑲進孔數剛好相同的裝備（只看該部位），就會啟動符文之語：得到數值加成，並得到特殊效果。同一個特殊效果不重複計算。</div>${RW44.map(w=>{const on=RWA44.includes(w[0]);return`<div class="rw44${on?' on':''}"><b>${w[0]}</b>${on?' <span style="color:#6f6">生效中</span>':''} <span class="mu">${w[1].length} 孔｜${w[2].map(i=>g[i]).join('、')}</span><br>${w[1].map(n=>`<span style="color:${rnC44(n)}">${rnN44(n)}</span>`).join(' → ')}<br>${Object.keys(w[3]).map(k=>KN[k]+' +'+fmt(k,w[3][k])).join('、')}｜<span style="color:#e88b3a">${w[5]}</span></div>`}).join('')}</div>`}
+R.gem=()=>{const inv=[];for(let n=1;n<=21;n++){const c=rnCnt44(n),lk=G.rnl44&&G.rnl44[n];inv.push(`<div class="rn44${c?'':' z'}" style="border-color:${rnC44(n)}"><b style="color:${rnC44(n)}">${rnN44(n)}</b> ×${c}<div class="mu" style="font-size:11px">${[0,1,2].map(g=>KN[R44[n-1][2+g][0]]+'+'+fmt(R44[n-1][2+g][0],R44[n-1][2+g][1])).join('｜')}</div>${n<21&&c>=3?`<button data-a="gmMix" data-p='[${n}]' title="${fmtN(rnMixC44(n))} 金幣">合成 → ${n+1}</button>`:''}<button data-a="rnLk44" data-p='[${n}]' aria-label="${lk?'解除鎖定':'鎖定，不參與一鍵合成'}" style="min-width:34px">${lk?'🔒':'🔓'}</button></div>`)}
+ const eqr=G.eq.map((u,si)=>{const it=u&&byU(u);if(!it)return'';const b=EQ[it.id];soFix23(it);return`<div class="card"><b style="color:${itC(it)}">${SL[b.s]}｜${itN(it)}</b> <span class="mu">${it.so.length} 孔</span><div>${soHtml23(it,1)}</div><button data-a="gmDrill" data-p='[${u}]'>打孔</button></div>`}).join('');
+ $('#v-gem').innerHTML=`<div class="card"><h4>符文</h4><div class="mu">每顆符文有固定編號 1～21，號碼越大越稀有、效果越強。同一顆符文鑲在武器、防具、飾品上效果不同。3 顆同號碼可以合成下一號。裝備最多 4 個孔。</div><button class="pri27" data-a="rnMix44">一鍵合成</button> <button data-a="rwM44">符文之語圖鑑</button> <span class="mu">一鍵合成會把每種湊滿 3 顆的往上合成（鎖定的號碼不合成）</span></div>
+ <div class="card"><b>符文背包</b><div class="rn44g">${inv.join('')}</div><div class="mu">合成費用：n 號 → n+1 號 花 100×n² 金幣</div></div>${eqr||'<div class="card mu">還沒有穿上裝備。</div>'}`};
+function rnMix44(){rnMixAll44()}
+function rwM44(){modal(rwCodex44())}
+try{UL21.gem=[12,'符文','裝備最多 4 個孔，可以鑲入 1～21 號符文。依序鑲入特定組合會啟動「符文之語」，得到特殊效果，可以在圖鑑查詢。'];['i','f','mer','gem','d'].forEach(k=>{if(SUBT[k])SUBT[k]=SUBT[k].map(x=>x[0]==='gem'?['gem','符文']:x)})}catch(x){}
+try{document.head.insertAdjacentHTML('beforeend',`<style id="st44d">.rn44g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.rn44{border:1px solid;border-radius:6px;padding:4px 6px;background:#1b1612}.rn44.z{opacity:.45}.rn44 button{min-height:30px;padding:2px 8px;margin:3px 3px 0 0}.rw44{border-top:1px solid #3a302a;padding:5px 0}.rw44.on{background:#2a2410}
+.it .so25 i.r{border-color:#fff8}</style>`)}catch(x){}
+/* 物品圖示：詞綴點、底材、符文孔、特效、夢蝕徽章 */
+mk25=function(i,b){try{b=b||EQ[i.id];const n=(i.af||[]).length,bl=(typeof btL==='function'?btL(b):null),bn=bl&&bl[i.bt]?bl[i.bt][0]:'',so=i.so||[];
+ const pp=`<span class="pp25">${Array(Math.min(6,n)).fill('<i></i>').join('')}</span>`;
+ const bt=bn?`<span class="bt25">${artIc('bt.'+bn,{'重甲':'⛨','輕甲':'❦','法衣':'✶','生命':'♥','暴擊':'✦','防禦':'◈'}[bn]||'·',12)}</span>`:'';
+ const rw=so.length&&rwOf44(i).length;
+ const sk=so.length?`<span class="so25"${rw?' style="filter:drop-shadow(0 0 3px #ffd34d)"':''}>${so.map(x=>typeof x==='number'?`<i class="f r" style="background:${rnC44(x)}"></i>`:'<i></i>').join('')}</span>`:'';
+ const fx=['q1','q2','cor','div'].filter(k=>(k==='q1'&&(i.q||0)>=.1&&(i.q||0)<.16)||(k==='q2'&&(i.q||0)>=.16)||(k===ist25(i))).filter(k=>artH25('fx.'+k)).map(k=>`<span class="fx25">${artIc('fx.'+k,'',32)}</span>`).join('');
+ const t=dmT44(i.dm||0),dm=i.dm>0?(t>=4?'<span class="dmf44"></span>':'')+`<span class="dmb44">${i.dm>=1e4?fmtN(i.dm):i.dm}</span>`:'';
+ return pp+bt+sk+fx+dm}catch(x){return''}};
+/* 物品詳情：星核孔 → 符文孔 */
+{const f=itM;itM=function(u){const r=f.apply(this,arguments);try{const box=$('#md .mod>div');if(box&&box.querySelectorAll)box.querySelectorAll('.card>b').forEach(b=>{if(b.textContent==='星核孔')b.textContent='符文孔'})}catch(x){}return r}}
+/* 存檔轉換：星核 → 符文，孔數最多 4 */
+function rnMig44(g){if(!g||g.v44rn)return;g.v44rn=1;const G0=G;try{G=g;g.rn44=g.rn44||{};const inv=g.gm23||{};let n=0;for(const id in inv){const c=inv[id]|0;if(c<=0)continue;const[k,t]=id.split(':');const r=rnFromGem44([k,+t]);g.rn44[r]=(g.rn44[r]||0)+c;n+=c}g.gm23={};
+ (g.items||[]).forEach(it=>{if(it&&it.so)soFix23(it)});g.v44rnN=n}catch(x){}finally{G=G0}}
+
+/* ---- 拾取過濾器（類似 PoE）：規則由上往下比對，第一條符合的決定保留、標示或分解 ---- */
+const FSL44=[['','不限'],['w','武器'],['1','副手'],['a','防具（全部）'],['2','頭盔'],['3','胸甲'],['4','肩甲'],['5','手套'],['6','腰帶'],['7','護腿'],['8','鞋子'],['j','飾品（全部）'],['9','項鍊'],['r','戒指']];
+const FACT44={keep:['保留','#8cf'],hl:['保留並標示','#ffd34d'],salv:['分解','#f88']};
+function flNew44(o){return Object.assign({act:'salv',r0:0,r1:5,sl:'',wt:0,ks:[],kn:1,dm:0,dmr:0,so:0,il:0},o||{})}
+function flSet44(){if(!G.flt44)G.flt44={on:0,def:'keep',rules:[]};return G.flt44}
+function flSl44(r,b){const s=r.sl;if(!s)return true;if(s==='w')return b.s===0;if(s==='a')return b.s>=2&&b.s<=8;if(s==='j')return b.s>=9;if(s==='r')return b.s>=10;return b.s===+s}
+function flMatch44(r,it){const b=EQ[it.id];if(!b)return false;if(b.rar<r.r0||b.rar>r.r1)return false;if(!flSl44(r,b))return false;
+ if(r.wt){if(b.s!==0)return false;const cw=curWt();if(!cw||!b.wt)return false;if(r.wt===1&&b.wt!==cw)return false;if(r.wt===2&&b.wt===cw)return false}
+ if(r.ks&&r.ks.length){const n=(it.af||[]).filter(f=>r.ks.includes(f[0])).length;if(n<Math.min(r.kn||1,r.ks.length))return false}
+ const dm=it.dm||0;if(r.dm&&dm<r.dm)return false;if(r.dmr){const best=(G.tl&&G.tl.best)||0;if(!(best>0&&dm<best-r.dmr))return false}
+ if(r.so&&(it.so||[]).length<r.so)return false;if(r.il&&ilv(it)<r.il)return false;return true}
+function flAct44(it){const F=flSet44();if(!F.on)return 'keep';const b=EQ[it.id];if(!b||b.rar>=4||it.cx)return 'keep';try{if(hasT0(it))return 'hl'}catch(x){}for(const r of F.rules)if(flMatch44(r,it))return r.act;return F.def||'keep'}
+fltRej=function(it){try{return flAct44(it)==='salv'}catch(x){return false}};
+{const f=cls25;cls25=function(i){let s=f.apply(this,arguments);try{const F=G.flt44;if(F&&F.on&&F.rules.some(r=>r.act==='hl')&&flAct44(i)==='hl')s+=' hl44'}catch(x){}return s}}
+function flTxt44(r){const a=[];a.push(r.r0===r.r1?RAR[r.r0]:(r.r0===0&&r.r1===5?'任何稀有度':RAR[r.r0]+'～'+RAR[r.r1]));const sl=FSL44.find(x=>x[0]===r.sl);if(r.sl&&sl)a.push(sl[1]);if(r.wt)a.push(r.wt===1?'目前武器類型':'不是目前武器類型');
+ if(r.ks&&r.ks.length)a.push((r.ks.length>1?'含 '+Math.min(r.kn||1,r.ks.length)+' 條以上：':'含：')+r.ks.map(k=>KN[k]).join('、'));if(r.dm)a.push('夢蝕 ≥ '+r.dm);if(r.dmr)a.push('夢蝕比最高紀錄低 '+r.dmr+' 以上');if(r.so)a.push(r.so+' 孔以上');if(r.il)a.push('物品等級 ≥ '+r.il);return a.join('｜')}
+fltTxt39=function(){const F=flSet44();if(!F.on)return'關閉';return'開啟：'+F.rules.length+' 條規則，其他'+FACT44[F.def][0]};
+const btn44=(a,p,t,on,st)=>`<button data-a="${a}" data-p='${JSON.stringify(p)}' style="${on?'border-color:#e88b3a;color:#e88b3a;':''}${st||''}">${t}</button>`;
+fltM=function(){const F=flSet44();const rows=F.rules.map((r,i)=>`<div class="fl44"><b style="color:${FACT44[r.act][1]}">${i+1}. ${FACT44[r.act][0]}</b> <span>${flTxt44(r)}</span><div>${btn44('flMv44',[i,-1],'▲',0,'min-width:34px')}${btn44('flMv44',[i,1],'▼',0,'min-width:34px')}${btn44('flE44',[i],'編輯')}${btn44('flDel44',[i],'刪除')}</div></div>`).join('');
+ modal(`<h3 style="margin:0">拾取過濾器</h3><div class="mu">撿到裝備時由上往下比對規則，<b>第一條符合的</b>決定要保留、保留並在背包標示，還是直接分解成材料與金幣（離線收益也適用）。傳說以上、T0 詞綴一律保留；鍛造、合成的成品不受影響。</div>
+ <div class="card">${btn44('flOn44',[1],'開啟',F.on)}${btn44('flOn44',[0],'關閉',!F.on)}　<span class="mu">沒有符合任何規則時：</span>${btn44('flDef44',['keep'],'保留',F.def==='keep')}${btn44('flDef44',['salv'],'分解',F.def==='salv')}</div>
+ <div class="card"><b>規則</b>${rows||'<div class="mu">還沒有規則。</div>'}<div style="margin-top:4px">${btn44('flE44',[-1],'＋ 新增規則')}${btn44('flPre44',[1],'套用推薦規則')}</div></div>
+ <div class="card"><b>整理背包</b><div class="mu">用目前的規則檢查背包：會被分解的裝備（未裝備、未鎖定、未收藏）一次分解。</div>${btn44('flBag44',[0],'檢查背包')}</div>`,'flt44')};
+let FLE44=null;
+function flE44(i){const F=flSet44();FLE44={i,r:i>=0&&F.rules[i]?JSON.parse(JSON.stringify(F.rules[i])):flNew44()};flEd44()}
+function flEd44(){const r=FLE44.r,ch=(k,v,t)=>btn44('flS44',[k,v],t,r[k]===v);
+ const kb=k=>btn44('flK44',[k],KN[k],r.ks.includes(k),'font-size:12px;padding:2px 6px;min-height:28px');
+ modal(`<h3 style="margin:0">${FLE44.i>=0?'編輯規則 '+(FLE44.i+1):'新增規則'}</h3>
+ <div class="card"><b>動作</b><br>${Object.keys(FACT44).map(k=>ch('act',k,FACT44[k][0])).join('')}</div>
+ <div class="card"><b>稀有度</b><br><span class="mu">從</span> ${[0,1,2,3].map(x=>ch('r0',x,RAR[x])).join('')}<br><span class="mu">到</span> ${[0,1,2,3,5].map(x=>ch('r1',x,x===5?'不限':RAR[x])).join('')}</div>
+ <div class="card"><b>部位</b><br>${FSL44.map(([k,t])=>ch('sl',k,t)).join('')}<br><b>主手武器類型</b><br>${ch('wt',0,'不限')}${ch('wt',1,'目前武器類型')}${ch('wt',2,'不是目前武器類型')}</div>
+ <div class="card"><b>詞綴</b> <span class="mu">選了就要含有；選多條時至少要含</span> ${[1,2,3].map(x=>ch('kn',x,x+' 條')).join('')}<br><span class="mu">前綴</span><br>${PRE44.map(a=>kb(a[0])).join('')}<br><span class="mu">後綴</span><br>${SUF44.map(a=>kb(a[0])).join('')}</div>
+ <div class="card"><b>夢蝕</b><br>${[0,50,100,200,300].map(x=>ch('dm',x,x?'≥ '+x:'不限')).join('')}<br><span class="mu">或比最高紀錄低</span> ${[0,30,60,100].map(x=>ch('dmr',x,x?x+' 以上':'不看')).join('')}</div>
+ <div class="card"><b>孔數</b> ${[0,2,3,4].map(x=>ch('so',x,x?x+' 孔以上':'不限')).join('')}<br><b>物品等級</b> ${[0,30,45,60].map(x=>ch('il',x,x?'≥ '+x:'不限')).join('')}</div>
+ <div class="card mu">目前：<b style="color:${FACT44[r.act][1]}">${FACT44[r.act][0]}</b>｜${flTxt44(r)}</div>
+ ${btn44('flSv44',[1],'儲存規則')}${btn44('fltM',[],'取消')}`,'fle44')}
+function flS44(k,v){if(!FLE44)return;FLE44.r[k]=v;if(k==='r0'&&FLE44.r.r1<v)FLE44.r.r1=v===5?5:Math.max(v,FLE44.r.r1);if(k==='r1'&&FLE44.r.r0>v)FLE44.r.r0=v;flEd44()}
+function flK44(k){if(!FLE44)return;const a=FLE44.r.ks,i=a.indexOf(k);if(i>=0)a.splice(i,1);else a.push(k);flEd44()}
+function flSv44(){if(!FLE44)return;const F=flSet44();if(FLE44.i>=0&&F.rules[FLE44.i])F.rules[FLE44.i]=FLE44.r;else F.rules.push(FLE44.r);FLE44=null;fltM();try{R.cur()}catch(x){}}
+function flDel44(i){const F=flSet44();F.rules.splice(i,1);fltM()}
+function flMv44(i,d){const F=flSet44(),j=i+d;if(j<0||j>=F.rules.length)return;const t=F.rules[i];F.rules[i]=F.rules[j];F.rules[j]=t;fltM()}
+function flOn44(v){flSet44().on=v?1:0;fltM();try{R.cur()}catch(x){}}
+function flDef44(v){flSet44().def=v==='salv'?'salv':'keep';fltM()}
+function flPre44(){const F=flSet44();F.rules=[flNew44({act:'hl',r0:3,r1:3,dm:100}),flNew44({act:'keep',r0:2,r1:3}),flNew44({act:'keep',r0:0,r1:1,so:4}),flNew44({act:'salv',r0:0,r1:1})];F.def='keep';F.on=1;fltM()}
+function flBag44(ok){const F=flSet44();const was=F.on;F.on=1;const L=G.items.filter(it=>!G.eq.includes(it.u)&&!it.lk&&!it.fv&&flAct44(it)==='salv');F.on=was;
+ if(!ok){modal(`<p>目前的規則會分解背包裡 <b>${L.length}</b> 件裝備（未裝備、未鎖定、未收藏，傳說以上不會）。分解後無法復原。</p>${L.length?btn44('flBag44',[1],'確認分解 '+L.length+' 件'):''}${btn44('fltM',[],'返回')}`);return}
+ const was2=F.on;F.on=1;let n=0;L.forEach(it=>{if(G.eq.includes(it.u)||it.lk||it.fv)return;autoSalv(it);G.items=G.items.filter(x=>x!==it);n++});F.on=was2;calc();logm('過濾器整理背包：分解 '+n+' 件','#8cf');ban('分解 '+n+' 件','#8cf');cm();R.cur()}
+function flMig44(g){if(!g||g.flt44)return;const o=g.flt||{},R0=[];if(o.r>0)R0.push(flNew44({act:'salv',r0:0,r1:o.r-1}));if(o.wt)R0.push(flNew44({act:'salv',sl:'w',wt:2}));if(o.dm39)R0.push(flNew44({act:'salv',dmr:o.dm39}));g.flt44={on:o.on?1:0,def:'keep',rules:R0}}
+try{document.head.insertAdjacentHTML('beforeend',`<style id="st44e">.fl44{border-top:1px solid #3a302a;padding:4px 0}.fl44 button{min-height:30px;padding:2px 8px}.it.hl44{outline:2px solid #ffd34d;outline-offset:-2px}</style>`)}catch(x){}
+
+{const f=R.i;R.i=function(){const r=f.apply(this,arguments);try{const b=$('#flt39 b');if(b)b.textContent='拾取過濾器'}catch(x){}return r}}
+
+/* 基石說明改掉已移除的屬性 */
+const FX44=t=>typeof t==='string'?t.replace(/以神聖之力反擊/g,'以閃電反擊').replace(/（神聖除外）/g,'').replace(/鮮血/g,'物理').replace(/黑暗/g,'腐蝕'):t;try{K17.forEach(g=>(g||[]).forEach(k=>{if(Array.isArray(k))k[2]=FX44(k[2])}));KSD.forEach(a=>a.forEach(q=>{if(Array.isArray(q))q[2]=FX44(q[2])}))}catch(x){}
+/* ---- v44 天賦樹重做：20 個主題、每個主題 1～3 群散在不同方向，專精節點落在主群中央與末端 ---- */
+if(CLI.length<23)CLI.push('🌪️','🚩');
+TC21N.str='火焰、近戰、範圍';TC21N.agi='閃電、腐蝕、投射物、連鎖、位移、風';TC21N.int='冰冷、召喚物、新星、落點、光環';
+/* 主群位置：[天賦群, 方位角（度，0＝右、-90＝上）, 圈層 0 內 1 中 2 外]。上方偏智力、右下偏敏捷、左下偏力量 */
+const PL44=[[0,-112,1],[20,-66,0],[7,-84,2],[15,-128,2],[4,-38,1],[17,-12,2],[8,16,0],[3,40,2],[9,8,1],[14,60,1],[21,80,2],[10,98,0],[18,108,1],[6,124,2],[5,144,1],[11,162,0],[12,172,2],[13,194,1],[19,214,0],[22,230,2]];
+/* 分支群數：傷害主題 2 個分支（共 3 群），其他 1 個或沒有 */
+const NS44={5:2,7:2,8:2,3:2,10:2,9:2,11:2,0:2,4:1,6:1,12:1,13:1,14:1,15:1,18:1,20:1,21:1,22:1,17:0,19:0};
+const BR44=[640,1080,1520];
+/* 專精節點：每個主群中央 1 個、末端 1 個；都是改變玩法的機制，不是單純加數值 */
+const SPD44={0:[['sum',0],'shr'],3:[['toxin',2],'plg'],4:[['dot',1],['dot',2]],5:[['fire',2],'bnc'],6:[['marks',1],'prs'],7:[['frost',2],'shat'],8:[['storm',1],'shinf'],
+ 9:['hmk','mvs'],10:[['crit',0],'ccn'],11:['stn','exe'],12:[['armor',0],['armor',2]],13:[['vit',0],['vit',1]],14:[['agi',2],'dsh'],15:['ech','mbst'],17:[['alch',1],['alch',2]],
+ 18:[['combo',0],'cinf2'],19:['big','rf'],20:[['meteor',2],['int',2]],21:[['wind',0],['wind',2]],22:[['command',2],['vanguard',0]]};
+/* 需要一起生效的效果：焚爆連鎖帶焚爆、無盡連擊帶連擊 */
+const SPA44={bnc:['fire',2],cinf2:['combo',0]};
+const SPNT44={stn:'物理暴擊有 25% 機率讓非首領敵人暈眩 0.8 秒',bnc:'燃燒中的敵人死亡時焚爆（100% 火焰傷害，範圍 80）；焚爆會讓範圍內的敵人燃燒 3 層，牠們死掉也會焚爆',cinf2:'每次命中傷害 +1%，3 秒沒命中只掉一半；層數沒有上限（25 層以上每層效果減半）',
+ tri:'火焰、冰冷、閃電傷害加成都改成三者中最高的值（藥劑的元素也算）',big:'單次受到超過 15% 最大生命的傷害時，那次傷害 −40%',rf:'受擊時 25% 機率對攻擊者放出雷擊（80% 閃電傷害）'};
+try{SPEC.dot.ab[1][1]='敵人死亡時，把身上的燃燒、腐蝕、流血、冰冷（最多 3 層）與麻痺擴散給 120 範圍內的敵人';SPEC.dot.ab[2][1]='敵人身上每種異常（燃燒、腐蝕、流血、冰冷、麻痺）使你對牠的傷害 +12%';SPEC.sum.ab[1][1]='召喚物時間結束時引爆，對 80 範圍造成 150% 腐蝕爆炸傷害'}catch(x){}
+BD32.t44={n:'天賦樹專精',k:'散在天賦樹上',c:'#e7bd4b',ic:'✦',p:[],f:[]};
+{const NW={};BDO32.forEach(b=>BD32[b].f.forEach(f=>{if(typeof f[1]!=='number'&&f[2])Object.keys(f[2]).forEach(k=>{if(!NW[k])NW[k]=f})}));
+ const mk=e=>{if(Array.isArray(e))return e;const f=NW[e];if(!f)throw new Error('spec '+e);return[f[0],SPNT44[e]||f[1],Object.assign({},f[2])]};
+ Object.keys(SPD44).forEach(c=>{SPD44[c]=SPD44[c].map(e=>{BD32.t44.f.push(mk(e));return BD32.t44.f.length-1})})}
+const spKey44=j=>{const f=BD32.t44.f[j];return f&&typeof f[1]!=='number'?Object.keys(f[2])[0]:null};
+bSync32=function(){if(!G)return;G.bd32='t44';G.bp32=(G.bp32||[]).filter((x,i,a)=>a.indexOf(x)===i&&/^f\d+$/.test(x)&&BD32.t44.f[+x.slice(1)]);
+ const sp=[],ad=s=>{if(s&&!sp.some(q=>q[0]===s[0]&&q[1]===s[1]))sp.push(s)};
+ G.bp32.forEach(x=>{const j=+x.slice(1),f=bfx32('t44',j);if(f.sp)ad(f.sp);const k=spKey44(j);if(k&&SPA44[k])ad(SPA44[k])});G.specs=sp.map(([id,ab])=>({id,ab}))};
+specTxt=function(){const l=(G.bp32||[]).map(x=>bfx32('t44',+x.slice(1)).n);return(l.join('、')||'尚未點專精節點')+`<br><span class="mu">專精點 ${bpUsed32()}/${specPts()}（Lv6 起每 12 級 1 點，最多 5 點）</span>`};
+/* ---- 重建節點 ---- */
+const SP44N={};let TB44=null;
+(function(){TN.length=0;TE.length=0;Object.keys(NB).forEach(k=>delete NB[k]);Object.keys(TBY).forEach(k=>delete TBY[k]);
+ const sv=k=>TV0[k]!==undefined?TV0[k]:k.startsWith('tb_')||k.startsWith('pr_')?.04:.05,nm=(k,v)=>'+'+fmt(k,v)+' '+KN[k],D=Math.PI/180;
+ const KO={};KSD.forEach(a=>a.forEach(q=>KO[q[0]]=q));
+ const att=(id,x,y,arm)=>{const A=at20(Math.atan2(y,x));TN.push({id,arm:arm===undefined?-1:arm,att:1,k:A[0][0],v:A[0][1],k2:A[1]?A[1][0]:undefined,v2:A[1]?A[1][1]:undefined,name:A.map(q=>AC20[q[0]].n).join('・'),x:Math.round(x),y:Math.round(y),cost:1,
+  d:A.map(q=>'+'+q[1]+' '+AC20[q[0]].n+'（'+TC21N[q[0]]+'技能 +'+(q[1]*.4).toFixed(0)+'%）').join('；')})};
+ const E=(a,b)=>TE.push([a,b]);
+ TN.push({id:'root',root:1,arm:-1,k:'hp',v:60,name:'星燼之心',x:0,y:0,cost:0,d:'起點：+30 生命'});
+ /* 群的位置：先放在目標方位，再互相推開避免重疊 */
+ const GR=[];PL44.forEach(([c,a,b])=>{GR.push({c,j:-1,ta:a,tr:BR44[b],R:285});for(let j=0;j<NS44[c];j++){const aa=a+(j?-118:126),bb=(b+(j?2:1))%3;GR.push({c,j,ta:aa,tr:BR44[bb]+(j?-40:40),R:120})}});
+ GR.forEach(g=>{g.x=Math.cos(g.ta*D)*g.tr;g.y=Math.sin(g.ta*D)*g.tr});
+ for(let it=0;it<500;it++){for(let i=0;i<GR.length;i++)for(let k=i+1;k<GR.length;k++){const p=GR[i],q=GR[k],dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||1,md=p.R+q.R+60;if(d<md){const f=(md-d)/2/d*.6;p.x-=dx*f;p.y-=dy*f;q.x+=dx*f;q.y+=dy*f}}
+  GR.forEach(g=>{const r=Math.hypot(g.x,g.y)||1,a=Math.atan2(g.y,g.x);let da=g.ta*D-a;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;const na=a+da*.02,nr=Math.max(g.j<0?460:380,r+(g.tr-r)*.02);g.x=Math.cos(na)*nr;g.y=Math.sin(na)*nr})}
+ const gates=[];
+ GR.forEach((g,gi)=>{const c=g.c,C=CLU[c],o=Math.atan2(g.y,g.x),P=(t,r)=>[g.x+Math.cos(o+t*D)*r,g.y+Math.sin(o+t*D)*r];g.gi=gi;
+  if(g.j<0){
+   [120,60,0,-60,-120].forEach((t,i)=>{const k=C[2][i],not=i===2,v=+(sv(k)*TMUL*(not?2.5:1)).toFixed(3),[x,y]=P(t,84);TN.push({id:`${c}_${i}`,arm:c,k,v,name:C[0]+'・'+(not?'精選':['初階','強化','','進階','極致'][i]),x:Math.round(x),y:Math.round(y),not,cost:not?2:1,d:nm(k,v)})});
+   let[x,y]=P(155,172);att('a'+c,x,y,c);[x,y]=P(-155,172);att('m'+c,x,y,c);
+   E('a'+c,c+'_0');E(c+'_0',c+'_1');E(c+'_1',c+'_2');E(c+'_2',c+'_3');E(c+'_3',c+'_4');E(c+'_4','m'+c);
+   {const opts=C[3].map((Q,j)=>{const[a1,a2]=Q[1],w1=+(a1[1]*1.6).toFixed(3),w2=+(a2[1]*1.6).toFixed(3),sx=SXE[c][j];return{name:Q[0],k:a1[0],v:w1,k2:a2[0],v2:w2,sx,d:nm(a1[0],w1)+'；'+nm(a2[0],w2)+'<br><b style="color:#e88b3a">獨特：</b>'+sxTxt(sx)}});[x,y]=P(0,168);
+    TN.push(Object.assign({id:`${c}_e`,arm:c,opts,not:1,end:1,cost:2,x:Math.round(x),y:Math.round(y)},opts[0]));E(c+'_2',c+'_e')}
+   const sj=SPD44[c];[[0,0,'c',c+'_2'],[-30,252,'e',c+'_e']].forEach(([t,r,w,par],q)=>{const[x,y]=P(t,r),j=sj[q],f=bfx32('t44',j),id='sp'+c+w;
+    TN.push({id,arm:c,spn:1,sj:j,name:f.n,d:f.d,x:Math.round(x),y:Math.round(y),cost:0,k:'hp',v:0});SP44N[j]=id;E(par,id)});
+   (K17[c]||[]).forEach((q,j)=>{q=typeof q==='string'?KO[q]:q;if(!q)return;const[x,y]=P([-72,72,28][j],[218,218,268][j]);TN.push({id:q[0],arm:c,ks:1,name:q[1],d:q[2],x:Math.round(x),y:Math.round(y),cost:3,par:`${c}_e`});E(c+'_e',q[0])});
+   gates.push(['a'+c,gi],['m'+c,gi]);
+  }else{
+   const s=`${c}s${g.j}`,Q=C[3][(g.j+1)%4],[q1,q2]=Q[1],w1=+(q1[1]*1.25).toFixed(3),w2=+(q2[1]*1.25).toFixed(3);
+   [[95,58,C[2][0]],[0,30,null],[-95,58,C[2][1]]].forEach(([t,r,k],i)=>{const[x,y]=P(t,r),id=`${s}_${i}`;
+    if(k){const v=+(sv(k)*TMUL*.9).toFixed(3);TN.push({id,arm:c,sat:1,k,v,name:C[0]+'・分支',x:Math.round(x),y:Math.round(y),cost:1,d:nm(k,v)})}
+    else TN.push({id,arm:c,sat:1,not:1,k:q1[0],v:w1,k2:q2[0],v2:w2,name:C[0]+'・'+Q[0],x:Math.round(x),y:Math.round(y),cost:2,d:nm(q1[0],w1)+'；'+nm(q2[0],w2)})});
+   let[x,y]=P(150,128);att('a'+s,x,y,c);[x,y]=P(-150,128);att('m'+s,x,y,c);
+   E('a'+s,s+'_0');E(s+'_0',s+'_1');E(s+'_1',s+'_2');E(s+'_2','m'+s);gates.push(['a'+s,gi],['m'+s,gi]);
+  }});
+ /* 中心環：6 個屬性點 */
+ for(let i=0;i<6;i++){const a=(-90+60*i)*D;att('h'+i,Math.cos(a)*230,Math.sin(a)*230);E('root','h'+i);gates.push(['h'+i,-1])}
+ for(let i=0;i<6;i++)E('h'+i,'h'+(i+1)%6);
+ const pos=id=>{const n=TN.find(x=>x.id===id);return[n.x,n.y]},GP=gates.map(([id,gi])=>({id,gi,p:pos(id)}));
+ const segD=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy||1;let t=((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l;t=Math.max(0,Math.min(1,t));return Math.hypot(a[0]+dx*t-p[0],a[1]+dy*t-p[1])};
+ const clear=(A,B)=>GR.every(g=>g.gi===A.gi||g.gi===B.gi||segD([g.x,g.y],A.p,B.p)>g.R*.95)&&(A.gi<0||B.gi<0||segD([0,0],A.p,B.p)>170);
+ const LK=new Set(),key=(a,b)=>a<b?a+'|'+b:b+'|'+a,link=(A,B)=>{const k=key(A.id,B.id);if(LK.has(k))return 0;LK.add(k);return 1};
+ GP.forEach(A=>{const cs=GP.filter(B=>B.gi!==A.gi||(A.gi<0&&B.gi<0&&0)).map(B=>[Math.hypot(B.p[0]-A.p[0],B.p[1]-A.p[1]),B]).filter(q=>q[0]<600&&!(A.gi<0&&q[1].gi<0)).sort((x,y)=>x[0]-y[0]);
+  let n=0;for(const[,B]of cs){if(n>=2)break;if(clear(A,B)){link(A,B);n++}}});
+ /* 確保每一群都能從起點走到 */
+ const comp=()=>{const adj={};const add=(a,b)=>{(adj[a]=adj[a]||[]).push(b);(adj[b]=adj[b]||[]).push(a)};LK.forEach(k=>{const[a,b]=k.split('|');add(a,b)});
+  GR.forEach(g=>{const ids=GP.filter(q=>q.gi===g.gi).map(q=>q.id);add(ids[0],ids[1])});for(let i=0;i<6;i++)add('h'+i,'h'+(i+1)%6);
+  const seen=new Set(['h0']),st=['h0'];while(st.length){const x=st.pop();(adj[x]||[]).forEach(y=>{if(!seen.has(y)){seen.add(y);st.push(y)}})}return seen};
+ for(let g=0;g<40;g++){const s=comp();const out=GP.filter(q=>!s.has(q.id));if(!out.length)break;let best=null;out.forEach(A=>GP.filter(B=>s.has(B.id)).forEach(B=>{const d=Math.hypot(B.p[0]-A.p[0],B.p[1]-A.p[1]);if(!best||d<best[0])best=[d,A,B]}));link(best[1],best[2])}
+ /* 走廊：長的連線中間放屬性點 */
+ let w=0;LK.forEach(k=>{const[a,b]=k.split('|'),A=pos(a),B=pos(b),d=Math.hypot(B[0]-A[0],B[1]-A[1]),n=Math.max(0,Math.round(d/118)-1);let prev=a;
+  for(let i=1;i<=n;i++){const id='w'+(w++),t=i/(n+1);att(id,A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t);E(prev,id);prev=id}E(prev,b)});
+ /* 走廊上的屬性點避開其他節點 */
+ {const W=TN.filter(n=>/^w\d/.test(n.id)),O=TN;for(let it=0;it<30;it++)W.forEach(a=>{O.forEach(b=>{if(a===b)return;const dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy)||1;if(d<44){const f=(44-d)/d*.5;a.x+=dx*f;a.y+=dy*f}})});W.forEach(a=>{a.x=Math.round(a.x);a.y=Math.round(a.y)})}
+ TN.forEach(n=>{NB[n.id]=[];TBY[n.id]=n});TE.forEach(e=>{NB[e[0]].push(e[1]);NB[e[1]].push(e[0])});
+ TB44=GR.map(g=>({c:g.c,j:g.j,x:Math.round(g.x),y:Math.round(g.y),o:Math.atan2(g.y,g.x)}));
+ KSA19=null})();
+/* ---- 規則：學習、專精、重置 ---- */
+const spOn44=n=>(G.bp32||[]).includes('f'+n.sj);
+const have44=(id,X)=>id==='root'||!!G.tal[id]||!!(X&&X[id]);
+tcan=function(n){if(!n)return'沒有這個節點';if(n.root)return'起點';if(n.spn)return spCan44(n);if(G.tal[n.id])return'已學習';if(tpts()<n.cost)return'天賦點不足（需 '+n.cost+' 點）';if(!reach(n))return'要先學相鄰的節點';return''};
+function spCan44(n,X){if(spOn44(n))return'已學習';if(!ul26ok('e'))return'專精在 Lv6 開放';if(bpUsed32()>=specPts())return'專精點不足';if(!NB[n.id].some(x=>have44(x,X)))return'要先學相鄰的節點';return''}
+tlearn=function(id){const n=TBY[id];if(!n||tcan(n))return;if(n.spn)G.bp32.push('f'+n.sj);else G.tal[id]=1;bSync32();calc();tRe44()};
+talReset=function(ok){const c=G.lv<=30?0:200*G.lv;if(!ok){modal(`<p>把天賦與專精節點全部重置？點數全部返還。${c?'花費 '+fmtN(c)+' 金（持有 '+fmtN(G.gold)+'）。':'30 級以前免費。'}</p><button data-a="talReset" data-p='[1]'>重置</button><button data-a="cm">取消</button>`);return}
+ if(G.gold<c){tip('金幣不足（需要 '+fmtN(c)+'）');return}G.gold-=c;G.tal={};G.bp32=[];G.tend={};TV44.pl={};bSync32();calc();cm();tRe44();ban('天賦與專精已重置','#e7bd4b')};
+function spDel44(id,ok){const n=TBY[id];if(!n||!spOn44(n))return;const c=G.lv<=30?0:100*G.lv;if(!ok){modal(`<p>移除專精「${n.name}」？專精點返還。${c?'花費 '+fmtN(c)+' 金（持有 '+fmtN(G.gold)+'）。':'30 級以前免費。'}</p><button data-a="spDel44" data-p='["${id}",1]'>移除</button><button data-a="cm">取消</button>`);return}
+ if(G.gold<c){tip('金幣不足');return}G.gold-=c;G.bp32=G.bp32.filter(x=>x!=='f'+n.sj);bSync32();calc();cm();tRe44()}
+/* 最短路線：從已學（含規劃）的節點出發，依點數找 */
+function tPath44(tid,X){const t=TBY[tid];if(!t)return null;if(t.spn){if(spOn44(t)||(X&&X[tid]))return{ids:[],c:0,sp:0};let best=null;NB[tid].forEach(nb=>{const p=tPath44(nb,X);if(p&&(!best||p.c<best.c))best=p});return best?{ids:best.ids.concat([tid]),c:best.c,sp:1}:null}
+ if(have44(tid,X))return{ids:[],c:0,sp:0};const dist={},prev={},done={},Q=[];TN.forEach(n=>{if(n.spn)return;if(have44(n.id,X)){dist[n.id]=0;Q.push(n.id)}});
+ while(Q.length){let bi=0;for(let i=1;i<Q.length;i++)if(dist[Q[i]]<dist[Q[bi]])bi=i;const u=Q.splice(bi,1)[0];if(done[u])continue;done[u]=1;if(u===tid)break;const un=TBY[u];if(un.ks&&u!==tid)continue;
+  NB[u].forEach(v=>{const vn=TBY[v];if(!vn||vn.spn||vn.root||done[v])return;const nd=dist[u]+(have44(v,X)?0:vn.cost);if(dist[v]===undefined||nd<dist[v]){dist[v]=nd;prev[v]=u;Q.push(v)}})}
+ if(dist[tid]===undefined)return null;const ids=[];let x=tid;while(x&&!have44(x,X)){ids.unshift(x);x=prev[x]}return{ids,c:dist[tid],sp:0}}
+const TV44={x:0,y:0,k:.42,sel:null,plan:0,pl:{},q:'',qi:0,init:0,W:360,H:560};
+function tLearn44(id){const p=tPath44(id,null);if(!p||!p.ids.length)return;if(p.c>tpts()){tip('天賦點不足：這條路線要 '+p.c+' 點，剩 '+tpts()+' 點');return}
+ if(p.sp){const sn=TBY[p.ids[p.ids.length-1]];if(!ul26ok('e')){tip('專精在 Lv6 開放');return}if(bpUsed32()>=specPts()){tip('專精點不足');return}}
+ p.ids.forEach(i=>{const n=TBY[i];if(n.spn){if(!spOn44(n))G.bp32.push('f'+n.sj)}else G.tal[i]=1});bSync32();calc();TV44.sel=id;tRe44();
+ ban('學會 '+p.ids.length+' 個節點'+(p.c?'（'+p.c+' 點）':''),'#e7bd4b')}
+function tPlanC44(){let c=0,s=0;Object.keys(TV44.pl).forEach(i=>{const n=TBY[i];if(!n||have44(i))return;if(n.spn){if(!spOn44(n))s++}else c+=n.cost});return{c,s}}
+function tPlanAdd44(id){const p=tPath44(id,TV44.pl);if(!p)return;p.ids.forEach(i=>TV44.pl[i]=1);TV44.sel=id;tDraw44()}
+function tPlanGo44(){const ids=Object.keys(TV44.pl).filter(i=>TBY[i]&&!have44(i)&&!(TBY[i].spn&&spOn44(TBY[i])));const{c,s}=tPlanC44();if(c>tpts()){tip('天賦點不足：規劃要 '+c+' 點，剩 '+tpts()+' 點');return}if(s&&bpUsed32()+s>specPts()){tip('專精點不足');return}
+ let left=ids.slice(),g=0;while(left.length&&g++<900){const i=left.findIndex(id=>{const n=TBY[id];return n.spn?!spCan44(n):!tcan(n)});if(i<0)break;const n=TBY[left[i]];if(n.spn)G.bp32.push('f'+n.sj);else G.tal[n.id]=1;bSync32();left.splice(i,1)}
+ TV44.pl={};TV44.plan=0;calc();tRe44();ban('已套用規劃'+(left.length?'（'+left.length+' 個節點學不了）':''),'#e7bd4b')}
+function tPlanClr44(){TV44.pl={};tDraw44()}
+function tPlanT44(){TV44.plan=TV44.plan?0:1;if(!TV44.plan)TV44.pl={};tRe44()}
+/* ---- 畫面 ---- */
+const TCOL44=n=>n.spn?'#e7bd4b':NCOL20(n);
+function tSt44(n){const pl=TV44.pl;if(n.root)return'got';if(n.spn)return spOn44(n)?'got':pl[n.id]?'pl':spCan44(n,pl)===''?'ok':'no';if(G.tal[n.id])return'got';if(pl[n.id])return'pl';return NB[n.id].some(x=>have44(x,pl))?'ok':'no'}
+const poly44=(x,y,r,k,rot)=>{const a=[];for(let i=0;i<k;i++){const t=(rot||0)+i*2*Math.PI/k;a.push((x+Math.cos(t)*r).toFixed(1)+','+(y+Math.sin(t)*r).toFixed(1))}return a.join(' ')};
+function tSvg44(){const pv=TV44.sel?tPath44(TV44.sel,TV44.pl):null,PV=new Set(pv?pv.ids:[]),q=(TV44.q||'').trim(),HIT=new Set(q?tFind44(q):[]);
+ const eS=id=>have44(id)||(TBY[id].spn&&spOn44(TBY[id]));
+ const lines=TE.map(e=>{const a=TBY[e[0]],b=TBY[e[1]],A=eS(e[0]),B=eS(e[1]);let c='e0';if(A&&B)c='e2';else if((A||PV.has(e[0])||TV44.pl[e[0]])&&(PV.has(e[1])||TV44.pl[e[1]])||(B||PV.has(e[1])||TV44.pl[e[1]])&&(PV.has(e[0])||TV44.pl[e[0]]))c=PV.has(e[0])||PV.has(e[1])?'ep':'el';else if(A||B)c='e1';
+  return`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" class="${c}"${c==='e2'?` stroke="${TCOL44(b.root?a:b)}"`:''}/>`}).join('');
+ const gl=TB44.map(g=>{const C=CLU[g.c],r=g.j<0?118:66,x=Math.round(g.x-Math.cos(g.o)*r),y=Math.round(g.y-Math.sin(g.o)*r);return`<text x="${x}" y="${y}" class="gl44 ${g.j<0?'gm':'gs'}" fill="${C[1]}">${g.j<0?C[0]:C[0]+'・分支'}</text>`}).join('');
+ const nodes=TN.map(n=>{const s=tSt44(n),c=TCOL44(n),sel=TV44.sel===n.id?' sel':'',hit=HIT.has(n.id)?' hit':'',pv=PV.has(n.id)?' pv':'';let sh='',lb='';const x=n.x,y=n.y,fl=s==='got'?c:'#1b1612';
+  if(n.root)sh=`<circle cx="0" cy="0" r="22" fill="#e88b3a" stroke="#fff" stroke-width="3"/><text x="0" y="1" class="ic44" style="font-size:18px">🔥</text>`;
+  else if(n.att)sh=`<rect x="${x-8}" y="${y-8}" width="16" height="16" transform="rotate(45 ${x} ${y})" fill="${fl}" class="sk"/><text x="${x}" y="${y+.5}" class="at44" fill="${s==='got'?'#1b1612':c}">${AC20[n.k].s}</text>`;
+  else if(n.spn){sh=`<polygon points="${poly44(x,y,17,6,Math.PI/6)}" fill="${s==='got'?'#e7bd4b':'#2a2010'}" class="sk sp"/><text x="${x}" y="${y+1}" class="sp44" fill="${s==='got'?'#1b1612':'#e7bd4b'}">專</text>`;lb=`<text x="${x}" y="${y+31}" class="lb44 l1">${n.name}</text>`}
+  else if(n.ks){sh=`<polygon points="${poly44(x,y,18,8,Math.PI/8)}" fill="${fl}" class="sk"/><text x="${x}" y="${y+1}" class="ic44" style="font-size:15px">◆</text>`;lb=`<text x="${x}" y="${y+33}" class="lb44 l1">${n.name}</text>`}
+  else if(n.end){sh=`<circle cx="${x}" cy="${y}" r="19" fill="none" class="sk"/><circle cx="${x}" cy="${y}" r="13" fill="${fl}" class="sk"/><text x="${x}" y="${y+1}" class="ic44" style="font-size:13px">${CLI[n.arm]||''}</text>`;lb=`<text x="${x}" y="${y+35}" class="lb44 l1">${n.name}</text>`}
+  else if(n.not){sh=`<circle cx="${x}" cy="${y}" r="14" fill="${fl}" class="sk nt"/><text x="${x}" y="${y+1}" class="ic44" style="font-size:13px">${CLI[n.arm]||''}</text>`;lb=`<text x="${x}" y="${y+30}" class="lb44 l2">${n.name.split('・').pop()}</text>`}
+  else sh=`<circle cx="${x}" cy="${y}" r="9" fill="${fl}" class="sk"/>`;
+  return`<g data-n="${n.id}" class="n44 s-${s}${sel}${hit}${pv}" style="--c:${c}">${hit?`<circle cx="${x}" cy="${y}" r="27" class="hr44"/>`:''}${sh}<circle cx="${x}" cy="${y}" r="22" fill="transparent"/>${lb}</g>`}).join('');
+ return lines+gl+nodes}
+function tMini44(){const b=tBox44(),sc=120/Math.max(b.w,b.h);const d=TN.filter(n=>!n.att||have44(n.id)).map(n=>`<circle cx="${((n.x-b.x0)*sc).toFixed(1)}" cy="${((n.y-b.y0)*sc).toFixed(1)}" r="${n.ks||n.end||n.spn?1.8:1.1}" fill="${tSt44(n)==='got'?TCOL44(n):'#5a4e42'}"/>`).join('');
+ return`<svg id="mm44" viewBox="0 0 120 120">${d}<rect id="mmv44" fill="none" stroke="#fff" stroke-width="1.2"/></svg>`}
+let TBX44=null;function tBox44(){if(TBX44)return TBX44;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;TN.forEach(n=>{x0=Math.min(x0,n.x);y0=Math.min(y0,n.y);x1=Math.max(x1,n.x);y1=Math.max(y1,n.y)});x0-=60;y0-=60;x1+=60;y1+=60;return TBX44={x0,y0,w:x1-x0,h:y1-y0}}
+function tFind44(q){q=q.toLowerCase();return TN.filter(n=>!n.root&&((n.name||'')+(n.d||'').replace(/<[^>]+>/g,'')+(n.opts?n.opts.map(o=>o.name+o.d).join(''):'')+(n.arm>=0?CLU[n.arm][0]:'')).toLowerCase().includes(q)&&!n.att).map(n=>n.id)}
+function tApply44(){const g=$('#tg44');if(!g||!g.setAttribute)return;g.setAttribute('transform',`translate(${TV44.x.toFixed(1)} ${TV44.y.toFixed(1)}) scale(${TV44.k.toFixed(4)})`);const s=$('#ts44');if(s&&s.classList){s.classList.toggle('z0',TV44.k<.36);s.classList.toggle('z1',TV44.k>=.36&&TV44.k<.75);if(s.style&&s.style.setProperty){s.style.setProperty('--gf',Math.max(30,15/TV44.k).toFixed(0)+'px');s.style.setProperty('--gs',Math.max(19,10/TV44.k).toFixed(0)+'px')}}
+ const v=$('#mmv44');if(v&&v.setAttribute){const b=tBox44(),sc=120/Math.max(b.w,b.h);v.setAttribute('x',((-TV44.x/TV44.k-b.x0)*sc).toFixed(1));v.setAttribute('y',((-TV44.y/TV44.k-b.y0)*sc).toFixed(1));v.setAttribute('width',(TV44.W/TV44.k*sc).toFixed(1));v.setAttribute('height',(TV44.H/TV44.k*sc).toFixed(1))}}
+function tSize44(){const s=$('#ts44');let w=0,h=0;try{const r=s.getBoundingClientRect();w=r.width;h=r.height}catch(x){}TV44.W=w||360;TV44.H=h||560;if(s&&s.setAttribute)s.setAttribute('viewBox',`0 0 ${TV44.W} ${TV44.H}`)}
+function tCen44(x,y,k,up){if(k)TV44.k=Math.max(.12,Math.min(2.2,k));TV44.x=TV44.W/2-x*TV44.k;TV44.y=TV44.H*(up&&TV44.W<600?.36:.5)-y*TV44.k;tApply44()}
+function tHome44(){const L=TN.filter(n=>!n.root&&(G.tal[n.id]||(n.spn&&spOn44(n))));if(!L.length){tCen44(0,0,.5);return}let x=0,y=0;L.forEach(n=>{x+=n.x;y+=n.y});tCen44(x/L.length,y/L.length,.5)}
+function tFit44(){const b=tBox44();tCen44(b.x0+b.w/2,b.y0+b.h/2,Math.min(TV44.W/b.w,TV44.H/b.h))}
+function tZoom44(f,cx,cy){cx=cx===undefined?TV44.W/2:cx;cy=cy===undefined?TV44.H/2:cy;const k=Math.max(.12,Math.min(2.2,TV44.k*f)),r=k/TV44.k;TV44.x=cx-(cx-TV44.x)*r;TV44.y=cy-(cy-TV44.y)*r;TV44.k=k;tApply44()}
+function tQ44(d){const L=tFind44(TV44.q||'');if(!L.length)return;TV44.qi=((TV44.qi||0)+d+L.length)%L.length;const n=TBY[L[TV44.qi]];TV44.sel=n.id;tCen44(n.x,n.y,Math.max(TV44.k,.8),1);tDraw44()}
+function tSel44(id){TV44.sel=id||null;tDraw44()}
+function tTap44(id){const n=TBY[id];if(!n||n.root)return;if(TV44.plan){if(TV44.pl[id]&&TV44.sel===id){delete TV44.pl[id];tDraw44();return}tPlanAdd44(id);return}
+ if(TV44.sel===id){const p=tPath44(id,null);if(p&&p.ids.length){tLearn44(id);return}}tSel44(id)}
+function tSheet44(){const n=TV44.sel&&TBY[TV44.sel];let h='';
+ if(TV44.plan){const{c,s}=tPlanC44(),o={},fx=[];Object.keys(TV44.pl).forEach(i=>{const m=TBY[i];if(!m||have44(i))return;if(m.spn){fx.push('專精・'+m.name);return}if(m.ks){fx.push('質變・'+m.name);return}const a=m.opts?m.opts[tEnd(m.arm)]:m;[[a.k,a.v],[a.k2,a.v2]].forEach(([k,v])=>{if(k&&v&&KN[k]!==undefined)o[k]=(o[k]||0)+v})});
+  h+=`<div class="pl44"><b>規劃模式</b>　${Object.keys(TV44.pl).length} 個節點｜天賦點 <b class="${c>tpts()?'dn':'up'}">${c}</b> / 剩 ${tpts()}${s?`｜專精點 ${s} / 剩 ${specPts()-bpUsed32()}`:''}
+  <div class="mu">點節點把路線加進規劃，再點一次已選的節點取消。下面是學完後的變化。</div>${Object.keys(o).map(k=>`<div class="r44"><span>${KN[k]}</span><b class="up">+${fmt(k,o[k])}</b></div>`).join('')}${fx.map(t=>`<div class="r44"><span>${t}</span></div>`).join('')}
+  <div style="margin-top:4px"><button data-a="tPlanGo44">套用規劃</button><button data-a="tPlanClr44">清除</button><button data-a="tPlanT44">離開規劃</button></div></div>`}
+ if(!n)return h+`<div class="mu">點一下節點看效果與路線；再點一次（或按「學習」）就沿最短路線學到它。拖曳移動，兩指或滾輪縮放。</div>`;
+ const s=tSt44(n),pv=tPath44(n.id,TV44.plan?TV44.pl:null),A=n.arm>=0?CLU[n.arm]:null,ty=n.att?'屬性點':n.spn?'專精':n.ks?'質變':n.end?'末梢（4 選 1）':n.not?'精選':'一般';
+ let body=`<div>${n.d||''}</div>`;
+ if(n.opts){const cur=tEnd(n.arm),got=G.tal[n.id];body=`<div class="mu">學會後 4 種效果可以免費切換，同時只有 1 種生效。</div>`+n.opts.map((o,j)=>`<div class="op44 ${j===cur?'on':''}"><b>${o.name}</b>${j===cur?' ✔':''}<div class="mu">${o.d}</div>${got&&j!==cur?`<button data-a="tEndSet" data-p='[${n.arm},${j}]'>改用</button>`:''}</div>`).join('')}
+ if(n.spn)body+=`<div class="mu">用專精點學（不花天賦點）。剩 ${ul26ok('e')?specPts()-bpUsed32():0} 點。</div>`;
+ let st='',bt='';
+ if(s==='got'){st='<span class="up">已學習</span>';if(n.spn)bt=`<button data-a="spDel44" data-p='["${n.id}"]'>移除（${G.lv<=30?'免費':fmtN(100*G.lv)+' 金'}）</button>`}
+ else if(!pv)st='<span class="dn">從已學的節點走不到這裡</span>';
+ else{const ok=pv.c<=tpts()&&(!pv.sp||(ul26ok('e')&&bpUsed32()<specPts()));st=`路線 ${pv.ids.length} 個節點，${pv.c} 天賦點${pv.sp?'＋1 專精點':''}（剩 ${tpts()} 點）`;
+  if(TV44.plan)bt=TV44.pl[n.id]?`<button data-a="tSelPl44" data-p='["${n.id}"]'>從規劃移除</button>`:`<button data-a="tPlanAdd44" data-p='["${n.id}"]'>加入規劃</button>`;
+  else bt=ok?`<button class="pri44" data-a="tLearn44" data-p='["${n.id}"]'>學習${pv.ids.length>1?'路線':''}（${pv.c} 點${pv.sp?'＋專精 1':''}）</button>`:`<span class="dn">${pv.c>tpts()?'天賦點不足':!ul26ok('e')?'專精在 Lv6 開放':'專精點不足'}</span>`}
+ return h+`<div class="sh44h"><b style="color:${TCOL44(n)}">${n.name}</b> <span class="mu">${ty}${A?'｜'+A[0]+(n.sat?'（分支）':''):''}${n.cost&&!n.spn?'｜'+n.cost+' 點':''}</span><button class="x44" data-a="tSel44" data-p='[""]'>✕</button></div>${body}<div style="margin-top:4px">${st}</div><div>${bt}</div>`}
+function tSelPl44(id){delete TV44.pl[id];tDraw44()}
+function tDraw44(){const g=$('#tg44');if(!g)return;g.innerHTML=tSvg44();const sh=$('#tsh44');if(sh)sh.innerHTML=tSheet44();const m=$('#mmw44');if(m)m.innerHTML=tMini44();const q=$('#tqn44');if(q){const L=TV44.q?tFind44(TV44.q):[];q.textContent=TV44.q?(L.length?(TV44.qi%L.length+1)+'/'+L.length:'0'):''}tApply44()}
+function tBind44(){const s=$('#ts44');if(!s||!s.addEventListener)return;const P=new Map();let mv=0,st=null,pin=null;
+ const loc=e=>{const r=s.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ s.addEventListener('pointerdown',e=>{try{s.setPointerCapture(e.pointerId)}catch(x){}P.set(e.pointerId,loc(e));mv=0;st={x:TV44.x,y:TV44.y,p:loc(e)};if(P.size===2){const[a,b]=[...P.values()];pin={d:Math.hypot(a[0]-b[0],a[1]-b[1]),k:TV44.k,c:[(a[0]+b[0])/2,(a[1]+b[1])/2],x:TV44.x,y:TV44.y}}});
+ s.addEventListener('pointermove',e=>{const p=loc(e);if(P.has(e.pointerId))P.set(e.pointerId,p);
+  if(P.size===2&&pin){const[a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),k=Math.max(.12,Math.min(2.2,pin.k*d/(pin.d||1))),r=k/pin.k;TV44.k=k;TV44.x=pin.c[0]-(pin.c[0]-pin.x)*r;TV44.y=pin.c[1]-(pin.c[1]-pin.y)*r;mv=99;tApply44();return}
+  if(P.size===1&&st){const dx=p[0]-st.p[0],dy=p[1]-st.p[1];mv=Math.max(mv,Math.hypot(dx,dy));if(mv>6){TV44.x=st.x+dx;TV44.y=st.y+dy;tApply44()}}
+  if(e.pointerType==='mouse'&&!P.size)tTip44(e)});
+ const up=e=>{const was=P.size;P.delete(e.pointerId);if(P.size<2)pin=null;if(was===1&&mv<=6){const t=e.target&&e.target.closest&&e.target.closest('[data-n]');if(t)tTap44(t.getAttribute('data-n'))}if(!P.size)st=null};
+ s.addEventListener('pointerup',up);s.addEventListener('pointercancel',e=>{P.delete(e.pointerId);pin=null;st=null});
+ s.addEventListener('pointerleave',()=>{const t=$('#tt44');if(t)t.style.display='none'});
+ s.addEventListener('wheel',e=>{e.preventDefault();const p=loc(e);tZoom44(e.deltaY<0?1.15:1/1.15,p[0],p[1])},{passive:false});
+ const m=$('#mmw44');if(m&&m.addEventListener)m.addEventListener('pointerdown',e=>{e.stopPropagation();const r=m.getBoundingClientRect(),b=tBox44(),sc=Math.max(b.w,b.h)/(r.width||120);tCen44(b.x0+(e.clientX-r.left)*sc,b.y0+(e.clientY-r.top)*sc)});
+ const q=$('#tq44');if(q&&q.addEventListener)q.addEventListener('input',()=>{TV44.q=q.value;TV44.qi=-1;tDraw44();if(TV44.q)tQ44(1)})}
+function tTip44(e){const t=$('#tt44');if(!t)return;const g=e.target&&e.target.closest&&e.target.closest('[data-n]');if(!g){t.style.display='none';return}const n=TBY[g.getAttribute('data-n')];if(!n||n.root){t.style.display='none';return}
+ const w=$('#tm44').getBoundingClientRect();t.innerHTML=`<b style="color:${TCOL44(n)}">${n.name}</b><div>${n.opts?n.opts.map(o=>o.name).join('／'):n.d||''}</div>`;t.style.display='block';t.style.left=Math.min(w.width-230,e.clientX-w.left+14)+'px';t.style.top=(e.clientY-w.top+14)+'px'}
+function tHelp44(){modal(`<h3 style="margin:0">天賦樹說明</h3><p>整棵樹是一張星圖，從中心往外長。同一種主題會分成 1～3 群，散在不同方向：方位只代表傾向（上方偏智力、右下偏敏捷、左下偏力量），不會把同一種全部擠在一起。群和群之間有很多交錯的走廊，同一個目標通常有好幾條路可以走。</p>
+ <p><b>形狀</b>：◇ 屬性點（+10 屬性）｜小圓 一般節點｜大圓 精選（2 點）｜雙圈 末梢（2 點，學會後 4 種效果免費切換）｜八角 質變（3 點，同群第 2 個效果 70%）｜金色六角「專」 專精節點（用專精點學，不花天賦點）。</p>
+ <p><b>專精</b>：每個主群的中央與末端各有 1 個專精節點，都是改變玩法的機制。Lv6 起每 12 級 1 點，最多 5 點。</p>
+ <p><b>操作</b>：點一下看效果與路線，再點一次沿最短路線學習。「規劃模式」可以先排好路線、看學完的數值變化，再一次套用。30 級以前重置免費。</p>`)}
+R.t=function(){const el=$('#v-t');if(!el)return;try{bSync32();tEndApply()}catch(x){}const sp=ul26ok('e'),pts=sp?specPts():0,u=sp?bpUsed32():0,tl=tpts();
+ const q=TV44.q||'';
+ el.innerHTML=subHtml('t')+`<style id="st44f">
+ .tw44{display:grid;grid-template-columns:1fr;gap:8px}.tm44{position:relative;height:min(68vh,640px);min-height:380px;background:radial-gradient(circle at 50% 50%,#2b2119,#100c09 75%);border:1px solid #3a302a;border-radius:8px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+ #ts44{width:100%;height:100%;display:block;cursor:grab}#ts44 line{stroke-linecap:round}#ts44 .e0{stroke:#352d26;stroke-width:3}#ts44 .e1{stroke:#6e604f;stroke-width:3}#ts44 .e2{stroke-width:5}#ts44 .ep{stroke:#fff;stroke-width:4;stroke-dasharray:8 6}#ts44 .el{stroke:#e7bd4b;stroke-width:4;stroke-dasharray:4 6}
+ #ts44 .n44{cursor:pointer}#ts44 .sk{stroke:#4a4036;stroke-width:2.5}#ts44 .s-ok .sk{stroke:var(--c)}#ts44 .s-got .sk{stroke:#fff}#ts44 .s-pl .sk{stroke:#e7bd4b;stroke-dasharray:4 3}#ts44 .s-no{opacity:.55}#ts44 .nt{stroke-width:3.5}
+ #ts44 .pv .sk{stroke:#fff;stroke-width:3.5}#ts44 .sel .sk{stroke:#fff;stroke-width:5}#ts44 .hr44{fill:none;stroke:#ffd34d;stroke-width:3}#ts44 .sp{stroke-width:3}
+ #ts44 text{pointer-events:none;text-anchor:middle;dominant-baseline:central}#ts44 .at44{font-size:10px;font-weight:700}#ts44 .sp44{font-size:14px;font-weight:700}#ts44 .ic44{font-size:12px}
+ #ts44 .lb44{fill:#e8dfd2;font-size:13px;paint-order:stroke;stroke:#14100d;stroke-width:3px}#ts44 .gl44{font-weight:700;paint-order:stroke;stroke:#100c09;stroke-width:6px;opacity:.9}#ts44 .gm{font-size:var(--gf,30px)}#ts44 .gs{font-size:var(--gs,19px)}
+ #ts44.z1 .l2{display:none}#ts44.z0 .lb44{display:none}#ts44.z0 .ic44,#ts44.z0 .at44{display:none}
+ .tb44{position:absolute;left:6px;top:6px;display:flex;gap:4px;flex-wrap:wrap;max-width:calc(100% - 140px)}.tb44 button,.tb44 input{min-height:30px!important;height:30px;padding:0 8px!important;margin:0!important;font-size:13px!important;background:#1e1813cc;flex:none!important;width:auto}.tb44 input{width:118px!important;border:1px solid #4a3d30;color:#e8dfd2;border-radius:6px}
+ #mmw44{position:absolute;right:6px;top:6px;width:120px;height:120px;background:#0d0a08d0;border:1px solid #4a3d30;border-radius:6px}#mm44{width:120px;height:120px;display:block}
+ .zm44{position:absolute;right:6px;bottom:6px;display:flex;flex-direction:column;gap:4px}.zm44 button{min-width:38px;min-height:38px!important;margin:0!important;padding:0!important;font-size:18px;background:#1e1813cc}
+ #tt44{position:absolute;display:none;max-width:220px;background:#1b1612f0;border:1px solid #5a4a38;border-radius:6px;padding:6px 8px;font-size:12px;pointer-events:none;z-index:4}
+ .sh44{background:#1b1612;border:1px solid #3a302a;border-radius:8px;padding:8px 10px}.sh44h{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}.sh44h .x44{margin-left:auto;min-height:28px;padding:0 8px}.pri44{border-color:#e7bd4b!important;color:#e7bd4b}
+ .op44{border-top:1px solid #3a302a;padding:4px 0}.op44.on b{color:#e7bd4b}.pl44{border:1px dashed #e7bd4b;border-radius:6px;padding:6px;margin-bottom:6px}.r44{display:flex;justify-content:space-between;gap:8px;font-size:13px}.dn{color:#f88}
+ .hd44 .pts43{display:flex;gap:14px;flex-wrap:wrap}.hd44 .pts43 span{display:flex;flex-direction:column}
+ @media(min-width:900px){.tw44{grid-template-columns:1fr 330px}.sh44{max-height:min(68vh,640px);overflow:auto}}
+ @media(max-width:899px){.sh44{position:sticky;bottom:0;z-index:3;max-height:34vh;overflow:auto;box-shadow:0 -4px 12px #000a}}
+ </style>
+ <div class="card hd44"><b style="font-size:16px">天賦・專精</b><div class="pts43"><span>天賦點<b class="${tl>0?'up':''}">剩 ${tl}</b><small class="mu">共 ${TOTP()}</small></span><span>專精點<b class="${pts-u>0?'up':''}">${sp?'剩 '+(pts-u):'Lv6 開放'}</b><small class="mu">${sp?'共 '+pts:''}</small></span><span>專精效果<b>${u}</b><small class="mu">個生效中</small></span></div>
+ <div style="margin-top:4px"><button data-a="tPlanT44" style="${TV44.plan?'border-color:#e7bd4b;color:#e7bd4b':''}">${TV44.plan?'離開規劃':'規劃模式'}</button><button data-a="talReset">重置${G.lv<=30?'（免費）':''}</button><button data-a="tHelp44">？ 說明</button></div></div>
+ <div class="tw44"><div class="tm44" id="tm44"><svg id="ts44" xmlns="http://www.w3.org/2000/svg"><g id="tg44"></g></svg>
+ <div class="tb44"><input id="tq44" placeholder="搜尋，例如 火焰" value="${q.replace(/"/g,'&quot;')}"><button data-a="tQ44" data-p='[-1]'>◀</button><button data-a="tQ44" data-p='[1]'>▶</button><span class="mu" id="tqn44" style="align-self:center"></span><button data-a="tHome44">回到已學</button><button data-a="tFit44">全圖</button></div>
+ <div id="mmw44"></div><div class="zm44"><button data-a="tZoom44" data-p='[1.3]'>＋</button><button data-a="tZoom44" data-p='[0.77]'>－</button></div><div id="tt44"></div></div>
+ <div class="sh44" id="tsh44"></div></div>`+sum43();
+ tSize44();if(!TV44.init){TV44.init=1;tHome44()}tDraw44();tBind44();try{col43(el,'t')}catch(x){}};
+R.e=function(){return R.t()};
+/* 加成總覽的專精效果：沿用專精盤的格式 */
+{const f=spec43;spec43=function(){try{bSync32()}catch(x){}return f.apply(this,arguments)}}
+
+function tRe44(){try{if(cur==='t')R.t();else R.cur()}catch(x){}}
+/* 離開天賦頁時清掉星圖，戰場畫面不用帶著上千個節點 */
+{const f=go;go=function(v){const o=typeof cur!=='undefined'?cur:'';const r=f.apply(this,arguments);try{if(o==='t'&&cur!=='t'){const e=$('#v-t');if(e)e.innerHTML=''}}catch(x){}return r}}
+
+/* ---- v44 收尾：舊存檔轉換、選單、辭典、更新紀錄 ---- */
+{const f=mig;mig=function(g){const r=f.apply(this,arguments);try{if(r&&!r.v44){r.v44=1;let ch=0;
+  (r.items||[]).forEach(it=>{try{if(afMig44(it))ch++}catch(x){}});
+  try{rnMig44(r)}catch(x){console.error(x)}try{flMig44(r)}catch(x){}
+  const had=Object.keys(r.tal||{}).filter(k=>r.tal[k]).length+((r.bp32||[]).length);r.tal={};r.tend={};r.bd32='t44';r.bp32=[];r.specs=[];
+  if(r.set){r.set.at26=0;r.set.as27=0}r.rp27=null;r.v44n=had?1:2;r.v44c=ch}}catch(x){console.error(x)}return r}}
+{const f=newGame;newGame=function(){const r=f.apply(this,arguments);try{if(G){G.v44=1;delete G.v44n;delete G.v44c;G.bd32='t44';if(G.set){G.set.at26=0;G.set.as27=0}G.bp32=G.bp32||[];G.flt44=G.flt44||{on:0,def:'keep',rules:[]}}}catch(x){}return r}}
+/* 舊存檔第一次進來：說明改了什麼 */
+{let n=0;const iv=setInterval(()=>{try{if(++n>40){clearInterval(iv);return}if(!G||!G.v44n||document.querySelector('#md .mod'))return;const had=G.v44n===1,c=G.v44c||0;delete G.v44n;delete G.v44c;clearInterval(iv);
+ modal(`<h3 style="margin:0">v44：大幅改版</h3><ul style="padding-left:18px;margin:6px 0">
+ <li>傷害屬性只剩 5 種：物理、火焰、冰冷、閃電、腐蝕（鮮血併入物理、黑暗併入腐蝕、神聖併入閃電）。</li>
+ <li>裝備詞綴分成前綴（偏攻擊）與後綴（偏防禦與特殊），最多 3 條。${c?`你的 ${c} 件裝備已經換成新詞綴，數值依原本的強度換算。`:''}</li>
+ <li>星核改成 1～21 號符文，照順序鑲入會組成符文之語；舊星核已換成對應的符文。</li>
+ <li>天賦樹整個重做，專精改成天賦樹上的專精節點。${had?'<b>你的天賦點與專精點已全部返還</b>，請到「角色 → 天賦・專精」重新分配。':''}</li>
+ <li>自動配點取消；拾取過濾器改成規則清單。</li></ul><button data-a="cm">知道了</button>${had?`<button data-a="go" data-p='["t"]'>去點天賦</button>`:''}`)}catch(x){}},1500)}
+/* 桌機側欄：專精併入天賦 */
+try{const nv=document.querySelector('nav');if(nv){const e=nv.querySelector('[data-v="e"]');if(e)e.remove();const t=nv.querySelector('[data-v="t"]');if(t)t.textContent='天賦・專精';
+ if(!nv.querySelector('[data-v="gem"]')){const d=nv.querySelector('[data-v="d"]');const b=document.createElement('button');b.dataset.v='gem';b.className='d';b.textContent='符文';if(d)nv.insertBefore(b,d)}}}catch(x){}
+/* 辭典：拿掉舊系統，改寫元素用詞，加上新系統 */
+const GLDEL44=['星燼與星核','底材、星核與星座共鳴','鮮血傷害','黑暗傷害','神聖傷害','暗蝕（黑暗）','專精盤規則','天賦樹','23 個天賦群'];
+const GLREP44=[[/火焰、鮮血、近戰、範圍/g,'火焰、近戰、範圍'],[/冰冷、黑暗、召喚物/g,'冰冷、召喚物'],[/鮮血（流血）/g,'物理（流血）'],[/暗影（暗蝕）/g,'腐蝕（腐蝕）'],[/、暗蝕/g,''],[/／暗蝕/g,''],[/（神聖除外）/g,''],[/神聖／治療（神聖群）、/g,''],[/星核孔/g,'符文孔'],[/星核背包/g,'符文背包'],[/「鑲嵌」分頁/g,'「符文」分頁'],[/星核/g,'符文'],[/流血（鮮血）/g,'流血（物理）']];
+const GLADD44=[
+ ['戰鬥','五種傷害屬性','• 物理：異常是流血；風系技能也算物理\n• 火焰：燃燒\n• 冰冷：冰冷，疊滿冰凍\n• 閃電：麻痺（受到的傷害提高）\n• 腐蝕：腐蝕（降低護甲，可疊層）\n• 抗性與穿透也只有這 5 種；「全抗性」「全穿透」對 4 種元素都有效（物理抗性上限 30%）'],
+ ['裝備','前綴與後綴','• 每件裝備最多 3 條隨機詞綴\n• 武器、副手、戒指、項鍊：最多 2 條前綴、1 條後綴\n• 頭盔、胸甲、肩甲、手套、腰帶、護腿、鞋子：最多 2 條後綴、1 條前綴\n• 前綴偏攻擊（攻擊力、暴擊、攻速、傷害加成、穿透）；後綴偏防禦或特殊效果（生命、護甲、抗性、屬性、尋寶、觸發）\n• 同一組詞綴（例如 4 種屬性）一件只會出現 1 條\n• 洗鍊時鎖定的詞綴留在原本的前綴或後綴位置'],
+ ['裝備','符文與符文之語','• 符文共 21 種，編號 1～21，號碼越大越稀有；故事區域最高掉到 15 號，平行世界依夢蝕掉到 21 號\n• 每顆符文鑲在武器・副手、防具、飾品上給的效果不同\n• 3 顆同號符文花金幣合成 1 顆下一號；「一鍵合成」會把沒鎖定的符文全部往上合\n• 裝備最多 4 孔；照特定順序把符文鑲滿，就會組成「符文之語」，給額外的大效果（孔數要剛好）\n• 所有符文之語可以在「符文」分頁的「符文之語圖鑑」查'],
+ ['裝備','拾取過濾器','• 撿到裝備時由上往下比對規則，第一條符合的決定：保留、保留並標示（背包裡金框），或直接分解\n• 條件：稀有度、部位、主手武器類型、含有哪些詞綴、夢蝕、孔數、物品等級\n• 沒有符合任何規則時照「其他」的設定\n• 傳說以上與 T0 詞綴一律保留\n• 「檢查背包」可以用目前的規則一次分解背包裡的裝備（已裝備、鎖定、收藏的不會動）'],
+ ['裝備','夢蝕標示','• 裝備圖示右上角的數字就是夢蝕值，圖示的光暈與特效依夢蝕分 5 階（100、200、300、500 以上越來越明顯）\n• 地區掉落的裝備夢蝕會在該地夢蝕的 ±20% 之間浮動'],
+ ['天賦','天賦樹','• 整棵樹是一張星圖，從中心往外長，共 20 個主題\n• 每個主題分成 1～3 群，散在不同方向：上方偏智力、右下偏敏捷、左下偏力量，但只是傾向，同一主題的分支會出現在別的方向\n• 群和群之間是交錯的屬性點走廊，同一個目標通常有好幾條路\n• 形狀：◇ 屬性點、小圓 一般、大圓 精選、雙圈 末梢（4 選 1，可免費切換）、八角 質變、金色六角 專精'],
+ ['天賦','專精節點','• 每個主群的中央與末端各有 1 個專精節點，共 40 個，都是改變玩法的機制（例如召喚物爆炸、焚爆連鎖、迴響施法、斬殺）\n• 用專精點學，不花天賦點；要先學相鄰的節點\n• 專精點 Lv6 起每 12 級 1 點，最多 5 點；移除一個 100×等級 金幣（30 級以前免費）'],
+ ['天賦','操作與規劃','• 點一下節點看效果與最短路線，再點一次就沿路線學習\n• 拖曳移動、兩指或滾輪縮放；右上角小地圖可以點擊跳轉；可以搜尋節點\n• 規劃模式：先排好路線，看學完後的數值變化，再一次套用\n• 重置天賦會同時重置專精，30 級以前免費；不再有自動配點']];
+{const f=buildGL;buildGL=function(){let L=f.apply(this,arguments);try{L=L.filter(e=>!GLDEL44.includes(e[1])&&e[0]!=='專精').map(e=>{let t=String(e[2]),h=String(e[1]);GLREP44.forEach(([a,b])=>{t=t.replace(a,b);h=h.replace(a,b)});return[e[0],h,t]});GLADD44.forEach(e=>L.push(e.slice()))}catch(x){console.error(x)}return L}}
+try{GL=null}catch(x){}
+try{CHL.unshift(['v44',VERD,'元素、詞綴、符文、天賦大改版',['傷害屬性只留物理、火焰、冰冷、閃電、腐蝕','裝備詞綴分前綴（偏攻擊）與後綴（偏防禦與特殊），最多 3 條；武器與飾品 2 前 1 後，防具 2 後 1 前；詞綴種類 62→46','星核改成 1～21 號符文，照順序鑲入組成 22 種符文之語，圖鑑可查；一鍵合成；最多 4 孔','裝備圖示標出夢蝕值並依夢蝕畫特效；地區掉落夢蝕 ±20%','拾取過濾器改成規則清單：保留、標示或分解','天賦樹重做：20 個主題各 1～3 群散在不同方向，交錯走廊；專精改成樹上的 40 個專精節點；星圖介面可拖曳縮放、搜尋、規劃','取消天賦與專精的自動配點；舊存檔天賦與專精點全部返還']])}catch(x){}
+
 
 /* ===== 啟動 ===== */
 let acc=0,last=performance.now();
