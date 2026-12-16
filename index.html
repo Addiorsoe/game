@@ -4591,7 +4591,7 @@ smCard=function(){const m=smp(),t=G.tl,V=smVis(),F=smFog(V),u=26,all=[...V,...F]
   ed+=`<line x1="${(mx-px*h).toFixed(1)}" y1="${(my-py*h).toFixed(1)}" x2="${(mx+px*h).toFixed(1)}" y2="${(my+py*h).toFixed(1)}" stroke="${e[1]}" stroke-width="6.5" stroke-linecap="round" opacity=".9"/>`;
   [-.55,0,.55].forEach((f,i)=>{const j=(smH(pk+i)-.5)*.25;ed+=e[2](+(mx+px*h*(f+j)).toFixed(1),+(my+py*h*(f+j)).toFixed(1),1.2)})}));
  /* 連線 */
- const seen=new Set();V.forEach(a=>smL(a).forEach(b=>{if(!V.has(b)&&!F.has(b))return;const p=a<b?a+'|'+b:b+'|'+a;if(seen.has(p))return;seen.add(p);const[ax,ay]=P(a),[bx,by]=P(b),dn=smDone(a)&&smDone(b);ln+=`<line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${dn?'#ffe58a':F.has(b)||F.has(a)?'#4a4036':'#e8dcc8'}" stroke-width="${dn?2.2:1.4}" opacity="${dn?.75:.5}" stroke-dasharray="${F.has(b)||F.has(a)?'3 3':''}"/>`}));
+ /* v42：相鄰就相連，不畫道路 */
  let cr='';if(tlOn()&&V.has(cur)){const[x,y]=P(cur);cr=`<path d="${smHex39(x,y,R-5)}" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="4 3"/>`}
  const nd=all.map(k=>{const[x,y]=P(k),f=F.has(k),n=m.n[k]||{};return`<button class="sm38n${f?' fog':' a39'}${k===cur&&tlOn()?' cur':''}${smDone(k)?' dn39':''}" data-a="smM" data-p='["${k}"]' style="left:${(x-u*.82).toFixed(1)}px;top:${(y-u*.95).toFixed(1)}px;width:${(u*1.64).toFixed(1)}px;height:${(u*1.9).toFixed(1)}px">${f?'?':`<b>${smC(k)}</b>${n.af!=null&&!smDone(k)?`<small>${AF38[n.af].n}</small>`:''}${k===cur&&tlOn()?'●':''}`}</button>`}).join('');
  const dn=Object.keys(m.n).filter(k=>m.n[k].done).length;
@@ -4639,6 +4639,14 @@ let RPC41=0;
 {const f=step;step=function(dt){const r=f.apply(this,arguments);try{if(RPJ41&&T>=RPJ41)rpJump41();RPC41+=dt;if(RPC41>=1){RPC41=0;if(noAuto41()){if(G.set.aa26)G.set.aa26=0;if(G.set.atl34)G.set.atl34=0}rpBtn41()}}catch(x){}return r}}
 {const f=go;go=function(v){const r=f.apply(this,arguments);try{if(v==='b')rpBtn41()}catch(x){}return r}}
 try{CHL.unshift(['v41',VERD,'平行世界改成全手動、打完界主跳星圖、重複挑戰',['取得星圖後不再自動推進，也不再自動挑戰界主：錨定滿了自己按「挑戰首領」','世界詞綴照舊由你三選一；界主給的烙印第一次也由你決定要不要','打完界主會離開世界、跳到星圖，讓你選下一個世界','戰場下方新增「重複挑戰」開關（在平行世界裡才出現），打開後打完界主留在同一個世界，可以一直刷同一隻界主']])}catch(x){}
+/* ===== 第 42 版：星圖相鄰就相連，不用道路 ===== */
+VER='v42';try{VERD='2026-12-16'}catch(x){}
+/* 相鄰（六個方向）一律相連：迷霧開放、詞綴疊加都照相鄰算 */
+smE=function(a,b){a=String(a);b=String(b);if(a===b)return false;return smNb(a).includes(b)};
+SMC38=null;try{smp().v++}catch(x){}
+/* 打完界主（沒開重複挑戰）：只切到星圖，角色留在原世界繼續刷 */
+rpJump41=function(){RPJ41=0;if(!tlOn()||rp41On()||ZS.boss)return;go('p2');ban('選下一個世界；還沒選之前會繼續刷這個世界','#ffd34d')};
+try{CHL.unshift(['v42',VERD,'星圖相鄰就相連',['星圖上不再有道路：相鄰的世界一律相連','完成一個世界，旁邊 6 個世界都會開放','詞綴疊加照相鄰算：相鄰世界的詞綴都會疊上來，夢蝕 150 以上隔一格的也會疊','打完界主切到星圖時，角色留在原世界繼續刷，選了下一個世界才離開']])}catch(x){}
 
 /* ===== 啟動 ===== */
 let acc=0,last=performance.now();
