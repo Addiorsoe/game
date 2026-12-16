@@ -1136,7 +1136,7 @@ if(X.kb&&e.bn&&e.bn.t>0)boom(e.x,e.y,80,1,'fire','焚爆');if(X.ksw&&e.ps&&e.ps.
 if(X.kh&&e.dk>0)heal(S.hp*X.kh);if(X.keh&&(e.boss||e.el))heal(S.hp*X.keh);
 if(X.krs&&rnd()<X.krs){for(const k in P.cd)P.cd[k]=0;ft(P.x,P.y-26,'冷卻重置','#8cf',true)}
 if(X.kh2)P.kst=4;if(X.kmp)P.mp=Math.min(S.mp,P.mp+S.mp*X.kmp)}
-const specPts=()=>(G.lv<6?0:Math.min(5,1+Math.floor((G.lv-6)/12)))+(G.xsp||0);
+const specPts=()=>((G&&G.bp32)||[]).length;
 function specTxt(){const l=(G.specs||[]).map(x=>`${SPEC[x.id].ic} ${SPEC[x.id].n}：${SPEC[x.id].ab[x.ab][0]}`);return(l.join('<br>')||'尚未學習')+`<br><span class="mu">專精點 ${(G.specs||[]).length}/${specPts()}（每 6 級 1 點，最多 10 點）</span>`}
 function pickSpec(id,i){const ex=G.specs.findIndex(x=>x.id===id&&x.ab===i);if(ex>=0){const c=100*G.lv;if(G.gold<c){tip('金幣不足：移除專精能力需要 '+c+' 金');return}G.gold-=c;G.specs.splice(ex,1)}else{if(G.specs.length>=specPts()){tip('專精點不足（每 6 級 1 點，目前共 '+specPts()+' 點，已用 '+G.specs.length+'）');return}G.specs.push({id,ab:i})}calc();specM(id);R.e()}
 function specM(id){const d=SPEC[id];modal(`<h3 style="margin:0;color:${d.c}">${d.ic} ${d.n}</h3><div class="mu">對標：${d.k}｜剩餘專精點 ${specPts()-bpUsed32()}</div>${d.ab.map((a,i)=>{const on=G.specs.some(x=>x.id===id&&x.ab===i);return`<button class="spb ${on?'on':''}" data-a="pickSpec" data-p='["${id}",${i}]' style="${on?`border-color:${d.c};color:${d.c}`:''}"><b>${'①②③'[i]} ${a[0]}</b> ${on?'✔ 已學（點擊移除 '+100*G.lv+' 金）':'（點擊學習，1 點）'}<br><span class="mu">${a[1]}</span></button>`}).join('')}`)}
@@ -1218,7 +1218,7 @@ A('裝備','本地與全域護甲（加法／乘法）','護甲類裝備有「�
 A('終局','平行世界','• Lv60 取得終極星圖後，在地圖頁開放 5 條平行世界：灼燒、凜冬、緋月、腐朽、重影，各自沿用一個區域的地形與怪物（Lv60），並加上主題怪物詞綴\n• 每條線有 3 個可選節點，獎勵事先顯示：指定欄位裝備、指定詞綴保底、金幣 ×3、材料 ×2、星燼、首領級裝備\n• 通過一次節點要的擊殺數跟著夢蝕變：夢蝕 0 只要 12 次，越高要越多，但怪物生成更快、同時更多（會自動重複目前節點；星痕節點只生效一次，通過後變回一般節點），錨定度 +20%；滿 100% 可挑戰「強化」首領\n• 自動挑戰界主（平行世界詳情可開關，預設開）：錨定度滿就自動開打，輸了 30 秒後再試，連輸 3 次先暫停；夢蝕上不上升照「擊敗首領後夢蝕上升」開關\n• 首領給永久烙印：每條線 6 種，數值在範圍內隨機，每條線只保留 1 個，重打可換更好的\n• 每條線綁定終極（灼燒→滅世巨斧、凜冬→終焉之弓、緋月→不朽戰甲、腐朽→元素之心、重影→萬象法杖／萬物之戒），有保底計數：連續 8 次沒掉就必掉（夢蝕每 100 點縮短 2 次，最少 3 次）\n• 星燼 8 個可兌換一件圖鑑中見過的傳說（Lv60）');
 A('終局','傳說歸屬地與追獵','• 每件傳說都有歸屬地（區域、首領或平行世界）。在歸屬區域掉落權重 ×4（精通 ★1 後 ×5），在其他區域只有 ×0.15；平行世界專屬傳說只在該平行世界掉落\n• 傳說的物品等級 = 掉落地點的等級，需求等級 = 物品等級 − 3；傳說另外帶 2 條隨機詞綴\n• 傳說詞條與固定效果的強度隨物品等級成長：0.6 + 0.4 × 物品等級 ÷ 60（Lv60 為 100%）。第 10 版以後新增的詞條全部套用，較早的詞條只有固定效果套用\n• 開啟終極星圖後所有舊區域都是 Lv60，回到歸屬區域就能刷 60 級的那件傳說\n• 追獵：在圖鑑把一件已發現的傳說設為目標，在它的歸屬地每擊殺 1 隻精英 +1，到 60（精通 ★3 後 45）還沒掉就必掉');
 A('終局','混沌遺物','• 開啟終極星圖或在平行世界中，傳說掉落有 20% 變成混沌遺物（混沌裂隙星痕中 50%），物品等級 60\n• 組成：4 條超越階隨機詞綴（T1 的 0.5～1.3 倍）＋1 條混沌核心＋2 條專精詞綴（穿上即生效，不佔專精點）\n• 混沌核心：三重共鳴（詞綴 ×3）、雙生（8 條詞綴各 ×1.5）、專精溢流（5 條專精詞綴＋6 條隨機詞綴 ×1.3）、傳奇寄生（3 條傳說詞條，詞綴 ×1.3）、極端（1 條詞綴 ×8）、鏡像（複製身上詞綴最多的另一件裝備，×2）、不穩定（詞綴 ×2，每 30 秒重擲專精詞綴）\n• 最多同時裝備 2 件。分解得星燼 5 個；混沌穩定（10 碎片，鎖 1 條重擲其餘）、專精重鑄（15 碎片，重擲 1 條專精詞綴）；每件有 10 點打造錨定度，用完就不能再改，但不會毀裝。混沌核心不能重擲');
-A('終局','星痕','• 平行世界每個可選節點有 25% 帶星痕：難度與夢蝕不變，只換獎勵\n• 專精試煉：怪物生命 +15%，通過得星燼 1 個（6／12／24 個依序換永久專精點 +1，最多 +3）\n• 殘影首領：通過時改為挑戰一個舊區域首領（Lv60＋目前夢蝕），必掉該首領的專屬武器或防具（Lv60）\n• 混沌裂隙：怪物多帶 1 個隨機詞綴，傳說掉落權重 ×1.5\n• 追獵令：追獵目標在本節點的權重 ×10，通過時追獵計數 +20');
+A('終局','星痕','• 平行世界每個可選節點有 25% 帶星痕：難度與夢蝕不變，只換獎勵\n• 專精試煉：怪物生命 +15%，通過得星燼 1 個（6／12／24 個依序換永久天賦點 +2，最多 3 次）\n• 殘影首領：通過時改為挑戰一個舊區域首領（Lv60＋目前夢蝕），必掉該首領的專屬武器或防具（Lv60）\n• 混沌裂隙：怪物多帶 1 個隨機詞綴，傳說掉落權重 ×1.5\n• 追獵令：追獵目標在本節點的權重 ×10，通過時追獵計數 +20');
 A('終局','星痕（第 13 版補完）','• 天賦回響：節點內天賦末梢機制的效果 ×1.5，通過得星燼 ×1\n• 灰燼竊賊：每 25 擊殺出現 1 隻會逃跑的竊賊（生命 ×4、移速 ×1.5），10 秒內沒打死就逃走；擊殺掉 3～5 件稀有以上裝備＋大量金幣\n• 烙印熔爐：通過得星燼 ×1，可在平行世界詳情重擲該線烙印的數值（保留大烙印）\n• 元素潮汐：節點指定 1 種元素，怪物對其他元素有 30% 抗性；掉落的裝備必含該元素詞綴（T1～T2）');
 A('終局','舊區域星痕','• 開啟終極星圖後，在舊區域每 10 分鐘有 40% 機率出現隨機星痕，持續 5 分鐘（專精試煉、天賦回響、灰燼竊賊、元素潮汐、混沌裂隙、追獵令）\n• 星痕期間每 25 擊殺結算一次獎勵（竊賊星痕改為出現竊賊）\n• 每次出現都計入該區精通 ★4 的「觸發 3 次星痕」');
 A('裝備','套裝切換','• 在裝備頁或鍛造頁的「套裝」卡片，可儲存 3 組套裝：目前的全部裝備、技能與輔助\n• 點「套用」一鍵換上；已分解或等級不足的物品會略過並提示\n• 按套裝旁的 ✕ 可刪除該組套裝，按「覆蓋」以目前裝備覆寫');
@@ -1264,7 +1264,7 @@ const bo=ZS.boss;$('#bb').style.width=bo?bo.hp/bo.mh*100+'%':'0';
 $('#st').textContent=`📊 DPS ${fmtN(dps())}｜擊殺 ${fmtN(G.kills)}｜本區 ${fmtN(ZS.kills)}｜金 ${fmtN(G.gold)}｜${MATN[0]} ${fmtN(G.mat[0])}`+(G.zmk&&curMk2()?`｜★星痕：${mkName(G.zmk.mk)} 剩 ${Math.ceil(G.zmk.until-T)} 秒`:'');$('#bbtn').style.opacity=(tlOn()?G.tl.st[G.tl.cur]<100:(G.zone<7&&ZS.kills<20&&!G.bossK[G.zone]))?.5:1;
 const h1='戰利品：'+(ldg.join(' ')||'—'),h2=LOG.slice(0,8).map(l=>`<div style="color:${l.c}">${l.t}</div>`).join('');if(upd.a!==h1){upd.a=h1;$('#lt').innerHTML=h1}if(upd.b!==h2){upd.b=h2;$('#lg').innerHTML=h2}}
 
-const TOTP=()=>G.lv+Math.floor(G.lv/5)+(G.xtp||0)+(G.star?cstPts():0),tpts=()=>TOTP()-TN.reduce((a,n)=>a+(G.tal[n.id]?n.cost:0),0),TBY={};TN.forEach(n=>TBY[n.id]=n);let TV={x:180,y:215,k:.34,mv:0};
+const TOTP=()=>G.lv+Math.floor(G.lv/5)+(G.xtp||0)+2*(G.xsp||0)+(G.star?cstPts():0),tpts=()=>TOTP()-TN.reduce((a,n)=>a+(G.tal[n.id]?n.cost:0),0),TBY={};TN.forEach(n=>TBY[n.id]=n);let TV={x:180,y:215,k:.34,mv:0};
 const NCOL=n=>n.arm>=0?ARMS[n.arm][1]:'#e8dfd2';
 function reach(n){return NB[n.id].some(x=>x==='root'||G.tal[x])}
 R.t=()=>{tEndApply();const lines=TE.map(e=>{const a=TBY[e[0]],b=TBY[e[1]],on=(e[0]==='root'||G.tal[e[0]])&&G.tal[e[1]];return`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${on?NCOL(b):'#3d352c'}" stroke-width="${on?3:2}"/>`}).join('');
@@ -1428,7 +1428,7 @@ function colG(g){if(!G.codex)return;const c=[0,1,2,3,4,5,6].map(colDone);if(c[1]
 function colS(){const c=[0,1,2,3,4,5,6].map(colDone);if(c[0])S.gm*=1.1;if(c[4])S.hp*=1.05;if(c[6])S.more*=1.05;S.colBoss=bossCol()?1.1:1;S.colTl=tlCol()?1.1:1;if(curMk()==='tal'&&S.sx)for(const k in S.sx)if(k!=='on'&&typeof S.sx[k]==='number')S.sx[k]*=1.5}
 /* 額外點數 */
 const SPFT=[6,12,24];
-function cvt(){while(G.xsp<3&&G.spf>=SPFT[G.xsp]){G.spf-=SPFT[G.xsp];G.xsp++;logm('星燼兌換：永久專精點 +1（共 +'+G.xsp+'）','#a875d8');ban('永久專精點 +1','#a875d8')}while(G.xtp<5&&G.tsd>=12){G.tsd-=12;G.xtp++;logm('星燼兌換：永久天賦點 +1（共 +'+G.xtp+'）','#e7bd4b')}}
+function cvt(){while(G.xsp<3&&G.spf>=SPFT[G.xsp]){G.spf-=SPFT[G.xsp];G.xsp++;logm('星燼兌換：永久天賦點 +2（共 +'+2*G.xsp+'）','#a875d8');ban('永久天賦點 +2','#a875d8')}while(G.xtp<5&&G.tsd>=12){G.tsd-=12;G.xtp++;logm('星燼兌換：永久天賦點 +1（共 +'+G.xtp+'）','#e7bd4b')}}
 /* 混沌遺物 */
 const CXC={tri:['三重共鳴',20,'本物品隨機詞綴效果 ×3'],twin:['雙生',20,'隨機詞綴 +4 條（共 8 條），每條 ×1.5'],spov:['專精溢流',15,'專精詞綴 +3 條（共 5 條），隨機詞綴 +2 條（共 6 條），隨機詞綴 ×1.3'],para:['傳奇寄生',15,'寄生 3 條一般傳說詞條，隨機詞綴 ×1.3'],ext:['極端',10,'1 條詞綴 ×8，其餘隨機詞綴移除'],mir:['鏡像',10,'複製身上另一件裝備（詞綴最多的那件）的全部隨機詞綴，效果 ×2'],uns:['不穩定',10,'隨機詞綴效果 ×2；每 30 秒重擲本物品的專精詞綴']};
 const CXCOL='#ff3355';
@@ -1452,7 +1452,7 @@ function cxStab(u,i){const it=byU(u);if(!it||!it.cx)return;if(G.gold<20000){tip(
 function cxReSp(u,i){const it=byU(u);if(!it||!it.cx)return;if(G.gold<30000){tip('專精重鑄另需 30,000 金');return}if(!cxCost(it,15))return;G.gold-=30000;spAdd('打造',30000);const rest=it.cx.sp.filter((_,k)=>k!==i);it.cx.sp=cxSp(it.cx.sp.length,rest);calc();itM(u)}
 function cxTick(){G.eq.forEach(u=>{const it=u&&byU(u);if(it&&it.cx&&it.cx.core==='uns'&&T>=(it.cx.nt||0)){if(it.cx.nt){it.cx.sp=cxSp(it.cx.sp.length);calc();ft(P.x,P.y-30,'混沌重擲','#ff3355')}it.cx.nt=T+30}})}
 /* 星痕 */
-const MKS={spec:['專精試煉','#a875d8','怪物生命 +15%','通過時得星燼 ×1（6／12／24 個依序換永久專精點 +1，最多 +3）'],echo:['殘影首領','#e04848','通過時改為挑戰一個舊區域首領（Lv60＋目前夢蝕）','該首領的專屬武器或防具必掉 1 件（Lv60）'],rift:['混沌裂隙','#9a9aa8','怪物多帶 1 個隨機詞綴','本節點的傳說掉落權重 ×1.5'],hunt:['追獵令','#4d9de0','—','追獵目標在本節點的掉落權重 ×10，通過時追獵計數 +20']};
+const MKS={spec:['專精試煉','#a875d8','怪物生命 +15%','通過時得星燼 ×1（6／12／24 個依序換永久天賦點 +2，最多 3 次）'],echo:['殘影首領','#e04848','通過時改為挑戰一個舊區域首領（Lv60＋目前夢蝕）','該首領的專屬武器或防具必掉 1 件（Lv60）'],rift:['混沌裂隙','#9a9aa8','怪物多帶 1 個隨機詞綴','本節點的傳說掉落權重 ×1.5'],hunt:['追獵令','#4d9de0','—','追獵目標在本節點的掉落權重 ×10，通過時追獵計數 +20']};
 const curMk=()=>tlOn()?(G.tl.node[G.tl.cur]?G.tl.node[G.tl.cur].mk||'':''):(G&&G.zmk&&T<G.zmk.until&&G.starOn&&G.zone<7?G.zmk.mk:'');
 function mkReward(o){const mk=o.mk;if(mk==='tal'){G.tsd++;logm('星痕・天賦回響：星燼 ×1（持有 '+G.tsd+'）','#e7bd4b');cvt()}else if(mk==='forge'){G.brs++;logm('星痕・烙印熔爐：星燼 ×1（持有 '+G.brs+'）','#e88b3a')}else if(mk==='thief'){if(!EN.some(e=>e.th))setTimeout(spawnThief,0)}else if(mk==='spec'){G.spf++;logm('星痕・專精試煉：星燼 ×1（持有 '+G.spf+'）','#a875d8');cvt()}else if(mk==='hunt'&&G.hunt){G.hunt.n+=20;logm('星痕・追獵令：追獵計數 +20','#4d9de0');if(G.hunt.n>=huntN()){G.hunt.n=huntN()-1;huntTick()}}}
 function echoStart(){const zb=ri(0,6),z0=G.zone;ZS.echoF=1;G.zone=zb;try{startBoss()}finally{G.zone=z0;ZS.echoF=0}if(ZS.boss){ZS.boss.echo=zb;ZS.boss.n='殘影・'+B[zb][0]}}
@@ -1484,7 +1484,7 @@ const LTC31=['','#E88B3A','#FF6FB0','#FF3B3B'],LTM31=['','◆','❖','✦'],LTN3
 const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
 function mstTxt(z){const m=G.mst[z],n=mstStar(z),nx=MSTC[n];return`${stars(n)}（擊殺 ${m.k}｜首領 ${m.b}｜歸屬傳說 ${m.l}）${nx?'｜下一星：'+nx[0]+' → '+nx[1]:''}`}
 function colTxt(z){const l=homeList(z),got=l.filter(([b,i])=>G.codex[i]).length;return`${got}/${l.length}｜全收：${COLB[z][0]}${got>=l.length?' ✔':''}`}
-function v12Card(){if(!G.star)return'';const h=G.hunt&&EQ[G.hunt.id];return`<div class="card" style="border-left:4px solid #a875d8"><h4>✦ 終局進度</h4>${kv([['星燼',`${G.spf}（永久專精點 +${G.xsp}/3${G.xsp<3?'，下一點需 '+SPFT[G.xsp]+' 個':''}）`],['星燼',`${G.tsd}（永久天賦點 +${G.xtp}/5，每 12 個換 1 點）`],['星燼',G.cxs],['追獵目標',h?`${h.n}（${homeN(h)}｜${G.hunt.n}/${huntN()}，在歸屬地每擊殺 1 隻精英 +1）`:'未設定（在圖鑑選擇已發現的傳說）'],['首領專屬全收',bossCol()?'✔ 對首領傷害 +10%':'未完成（對首領傷害 +10%）'],['平行世界專屬全收',tlCol()?'✔ 夢蝕金幣 +10%':'未完成（夢蝕金幣 +10%）']])}<div class="mu">開啟終極星圖後回到舊區域：每件傳說都有歸屬地，在歸屬區域掉落權重 ×4；區域精通與歸屬傳說收藏會給永久加成。</div></div>`}
+function v12Card(){if(!G.star)return'';const h=G.hunt&&EQ[G.hunt.id];return`<div class="card" style="border-left:4px solid #a875d8"><h4>✦ 終局進度</h4>${kv([['星燼',`${G.spf}（永久天賦點 +${2*G.xsp}/6${G.xsp<3?'，下一次需 '+SPFT[G.xsp]+' 個':''}）`],['星燼',`${G.tsd}（永久天賦點 +${G.xtp}/5，每 12 個換 1 點）`],['星燼',G.cxs],['追獵目標',h?`${h.n}（${homeN(h)}｜${G.hunt.n}/${huntN()}，在歸屬地每擊殺 1 隻精英 +1）`:'未設定（在圖鑑選擇已發現的傳說）'],['首領專屬全收',bossCol()?'✔ 對首領傷害 +10%':'未完成（對首領傷害 +10%）'],['平行世界專屬全收',tlCol()?'✔ 夢蝕金幣 +10%':'未完成（夢蝕金幣 +10%）']])}<div class="mu">開啟終極星圖後回到舊區域：每件傳說都有歸屬地，在歸屬區域掉落權重 ×4；區域精通與歸屬傳說收藏會給永久加成。</div></div>`}
 function huntBtn(i){const b=EQ[i];if(b.rar!==4||b.ex||!G.codex[i])return'';const on=G.hunt&&G.hunt.id===i;return`<div class="card"><b>追獵</b><div class="mu">在歸屬地（${homeN(b)}）每擊殺 1 隻精英 +1，到 ${huntN()} 還沒掉就必掉一件。同時只能追獵 1 件。${on?'目前進度 '+G.hunt.n+'/'+huntN():''}</div><button data-a="setHunt" data-p='[${i}]'>${on?'取消追獵':'設為追獵目標'}</button></div>`}
 
 /* ===== 第 13 版：套裝、夢染、神化、鍛造篩選、星痕補完 ===== */
@@ -1679,7 +1679,7 @@ const ACH=[].concat(
  ['m5','區域精通','任一區域精通 ★5',()=>[0,1,2,3,4,5,6].some(z=>mstStar(z)>=5)],
  ['en10','精煉 +10','把一件裝備強化到 +10',()=>G.items.some(i=>i.en>=10)],['en15','精煉 +15','把一件裝備強化到 +15',()=>G.items.some(i=>i.en>=15)],['cor','夢染者','夢染 5 件裝備',()=>G.st.cor>=5],['div','神化者','神化 5 件裝備',()=>G.st.div>=5],
  ['th1','抓到你了','擊殺灰燼竊賊',()=>G.st.thief>=1],['th10','竊賊剋星','擊殺 10 隻灰燼竊賊',()=>G.st.thief>=10],['nem','宿敵終結','擊敗宿敵',()=>G.st.nem>=1],['trial','回憶試煉','完成回憶試煉',()=>G.st.trial>=1],
- ['r50','夢蝕 200','任一平行世界夢蝕達到 200',()=>G.tl&&(G.tl.best||0)>=200],['xsp','專精溢出','取得永久專精點 +3',()=>(G.xsp||0)>=3],['gam','豪賭','在灰燼商人購買 20 次',()=>G.st.gam>=20],['tem','神殿供奉','星燼神殿任一項升到 5 級',()=>Object.values(G.tem).some(v=>v>=5)]]);
+ ['r50','夢蝕 200','任一平行世界夢蝕達到 200',()=>G.tl&&(G.tl.best||0)>=200],['xsp','專精溢出','兌換永久天賦點 3 次',()=>(G.xsp||0)>=3],['gam','豪賭','在灰燼商人購買 20 次',()=>G.st.gam>=20],['tem','神殿供奉','星燼神殿任一項升到 5 級',()=>Object.values(G.tem).some(v=>v>=5)]]);
 const achN=()=>ACH.filter(a=>G.ach[a[0]]).length,achB=()=>Math.min(.08,Math.floor(achN()/5)*.01);
 function achTick(){let n=0;ACH.forEach(a=>{if(!G.ach[a[0]]){let ok=false;try{ok=a[3]()}catch(e){}if(ok){G.ach[a[0]]=Date.now();n++;ban('成就：'+a[1],'#e7bd4b');logm('達成成就「'+a[1]+'」：'+a[2],'#e7bd4b')}}});if(n)calc()}
 function achCard(){const n=achN();return`<div class="card"><h4>成就 ${n}/${ACH.length}</h4><span class="mu">每 5 個成就：金幣與經驗永久 +1%（上限 +8%）｜目前 +${Math.round(achB()*100)}%</span><div class="achg">${ACH.map(a=>`<div class="ach${G.ach[a[0]]?' on':''}"><b>${G.ach[a[0]]?'✓ ':''}${a[1]}</b><span>${a[2]}</span></div>`).join('')}</div></div>`}
@@ -1738,7 +1738,7 @@ function trialFail(){if(!TRI)return;logm('回憶試煉失敗（第 '+(TRI.i+1)+'
 function trialCard(){if(!G.star)return'';return`<div class="card" style="border-left:4px solid #e88b3a"><h4>回憶試煉</h4><span class="mu">連續挑戰 7 位區域首領（Lv60，一般強度），死亡即失敗。記錄最佳時間；每週第一次通過得星燼 1 個。</span>${kv([['最佳紀錄',G.trial.best?G.trial.best.toFixed(1)+' 秒':'—'],['本週獎勵',G.trial.wk===wkNo()?'已領取':'可領取'],['完成次數',G.st.trial]])}<button data-a="trialGo" ${G.starOn?'':'disabled'}>開始試煉</button></div>`}
 /* ---- 構築分享碼 ---- */
 function bcCode(){return'AB15:'+b64e(JSON.stringify({w:curWt(),tal:Object.keys(G.tal).filter(k=>G.tal[k]),sp:G.specs,sk:G.sk,sup:G.sup}))}
-function bcM(){modal(`<h3 style="margin:0">構築分享碼</h3><p class="mu">只包含天賦、專精、技能與輔助，不含裝備。把文字貼給別人，或貼上別人的碼套用。</p><textarea id="bct" style="width:100%;height:90px;font-size:11px;word-break:break-all">${bcCode()}</textarea><br><button data-a="bcCopy">複製</button><button data-a="bcApply">套用貼上的碼</button>`,'bc')}
+function bcM(){modal(`<h3 style="margin:0">構築分享碼</h3><p class="mu">只包含天賦（含關鍵能力）、技能與輔助，不含裝備。把文字貼給別人，或貼上別人的碼套用。</p><textarea id="bct" style="width:100%;height:90px;font-size:11px;word-break:break-all">${bcCode()}</textarea><br><button data-a="bcCopy">複製</button><button data-a="bcApply">套用貼上的碼</button>`,'bc')}
 function bcCopy(){const t=$('#bct');if(!t)return;t.select();try{navigator.clipboard&&navigator.clipboard.writeText(t.value)}catch(e){}try{document.execCommand('copy')}catch(e){}tip('已複製構築碼')}
 function bcApply(s){try{s=s!==undefined?s:($('#bct')||{}).value;const m=String(s).trim().match(/^AB\d+:(.*)$/s);const o=JSON.parse(b64d((m?m[1]:s).replace(/\s+/g,'')));if(!o||!Array.isArray(o.tal))throw 0;G.tal={};G.br={};let left=o.tal.slice(),g=0;while(left.length&&g++<400){const k=left.findIndex(id=>TBY[id]&&!tcan(TBY[id]));if(k<0)break;G.tal[left[k]]=1;left.splice(k,1)}G.specs=(o.sp||[]).slice(0,specPts());if(Array.isArray(o.sk))G.sk=o.sk.map(n=>n&&SK[n]&&SK[n].lv<=G.lv?n:null);if(Array.isArray(o.sup))G.sup=o.sup.map(a=>(a||[]).map(x=>x&&SUP[x]&&SUP[x].lv<=G.lv?x:null));fixSk();calc();buildSk();cm();tip(`已套用構築${left.length?'（'+left.length+' 個天賦節點因點數或條件不足略過）':''}${o.w&&o.w!==curWt()?'｜注意：此構築原本使用 '+o.w:''}`);R.cur();return left.length}catch(e){tip('構築碼格式錯誤');return-1}}
 /* ---- 傳說光柱 ---- */
@@ -2308,8 +2308,8 @@ function tollTick(){if(G)G.tollOk=1}
 /* --- M5 終局通貨合一為「星燼」（存在 G.tl.sh） --- */
 function emb21(){if(!G||!G.tl)return;const a=(G.spf||0)+(G.tsd||0)+(G.brs||0)+(G.cxs||0);if(a>0){G.tl.sh=(G.tl.sh||0)+a;G.spf=0;G.tsd=0;G.brs=0;G.cxs=0}}
 function buyTP21(){const t=G.tl;if(G.xtp>=5){tip('永久天賦點已達上限 +5');return}if((t.sh||0)<12){tip('星燼不足（需要 12）');return}t.sh-=12;G.xtp++;logm('星燼兌換：永久天賦點 +1（共 +'+G.xtp+'）','#e7bd4b');calc();R.cur()}
-function buySP21(){const t=G.tl;if(G.xsp>=3){tip('永久專精點已達上限 +3');return}const c=SPFT[G.xsp];if((t.sh||0)<c){tip('星燼不足（需要 '+c+'）');return}t.sh-=c;G.xsp++;logm('星燼兌換：永久專精點 +1（共 +'+G.xsp+'）','#a875d8');calc();R.cur()}
-function v12Card(){if(!G.star)return'';const h=G.hunt&&EQ[G.hunt.id],sh=(G.tl&&G.tl.sh)||0;return`<div class="card" style="border-left:4px solid #a875d8"><h4>✦ 星燼兌換</h4><span class="mu">星痕與精通獎勵都給「星燼」。</span><br>持有 <b>${sh}</b> 星燼<br><button data-a="buyTP21">永久天賦點 +1（12 星燼｜已 +${G.xtp||0}/5）</button><button data-a="buySP21">永久專精點 +1（${G.xsp<3?SPFT[G.xsp]:'—'} 星燼｜已 +${G.xsp||0}/3）</button><button data-a="go" data-p='["p2"]'>兌換指定傳說（${SHARD_C} 星燼，在平行世界頁）</button>${kv([['追獵目標',h?`${h.n}（${homeN(h)}｜${G.hunt.n}/${huntN()}，在歸屬地每擊殺 1 隻精英 +1）`:'未設定（在圖鑑選擇已發現的傳說）'],['首領專屬全收',bossCol()?'✔ 對首領傷害 +10%':'未完成（對首領傷害 +10%）'],['平行世界專屬全收',tlCol()?'✔ 夢蝕金幣 +10%':'未完成（夢蝕金幣 +10%）']])}</div>`}
+function buySP21(){const t=G.tl;if(G.xsp>=3){tip('這項兌換已達上限 3 次');return}const c=SPFT[G.xsp];if((t.sh||0)<c){tip('星燼不足（需要 '+c+'）');return}t.sh-=c;G.xsp++;logm('星燼兌換：永久天賦點 +2（共 +'+2*G.xsp+'）','#a875d8');calc();R.cur()}
+function v12Card(){if(!G.star)return'';const h=G.hunt&&EQ[G.hunt.id],sh=(G.tl&&G.tl.sh)||0;return`<div class="card" style="border-left:4px solid #a875d8"><h4>✦ 星燼兌換</h4><span class="mu">星痕與精通獎勵都給「星燼」。</span><br>持有 <b>${sh}</b> 星燼<br><button data-a="buyTP21">永久天賦點 +1（12 星燼｜已 +${G.xtp||0}/5）</button><button data-a="buySP21">永久天賦點 +2（${G.xsp<3?SPFT[G.xsp]:'—'} 星燼｜已 ${G.xsp||0}/3 次）</button><button data-a="go" data-p='["p2"]'>兌換指定傳說（${SHARD_C} 星燼，在平行世界頁）</button>${kv([['追獵目標',h?`${h.n}（${homeN(h)}｜${G.hunt.n}/${huntN()}，在歸屬地每擊殺 1 隻精英 +1）`:'未設定（在圖鑑選擇已發現的傳說）'],['首領專屬全收',bossCol()?'✔ 對首領傷害 +10%':'未完成（對首領傷害 +10%）'],['平行世界專屬全收',tlCol()?'✔ 夢蝕金幣 +10%':'未完成（夢蝕金幣 +10%）']])}</div>`}
 /* --- M3 混沌併入夢染：夢染的「冒險」結果可能混沌化 --- */
 function corRoll(it,x){const q=x!==undefined?x:rnd();it.sl2='cor';if(q>=.88){it.cor=0;return itN(it)+' 沒有變化（仍然封印）。'}const p=pick(CORP),k=lgS(it);let v=p[1]+rnd()*(p[2]-p[1]);v=p[0]==='mcnt'?1:+(v*k).toFixed(3);it.ca=[p[0],v];let t=itN(it)+' 獲得夢染詞綴：<b style="color:#d77cff">'+KN[p[0]]+' +'+fmt(p[0],v)+'</b>';
 if(q>=.75){{const f=it.af.find(f=>(f[2]||0)>=0);if(f){const a=AFX.find(x=>x.k===f[0]);let v=afBase(f[0],EQ[it.id])*(1.7+rnd()*.4);f[1]=a&&a.int?Math.max(1,Math.round(v)):+v.toFixed(3);f[2]=-1;t+='<br><b style="color:#ff3355">'+KN[f[0]]+' 變成 T0</b>'}}}
@@ -2357,7 +2357,7 @@ function gl21(L){const o=L.filter(r=>!GLX21.some(w=>r[1].indexOf(w)>=0)).map(r=>
 const N=[['新手必讀','先看這裡','• 戰鬥全自動：角色會自己攻擊、施放技能、喝藥、閃避。戰場下方的「🎯 下一步」會告訴你現在該做什麼。\n• 升級拿點數：Lv2 開放天賦、Lv6 開放專精，都在「角色」欄上方的分頁（角色／技能／專精／天賦）。\n• 換裝備：「裝備」欄的「全部換最佳」一鍵穿上更好的裝備；Lv5 開放鍛造，Lv15 開放灰燼商人。\n• 打首領：每個區域擊殺 20 隻怪後挑戰首領，打倒就開放下一區。\n• Lv60 後：開啟終極星圖、登上夢階之塔、在平行世界推高夢蝕，挑戰內容都在「地圖」欄的「挑戰」分頁。'],
 ['新手必讀','屬性與標籤','力量、敏捷、智力各自綁定一組標籤，每點屬性讓這些技能傷害 +0.4%（混合標籤 +0.2%）。\n• 力量：火焰、鮮血、近戰、範圍\n• 敏捷：閃電、腐蝕、投射物、連鎖、位移、風\n• 智力：冰冷、黑暗、召喚物、新星、落點、光環\n技能頁的「標籤加成」會顯示目前的加成，天賦屬性點的說明也會寫出加多少。'],
 ['新手必讀','元素互動一句話','敵人身上有某種異常時，用另一種元素打它就會觸發互動（例：腐蝕的敵人被火焰打中 → 引爆）。技能頁的「可觸發互動」會列出每個技能能觸發哪些互動。同系（火焰×鮮血、閃電×腐蝕、冰冷×黑暗）互動傷害 ×1.25。'],
-['新手必讀','通貨只有三種','• 金幣：幾乎所有花費\n• 星砂：強化、洗鍊等鍛造材料（所有區域都掉同一種）\n• 融合精華：融合與終極打造\n• Lv60 後多一種「星燼」：兌換指定傳說、永久天賦點、永久專精點、烙印重鑄'],
+['新手必讀','通貨只有三種','• 金幣：幾乎所有花費\n• 星砂：強化、洗鍊等鍛造材料（所有區域都掉同一種）\n• 融合精華：融合與終極打造\n• Lv60 後多一種「星燼」：兌換指定傳說、永久天賦點、烙印重鑄'],
 ['新手必讀','首領脈衝怎麼躲','首領每 6 秒放一次全場脈衝，前 0.6 秒身上會出現紅色光圈。看到紅圈時「手動」按翻滾（空白鍵或翻滾按鈕）就能完全躲開；自動翻滾躲不掉。']];
 return N.concat(o)}
 try{CHL.unshift(['v21','2026-11-23','系統精簡、角色欄導覽、新手引導',['「角色」欄上方分頁改為 角色／技能／專精／天賦，天賦頁可以直接切到專精；「成長」欄移除','功能依等級開放：天賦 Lv2、鍛造 Lv5、專精 Lv6、商人 Lv15、神殿 Lv60，開放時有說明卡；戰場下方新增「🎯 下一步」目標','技能頁顯示「可觸發互動」；天賦屬性點寫出實際的標籤加成；辭典新增「新手必讀」','移除：元素印記（舊等級換成永久天賦點）、自身異常（共鳴專精改為元素親和專精）、二段效果、合成、打造潛能、裂界、舊區域通行費','合併：區域材料 → 星砂；各種碎片 → 星燼；灰燼星座 → 直接給天賦點；夢染／神化 → 終極打造（冒險／穩定）；混沌遺物 → 冒險的結果之一；首領挑戰、回憶試煉、宿敵 → 地圖「挑戰」分頁','屬性說明統一：每點屬性只給所屬標籤 +0.4%（不再另外給物理／元素傷害）','質變每群 4 個減為 3 個，偏弱的質變另外 +10% 所有傷害；不死軍團重生 60%','風系技能命中時讓敵人的異常 +1 秒，並吹給周圍 2 隻敵人','首領脈衝預警時手動翻滾可以完全躲開'],['傳說裝隨機詞綴 6 → 4','首領脈衝的最大生命比例：區域 1～3 3%、4～6 5%、平行世界 6%；區域首領生命 ×1.3','彗星 60% → 40%、天罰 +20% → +15%','夢蝕 100 以上的界錨價格成長變慢']]);ART18.push('icon.goal（下一步目標）','icon.unlock（功能開放）','icon.ember（星燼）')}catch(e){}
@@ -5283,6 +5283,139 @@ const GLADD44=[
 {const f=buildGL;buildGL=function(){let L=f.apply(this,arguments);try{L=L.filter(e=>!GLDEL44.includes(e[1])&&e[0]!=='專精').map(e=>{let t=String(e[2]),h=String(e[1]);GLREP44.forEach(([a,b])=>{t=t.replace(a,b);h=h.replace(a,b)});return[e[0],h,t]});GLADD44.forEach(e=>L.push(e.slice()))}catch(x){console.error(x)}return L}}
 try{GL=null}catch(x){}
 try{CHL.unshift(['v44',VERD,'元素、詞綴、符文、天賦大改版',['傷害屬性只留物理、火焰、冰冷、閃電、腐蝕','裝備詞綴分前綴（偏攻擊）與後綴（偏防禦與特殊），最多 3 條；武器與飾品 2 前 1 後，防具 2 後 1 前；詞綴種類 62→46','星核改成 1～21 號符文，照順序鑲入組成 22 種符文之語，圖鑑可查；一鍵合成；最多 4 孔','裝備圖示標出夢蝕值並依夢蝕畫特效；地區掉落夢蝕 ±20%','拾取過濾器改成規則清單：保留、標示或分解','天賦樹重做：20 個主題各 1～3 群散在不同方向，交錯走廊；專精改成樹上的 40 個專精節點；星圖介面可拖曳縮放、搜尋、規劃','取消天賦與專精的自動配點；舊存檔天賦與專精點全部返還']])}catch(x){}
+
+/* ---- v45 天賦改成分類投點：力量、敏捷、智慧各投 10 點開放對應的屬性與防禦；每類最多 30 點；第 5、15、25 點強力效果，第 10、20、30 點關鍵能力 ---- */
+const KO45={};KSD.forEach(a=>a.forEach(q=>{if(Array.isArray(q))KO45[q[0]]=q}));K17.forEach(g=>(g||[]).forEach(q=>{q=typeof q==='string'?KO45[q]:q;if(Array.isArray(q))KO45[q[0]]=q}));
+/* 找天賦群的強力選項（名稱唯一，只取現行的天賦群） */
+const OPT45={};{const act=new Set(PL44.map(p=>p[0]));CLU.forEach((C,c)=>{if(!act.has(c))return;C[3].forEach((Q,j)=>{if(!OPT45[Q[0]])OPT45[Q[0]]={c,j,q:Q}})})}
+/* 每類：id、名稱、上層、顏色、圖示、每點數值、強力效果（5/15/25）、關鍵能力（10/20/30；S# 是原專精機制，其他是質變） */
+const CAT45=[
+ {id:'str',n:'力量',par:null,c:'#e0603a',ic:'💪',pp:[['str',6],['hp',18]],st:['血氣','蠻擊','戰旗'],ky:['S22','q_sweep','k3a']},
+ {id:'phys',n:'物理',par:'str',c:'#c9b79c',ic:'🗡️',pp:[['tb_phys',.05],['dp',.01]],st:['剛猛','破甲','迅步'],ky:['S18','q_iron','S31']},
+ {id:'fire',n:'火焰',par:'str',c:'#ff7a3d',ic:'🔥',pp:[['tb_fire',.05],['pr_fire',.006]],st:['烈焰心','煉金','灼魂'],ky:['S6','q_immo','S7']},
+ {id:'ar',n:'護甲',par:'str',c:'#b0a090',ic:'🛡️',pp:[['ar',8],['arp',.008]],st:['鐵壁','重裝','磐石'],ky:['S20','q_mount','S21']},
+ {id:'agi',n:'敏捷',par:null,c:'#5fc46a',ic:'🏹',pp:[['agi',6],['crit',.006]],st:['致命','連珠','疾風'],ky:['S15','q_pierce','k5b']},
+ {id:'elec',n:'閃電',par:'agi',c:'#f2d14b',ic:'⚡',pp:[['tb_elec',.05],['pr_elec',.006]],st:['雷霆心','雷馭','雷霆疾行'],ky:['S12','q_thor','S13']},
+ {id:'corr',n:'腐蝕',par:'agi',c:'#8ccf3e',ic:'☣️',pp:[['tb_corr',.05],['pr_corr',.006]],st:['腐蝕心','纏身','蝕甲'],ky:['S2','q_bone','S3']},
+ {id:'evr',n:'閃避',par:'agi',c:'#7fd6c9',ic:'💨',pp:[['evr',12],['mv',.004]],st:['輕身','殘影','見切'],ky:['S24','q_perf','S25']},
+ {id:'int',n:'智慧',par:null,c:'#5a9de8',ic:'📘',pp:[['int',6],['mpr',.3]],st:['奧流','御靈師','天鳴'],ky:['S35','S0','S26']},
+ {id:'ice',n:'冰冷',par:'int',c:'#7fc8ff',ic:'❄️',pp:[['tb_ice',.05],['pr_ice',.006]],st:['寒霜心','霜甲','寒霜疾行'],ky:['S10','q_zero','S11']},
+ {id:'sh',n:'護盾',par:'int',c:'#c79cff',ic:'🔰',pp:[['tb_shield',.05],['tb_heal',.025]],st:['堅守','聖盾','慈癒'],ky:['S32','q_bulw','q_aegis']}];
+const CBY45={};CAT45.forEach(c=>CBY45[c.id]=c);
+const SMUL45=[2,2.5,3];
+const CH45={};
+(function(){TN.length=0;TE.length=0;Object.keys(NB).forEach(k=>delete NB[k]);Object.keys(TBY).forEach(k=>delete TBY[k]);Object.keys(SP44N).forEach(k=>delete SP44N[k]);
+ const nm=(k,v)=>'+'+fmt(k,v)+' '+KN[k],E=(a,b)=>TE.push([a,b]);
+ TN.push({id:'root',root:1,arm:-1,k:'hp',v:30,name:'起點',x:0,y:0,cost:0,d:'起點：+30 生命'});
+ CAT45.forEach((C,ci)=>{const ids=[];
+  for(let r=1;r<=30;r++){let n;const base={arm:-1,c45:C.id,r,cost:1,x:ci*60,y:r*20};
+   if(r%10===0){const ref=C.ky[r/10-1];
+    if(ref[0]==='S'){const j=+ref.slice(1),f=bfx32('t44',j);n=Object.assign(base,{id:`c45_${C.id}_${r}`,key:1,sj:j,k:'hp',v:0,name:f.n,d:f.d});SP44N[j]=n.id}
+    else{const q=KO45[ref];if(!q)throw new Error('ks '+ref);n=Object.assign(base,{id:q[0],key:1,ks:1,name:q[1],d:q[2]})}}
+   else if(r%5===0){const i=(r-5)/10,o=OPT45[C.st[i]];if(!o)throw new Error('opt '+C.st[i]);const[a1,a2]=o.q[1],m=SMUL45[i],w1=+(a1[1]*m).toFixed(3),w2=+(a2[1]*m).toFixed(3),sx=Object.assign({},SXE[o.c][o.j]||{});
+    C.pp.forEach(([k,v])=>{sx[k]=+((sx[k]||0)+v).toFixed(4)});
+    const ux=SXE[o.c][o.j]||{};
+    n=Object.assign(base,{id:`c45_${C.id}_${r}`,big:1,k:a1[0],v:w1,k2:a2[0],v2:w2,sx,name:C.n+'・'+o.q[0],
+     d:nm(a1[0],w1)+'；'+nm(a2[0],w2)+(Object.keys(ux).length?'<br><b style="color:#e88b3a">獨特：</b>'+sxTxt(ux):'')+'<br><span class="mu">這一點的基本數值：'+C.pp.map(([k,v])=>nm(k,v)).join('；')+'</span>'})}
+   else{const[[k1,v1],[k2,v2]]=C.pp;n=Object.assign(base,{id:`c45_${C.id}_${r}`,k:k1,v:v1,k2,v2,name:C.n+' '+r,d:nm(k1,v1)+'；'+nm(k2,v2)})}
+   TN.push(n);ids.push(n.id);if(r>1)E(ids[r-2],n.id)}
+  CH45[C.id]=ids});
+ CAT45.forEach(C=>E(C.par?CH45[C.par][9]:'root',CH45[C.id][0]));
+ TN.forEach(n=>{NB[n.id]=[];TBY[n.id]=n});TE.forEach(e=>{NB[e[0]].push(e[1]);NB[e[1]].push(e[0])});
+ KSA19=null})();
+/* 同一群第 2 個質變打 7 折的舊規則不再適用 */
+k19F=function(){};
+/* ---- 規則 ---- */
+const cRank45=c=>{const L=CH45[c];let r=0;if(!L||!G||!G.tal)return 0;while(r<L.length&&G.tal[L[r]])r++;return r};
+const cOpen45=c=>{const C=CBY45[c];return!!C&&(!C.par||cRank45(C.par)>=10)};
+tcan=function(n){if(!n)return'沒有這個節點';if(n.root)return'起點';if(!n.c45)return'這個節點已移除';if(G.tal[n.id])return'已學習';
+ const C=CBY45[n.c45];if(!cOpen45(C.id))return CBY45[C.par].n+'投 10 點後開放';if(n.r>1&&!G.tal[CH45[C.id][n.r-2]])return'要先點前一級';if(tpts()<n.cost)return'天賦點不足';return''};
+tlearn=function(id){const n=TBY[id];if(!n||tcan(n))return;G.tal[id]=1;bSync32();calc();tRe44()};
+function cAdd45(c,k){const C=CBY45[c];if(!C)return;k=Math.max(1,Math.min(30,+k||1));let a=0,why='',got=[];
+ for(let i=0;i<k;i++){const r=cRank45(c);if(r>=30){why=C.n+'已滿 30 點';break}const n=TBY[CH45[c][r]];const e=tcan(n);if(e){why=e;break}G.tal[n.id]=1;a++;if(n.big||n.key)got.push(n);
+  const kids=CAT45.filter(x=>x.par===c);if(n.r===10&&kids.length)got.push({open:kids.map(x=>x.n).join('、')})}
+ if(!a){tip(why||'無法加點');return}bSync32();calc();tRe44();
+ const t=got.map(g=>g.open?'開放 '+g.open:(g.key?'關鍵能力「':'強力效果「')+(g.name||'').replace(C.n+'・','')+'」').join('、');
+ if(t)ban(C.n+' '+cRank45(c)+' 點：'+t,C.c);else if(a<k&&why)tip(why)}
+bSync32=function(){if(!G)return;G.bd32='t44';G.bp32=TN.filter(n=>n.sj!==undefined&&G.tal&&G.tal[n.id]).map(n=>'f'+n.sj);
+ const sp=[],ad=s=>{if(s&&!sp.some(q=>q[0]===s[0]&&q[1]===s[1]))sp.push(s)};
+ G.bp32.forEach(x=>{const j=+x.slice(1),f=bfx32('t44',j);if(f.sp)ad(f.sp);const k=spKey44(j);if(k&&SPA44[k])ad(SPA44[k])});G.specs=sp.map(([id,ab])=>({id,ab}))};
+const keyOn45=()=>TN.filter(n=>n.key&&G.tal[n.id]);
+specTxt=function(){const l=keyOn45().map(n=>n.name);return l.join('、')||'尚未取得關鍵能力'};
+talReset=function(ok){const c=G.lv<=30?0:200*G.lv;if(!ok){modal(`<p>把天賦點全部重置？點數全部返還。${c?'花費 '+fmtN(c)+' 金（持有 '+fmtN(G.gold)+'）。':'30 級以前免費。'}</p><button data-a="talReset" data-p='[1]'>重置</button><button data-a="cm">取消</button>`);return}
+ if(G.gold<c){tip('金幣不足（需要 '+fmtN(c)+'）');return}G.gold-=c;G.tal={};G.bp32=[];G.tend={};bSync32();calc();cm();tRe44();ban('天賦已重置','#e7bd4b')};
+/* ---- 介面 ---- */
+function cMs45(C,r){const n=TBY[CH45[C.id][r-1]];return n}
+function cInfo45(c,r){const C=CBY45[c],n=cMs45(C,r);if(!n)return;const have=!!G.tal[n.id],cur=cRank45(c);
+ const kind=n.key?(n.ks?'關鍵能力（質變）':'關鍵能力'):'強力效果';
+ const st=have?'<b class="up">已取得</b>':!cOpen45(c)?`<span class="mu">${CBY45[C.par].n}投 10 點後開放</span>`:`<span class="mu">${C.n}再投 ${r-cur} 點取得</span>`;
+ modal(`<h3 style="margin:0;color:${C.c}">${C.ic} ${n.name.replace(C.n+'・','')}</h3><div class="mu">${C.n}第 ${r} 點・${kind}</div><p>${n.d}</p><div>${st}</div>
+ <div style="margin-top:8px">${!have&&cOpen45(c)&&r-cur<=tpts()?`<button data-a="cAdd45" data-p='["${c}",${r-cur}]' class="pri44">投 ${r-cur} 點取得</button>`:''}</div>`)}
+function tHelp45(){modal(`<h3 style="margin:0">天賦說明</h3>
+ <p>天賦點投進分類。<b>力量、敏捷、智慧</b>是基礎能力，一開始就能投。基礎能力投滿 10 點後，開放它底下的屬性與防禦：</p>
+ <ul style="padding-left:18px;margin:4px 0"><li>力量 → 物理、火焰、護甲</li><li>敏捷 → 閃電、腐蝕、閃避</li><li>智慧 → 冰冷、護盾</li></ul>
+ <p>每一類最多 30 點。每點給小幅數值；第 5、15、25 點另外給<b>強力效果</b>；第 10、20、30 點改給<b>關鍵能力</b>（原本的專精機制與質變都在這裡，不再有專精點）。</p>
+ <p>點分類上的里程碑可以看效果。30 級以前重置免費，之後花 200×等級 金幣。</p>`)}
+tHelp44=tHelp45;
+function cCard45(C){const r=cRank45(C.id),op=cOpen45(C.id),tl=tpts(),pct=(r/30*100).toFixed(1);
+ const ms=[5,10,15,20,25,30].map(m=>{const n=cMs45(C,m),g=!!G.tal[n.id],nx=!g&&op&&m-r<=5;return`<button data-a="cInfo45" data-p='["${C.id}",${m}]' class="ms45 ${g?'got':''} ${n.key?'ky':''} ${nx?'nx':''}"><small>${m}</small>${n.key?'◆ ':''}${n.name.replace(C.n+'・','')}</button>`}).join('');
+ const pp=C.pp.map(([k,v])=>'+'+fmt(k,v)+' '+KN[k]).join('；');
+ const ctl=!op?`<span class="mu">🔒 ${CBY45[C.par].n}投 10 點後開放</span>`:r>=30?`<b style="color:${C.c}">已滿</b>`:`<button data-a="cAdd45" data-p='["${C.id}",1]' ${tl<1?'disabled':''}>＋1</button><button data-a="cAdd45" data-p='["${C.id}",5]' ${tl<1?'disabled':''}>＋5</button>`;
+ return`<div class="c45 ${op?'':'lk45'} ${C.par?'kid45':'bs45'}" style="--c:${C.c}"><div class="h45"><b>${C.ic} ${C.n}</b><span class="n45"><b>${r}</b>/30</span><span class="ct45">${ctl}</span></div>
+ <div class="bar45"><i style="width:${pct}%"></i>${[5,10,15,20,25].map(m=>`<s style="left:${m/30*100}%" class="${m%10?'':'m10'}"></s>`).join('')}</div>
+ <div class="mu pp45">每點：${pp}</div><div class="msr45">${ms}</div></div>`}
+R.t=function(){const el=$('#v-t');if(!el)return;try{bSync32()}catch(x){}const tl=tpts(),ko=keyOn45();
+ el.innerHTML=subHtml('t')+`<style id="st45">
+ .hd45 .pts43{display:flex;gap:14px;flex-wrap:wrap}.hd45 .pts43 span{display:flex;flex-direction:column}
+ .gp45{display:grid;grid-template-columns:1fr;gap:8px}.kids45{display:grid;grid-template-columns:1fr;gap:8px;padding-left:12px;border-left:3px solid var(--gc,#4a3d30)}
+ @media(min-width:760px){.kids45{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}
+ .c45{background:#1b1612;border:1px solid #3a302a;border-left:4px solid var(--c);border-radius:8px;padding:8px 10px}.lk45{opacity:.6}
+ .h45{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.h45>b{font-size:15px;color:var(--c)}.n45{font-size:13px}.n45 b{font-size:16px}.ct45{margin-left:auto;display:flex;gap:4px;align-items:center}
+ .ct45 button{min-height:34px;min-width:46px;margin:0!important;padding:0 10px!important}
+ .bar45{position:relative;height:8px;background:#2b231c;border-radius:4px;margin:8px 0 4px;overflow:hidden}.bar45 i{position:absolute;left:0;top:0;bottom:0;background:var(--c);border-radius:4px}
+ .bar45 s{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#100c09;opacity:.8}.bar45 s.m10{width:3px;background:#e8dfd2;opacity:.55}
+ .pp45{font-size:12px}.msr45{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:6px}
+ .ms45{margin:0!important;min-height:38px;padding:3px 6px!important;font-size:12px!important;text-align:left;line-height:1.25;background:#14100d;border:1px solid #3a302a;color:#a89a88;display:flex;flex-direction:column;align-items:flex-start;white-space:normal}
+ .ms45 small{font-size:10px;opacity:.75}.ms45.ky{border-style:dashed}.ms45.nx{border-color:var(--c);color:#e8dfd2}.ms45.got{border-color:var(--c);background:color-mix(in srgb,var(--c) 22%,#14100d);color:#fff}
+ .pri44{border-color:#e7bd4b!important;color:#e7bd4b}
+ </style>
+ <div class="card hd45"><b style="font-size:16px">天賦</b><div class="pts43"><span>天賦點<b class="${tl>0?'up':''}">剩 ${tl}</b><small class="mu">共 ${TOTP()}</small></span><span>關鍵能力<b>${ko.length}</b><small class="mu">個生效中</small></span></div>
+ ${ko.length?`<div class="mu" style="margin-top:4px">${ko.map(n=>'◆ '+n.name).join('　')}</div>`:''}
+ <div style="margin-top:4px"><button data-a="talReset">重置${G.lv<=30?'（免費）':''}</button><button data-a="tHelp45">？ 說明</button></div></div>
+ ${CAT45.filter(C=>!C.par).map(B=>`<div class="card"><h4>${B.ic} ${B.n}系</h4><div class="gp45">${cCard45(B)}<div class="kids45" style="--gc:${B.c}">${CAT45.filter(C=>C.par===B.id).map(cCard45).join('')}</div></div></div>`).join('')}`+sum43();
+ try{col43(el,'t')}catch(x){}};
+R.e=function(){return R.t()};
+/* 辭典的質變清單與構築分享碼跟著新分類 */
+k17Gl=function(){return'• 質變現在是分類第 10、20、30 點的關鍵能力，共 '+TN.filter(n=>n.ks).length+' 個，各有好處與代價：\n'+TN.filter(n=>n.ks).map(n=>'◆ '+CBY45[n.c45].n+' 第 '+n.r+' 點 → '+n.name+'：'+n.d).join('\n')};
+{const f=bcApply;bcApply=function(){const r=f.apply(this,arguments);try{bSync32();calc();tRe44()}catch(x){}return r}}
+
+/* ---- v45 收尾：名稱、舊存檔退點、辭典、更新紀錄 ---- */
+VER='v45';try{VERD='2026-12-17'}catch(x){}
+/* 專精併入天賦的關鍵能力：頁面名稱改回「天賦」 */
+try{Object.keys(SUBT).forEach(v=>SUBT[v].forEach(e=>{if(e[0]==='t')e[1]='天賦'}))}catch(x){}
+try{if(UL21.t)UL21.t[1]='天賦'}catch(x){}
+try{const t=document.querySelector('nav button[data-v="t"]');if(t)t.textContent='天賦'}catch(x){}
+{const f=menuM;menuM=function(){const m0=modal;modal=function(h,c){h=String(h).replace(/>天賦・專精<\/button>/g,'>天賦</button>');return m0(h,c)};try{return f.apply(this,arguments)}finally{modal=m0}}}
+/* 加成總覽：原本標「專精」的來源改叫關鍵能力 */
+{const f=sum43;sum43=function(){let h=f.apply(this,arguments);try{h=String(h).replace(/專精/g,'關鍵能力')}catch(x){}return h}}
+/* 舊存檔：天賦全部返還（永久點數的換算在 patch45.py） */
+{const f=mig;mig=function(g){const r=f.apply(this,arguments);try{if(r&&!r.v45){r.v45=1;const had=Object.keys(r.tal||{}).filter(k=>r.tal[k]).length+((r.bp32||[]).length);
+  r.tal={};r.tend={};r.bd32='t44';r.bp32=[];r.specs=[];r.v45n=had?1:2}}catch(x){console.error(x)}return r}}
+{const f=newGame;newGame=function(){const r=f.apply(this,arguments);try{if(G){G.v45=1;delete G.v45n}}catch(x){}return r}}
+{let n=0;const iv=setInterval(()=>{try{if(++n>60){clearInterval(iv);return}if(!G||!G.v45n||document.querySelector('#md .mod'))return;const had=G.v45n===1;delete G.v45n;clearInterval(iv);if(!had)return;
+ modal(`<h3 style="margin:0">v45：天賦改成分類投點</h3><ul style="padding-left:18px;margin:6px 0">
+ <li>天賦點投進分類：力量、敏捷、智慧投滿 10 點，開放底下的屬性與防禦（力量→物理、火焰、護甲；敏捷→閃電、腐蝕、閃避；智慧→冰冷、護盾）。</li>
+ <li>每類最多 30 點；第 5、15、25 點強力效果，第 10、20、30 點關鍵能力。</li>
+ <li>專精點取消，原本的專精機制都變成關鍵能力；兌換過的永久專精點，每點改成 +2 天賦點。</li>
+ <li><b>你的天賦點已全部返還</b>，請到「角色 → 天賦」重新分配。</li></ul><button data-a="cm">知道了</button><button data-a="go" data-p='["t"]'>去點天賦</button>`)}catch(x){}},1500)}
+/* 辭典 */
+const GLDEL45=['天賦樹','專精節點','操作與規劃'];
+const GLADD45=[
+ ['天賦','天賦分類','• 天賦點投進分類，每類最多 30 點，要照順序一點一點投\n• 基礎能力：力量、敏捷、智慧，一開始就能投\n• 基礎能力投滿 10 點後開放底下的分類：力量→物理、火焰、護甲；敏捷→閃電、腐蝕、閃避；智慧→冰冷、護盾\n• 每點給該類的小幅數值，例如火焰每點 +火焰傷害與火焰穿透\n• 30 級以前重置免費，之後花 200×等級 金幣'],
+ ['天賦','強力效果與關鍵能力','• 每類第 5、15、25 點是強力效果：兩項較大的數值加上 1 個獨特效果\n• 第 10、20、30 點是關鍵能力：改變玩法的機制或質變（例如焚爆、碎骨、不動如山、迴響施法），這一點不給小幅數值\n• 原本的專精機制都在關鍵能力裡，不再有專精點；兌換的永久專精點改成每點 +2 天賦點\n• 點分類卡上的里程碑可以看效果與還差幾點']];
+{const f=buildGL;buildGL=function(){let L=f.apply(this,arguments);try{L=L.filter(e=>!GLDEL45.includes(e[1]));GLADD45.forEach(e=>L.push(e.slice()))}catch(x){console.error(x)}return L}}
+try{GL=null}catch(x){}
+try{CHL.unshift(['v45',VERD,'天賦改成分類投點',['天賦點投進 11 個分類：力量、敏捷、智慧，以及各自開放的物理、火焰、護甲、閃電、腐蝕、閃避、冰冷、護盾','基礎能力投滿 10 點才開放底下的分類；每類最多 30 點','第 5、15、25 點強力效果，第 10、20、30 點關鍵能力','專精點取消，40 個專精機制挑出 20 個，加上 13 個質變，放進關鍵能力','永久專精點改成每點 +2 天賦點','舊存檔天賦點全部返還']])}catch(x){}
 
 
 /* ===== 啟動 ===== */
