@@ -627,7 +627,7 @@ function unequip(s){const ow=curWt();G.eq[s]=null;if(s===0)onWt(ow,curWt());calc
 const matZ=lv=>0;
 function addItem(it){G.items.push(it);G.codex[it.id]=1;const b=EQ[it.id];if(b.rar>=4){STA.leg++;G.st.leg++;beamAdd(b)}if(b.rar===5)G.st.myth++;if(it.cx){STA.cx++;G.st.cx++}ldg.unshift(`<span style="color:${rc31(b)}">${rm31(b)}${b.n}</span>`);if(ldg.length>6)ldg.pop();
 if(!BULK37){toast(`${icon(tmB(it,b),18)} ${rm31(b)} ${b.n}`,rc31(b),b.rar>=4);if(b.rar>=4)snd(660,.25,.2)}
-const bag=G.items.filter(i=>!G.eq.includes(i.u));if(bag.length>200){const x=bag.find(i=>!i.lk&&!i.fv&&EQ[i.id].rar<2);if(x)G.items.splice(G.items.indexOf(x),1)}}
+}
 function rollRar(w){let t=0;w.forEach(x=>t+=x);let r=rnd()*t;for(let i=0;i<w.length;i++){r-=w[i];if(r<0)return i}return 0}
 function poolFor(r,z,slot,L){const w=r>=4?8:4,lo=(L!==undefined?L:ZN[z][1])-w,hi=(L!==undefined?L:ZN[z][2])+1,f=b=>b.rar===r&&!b.ex&&(slot===undefined||slot<0||b.s===slot);return EQ.filter(b=>f(b)&&(r===4?homeOk(b,z)&&(G&&(G.starOn||tlOn())||b.lv<=(z===7&&L===undefined?61:hi)):z===7&&L===undefined?b.lv>=56:b.lv>=lo&&b.lv<=hi))}
 function affW(b){const u=G.eq[0],it=u&&byU(u),m=it&&EQ[it.id],w=m?m.wt:'';if(b.s===0)return b.wt===w?1.5:1;if(b.s===1){if(b.ot==='qv')return w==='bw'?1.5:.15;if(m&&m.th)return .3;return 1.5}return 1}
@@ -4601,6 +4601,19 @@ smCard=function(){const m=smp(),t=G.tl,V=smVis(),F=smFog(V),u=26,all=[...V,...F]
 <div id="sm38w"><div id="sm38m" style="width:${Math.ceil(W)}px;height:${Math.ceil(H)}px"><svg width="${Math.ceil(W)}" height="${Math.ceil(H)}">${smDefs39('sm39p')}${hx}${ed}${dn39}${ln}${cr}</svg>${nd}</div></div>
 <div class="chiprow">${TLN.map((d,l)=>`<button data-a="tlM" data-p='[${l}]' style="border-color:${d.c}">${d.n}${t.bl[l]?' ✔':''}</button>`).join('')}</div>
 <button data-a="tlShopM">兌換傳說（星燼 ${t.sh}）</button>${tlOn()?`<button data-a="tlLeave">離開平行世界</button>`:''}</div>`}
+/* ===== 第 40 版：固定來源的終極與兌換傳說帶夢蝕；背包滿時先分解夢蝕低的 ===== */
+VER='v40';try{VERD='2026-12-16'}catch(x){}
+/* 界主戰的掉落（含界主終極）帶該世界夢蝕；覆界之瞳與星燼兌換帶最高完成夢蝕 */
+let DM40=0;
+{const f=genItem;genItem=function(){const it=f.apply(this,arguments);try{if(DM40>0&&it&&!it.dm)it.dm=Math.round(DM40)}catch(x){}return it}}
+{const f=tlBossWin;tlBossWin=function(){const o=DM40;try{DM40=tlOn()?tlC():0}catch(x){DM40=0}try{return f.apply(this,arguments)}finally{DM40=o}}}
+{const f=eyeWin23;eyeWin23=function(){const o=DM40;DM40=(G.tl&&G.tl.best)||0;try{return f.apply(this,arguments)}finally{DM40=o}}}
+{const f=tlBuy;tlBuy=function(){const o=DM40;DM40=(G.tl&&G.tl.best)||0;try{return f.apply(this,arguments)}finally{DM40=o}}}
+/* 兌換說明加上夢蝕 */
+{const f=tlShopM;tlShopM=function(){const r=f.apply(this,arguments);try{const m=$('#md .mu');if(m&&!/夢蝕/.test(m.textContent))m.insertAdjacentHTML('beforeend',`｜帶最高完成夢蝕 ${(G.tl&&G.tl.best)||0}`)}catch(x){}return r}}
+/* 背包上限 300：先分解夢蝕低的，再看稀有度與物品等級（傳說以上、鎖定、收藏、可升級的照舊保留） */
+bagCap37=function(){const eq=new Set(G.eq),bag=G.items.filter(i=>!eq.has(i.u));let k=bag.length-300;if(k<=0)return 0;const c=bag.filter(i=>!i.lk&&!i.fv&&EQ[i.id].rar<4&&!(UPG&&UPG.set&&UPG.set.has(i.u))).sort((a,b)=>(a.dm||0)-(b.dm||0)||EQ[a.id].rar-EQ[b.id].rar||ilv(a)-ilv(b));let n=0;for(const it of c){if(k<=0)break;const j=G.items.indexOf(it);if(j>=0){G.items.splice(j,1);autoSalv(it);k--;n++}}return n};
+try{CHL.unshift(['v40',VERD,'固定來源也帶夢蝕',['界主擊敗時給的終極與其他裝備帶該世界的夢蝕','覆界之瞳掉的終極、用星燼兌換的傳說帶你最高完成的夢蝕','背包滿 300 件時先分解夢蝕低的，再看稀有度與物品等級']])}catch(x){}
 
 /* ===== 啟動 ===== */
 let acc=0,last=performance.now();
