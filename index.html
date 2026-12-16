@@ -1003,7 +1003,7 @@ function itStat(b,it){const g=istat(it),l=[];for(const k in g)l.push(`${KN[k]} $
 function diff(it,old){const a=istat(it),b=old?istat(old):{},ks=new Set([...Object.keys(a),...Object.keys(b)]),o=[];ks.forEach(k=>{const d=(a[k]||0)-(b[k]||0);if(Math.abs(d)>1e-6){const bad=k==='tk'?d>0:d<0;o.push(`<span class="${bad?'dn':'up'}">${d>0?'+':''}${fmt(k,d)} ${KN[k]}</span>`)}});return o.join('　')||'<span class="mu">無差異</span>'}
 const scp=(k,s)=>k==='l_ar'?'<span style="color:#7fd87f">【本地+】</span>':k==='l_arp'?'<span style="color:#7fd87f">【本地×】</span>':k.startsWith('tb_')?'<span style="color:#4fd8d0">【標籤】</span>':k==='more'||k==='tk'?'<span style="color:#e45a5a">【獨立】</span>':(s===0&&(k==='wd'||k==='atk'))?'<span style="color:#e7bd4b">【武器】</span>':'<span style="color:#6aa0ff">【全域】</span>',s_=(k,s)=>s===0&&k==='atk'?'武器攻擊':KN[k];
 function itM(u){const it=byU(u);if(!it)return;const b=EQ[it.id],eq=G.eq.includes(u),s=b.s>=10?(G.eq[10]&&G.eq[11]?10:G.eq[10]?11:10):b.s,old=G.eq[s]&&byU(G.eq[s]);
-modal(`<h3 style="margin:0;color:${itC(it)}">${icon(b,40)} ${itN(it)}${it.en?' +'+it.en:''}</h3><div class="mu">${rcs(b)}｜${baseName(b)}｜${SL[b.s]}${b.wt?'｜'+WTN[b.wt]+(b.th?'（雙手）':'（單手）'):''}${b.ot?'｜'+OTN[b.ot]:''}｜物品等級 ${ilv(it)}｜需求 Lv${reqLv(it)}${b.rar===4?'｜歸屬 '+homeN(b):''}${b.uq?'｜同名只能裝備 1 件':''}</div>
+modal(`<h3 style="margin:0;color:${itC(it)}">${icon(b,40)} ${itN(it)}${it.en?' +'+it.en:''}</h3><div class="mu">${rcs(b)}｜${baseName(b)}｜${SL[b.s]}${b.wt?'｜'+WTN[b.wt]+(b.th?'（雙手）':'（單手）'):''}${b.ot?'｜'+OTN[b.ot]:''}｜物品等級 ${ilv(it)}${it.dm?'｜夢蝕 '+it.dm+'（攻擊、生命、護甲、屬性、回復 ×'+dmM38(it.dm).toFixed(2)+'）':''}｜需求 Lv${reqLv(it)}${b.rar===4?'｜歸屬 '+homeN(b):''}${b.uq?'｜同名只能裝備 1 件':''}</div>
 <div class="card"><b>基礎</b>${q25Txt(it)}${kv(Object.keys(b.b).map(k=>[scp(k,b.s)+s_(k,b.s),fmt(k,b.b[k]*(enM(it.en))*(ilSc(it)[k]||1)*(1+(it.q||0)))]))}</div>
 <div class="card"><b>固定效果</b>${ul(b.fx.map(f=>`${scp(f[0],b.s)}${KN[f[0]]} <b>${f[0]==='tk'||f[0]==='more'?'+':''}${fmt(f[0],f[1])}</b>`).concat(b.rar===5?['<span class="dn">代價：承受傷害 +20%（換取更多傷害 +25%）</span>']:[]))}${it.cx?'</div>'+cxDesc(it)+'<div>':''}${sealed(it)?'</div>'+sealHtml(it)+'<div>':''}${(it.mods||[]).length?`<b style="color:#e88b3a">傳說詞條${b.rar===4?'（強度 '+Math.round(lgS(it)*100)+'%，隨物品等級成長）':''}</b>${ul(it.mods.map(m=>'<b style="color:#e88b3a">'+LGN[m][1]+'</b>：'+LGN[m][2]))}`:''}</div>
 <div class="card"><b>隨機詞綴</b> <span class="mu">Lv${ilv(it)} 物品可出現 ${tierTxt(ilv(it))}（T1 最稀有；夢蝕 100 以上另有只能掉落的 T0）</span><ul class="al">${it.af.map(f=>affLi(f,b)).join('')||'<li class="mu">'+(b.rar>=4?'無隨機詞綴':'無')+'</li>'}</ul></div>
@@ -1371,7 +1371,7 @@ function tlNodeDesc(o){return(o.mk?'星痕・'+MKS[o.mk][0]+'：'+MKS[o.mk][3]+(
 function tlInit(g){const t=g.tl=g.tl||{};t.cur=t.cur===undefined?-1:t.cur;['c','st','pity','kc'].forEach(k=>{t[k]=t[k]||[0,0,0,0,0]});t.bl=t.bl||[null,null,null,null,null];t.node=t.node||[null,null,null,null,null];t.off=t.off||[[],[],[],[],[]];t.cu=t.cu||[1,1,1,1,1];t.nk=t.nk||0;t.sh=t.sh||0;t.best=t.best||0;t.ra=t.ra||[];t.pend=t.pend||null;for(let l=0;l<5;l++){if(!t.off[l].length)t.off[l]=tlOffers();if(!t.node[l])t.node[l]=t.off[l][0]}if(!g.flt)g.flt={on:0,r:0,wt:0,t:''}}
 function tlBlessTxt(l,b){if(!b)return'無';const p=TLN[l].bl[b[0]];return`${KN[p[0]]} +${fmt(p[0],b[1])}${b[2]?'（大烙印）':''}`}
 function tlBless(g){if(!G.tl)return;G.tl.bl.forEach((b,l)=>{if(!b)return;const p=TLN[l].bl[b[0]];g[p[0]]=(g[p[0]]||0)+b[1]})}
-function tlGo(l){if(!G.star){tip('達到 Lv60 取得終極星圖後開放');return}const t=G.tl;t.cur=l;t.nk=0;if(TLN[l].ra)t.ra=[0,1,2,3].sort(()=>rnd()-.5).slice(0,2);else t.ra=[];G.zone=TLN[l].z;G.sz=0;initBattle();cm();go('b');ban('進入 '+TLN[l].n+'（夢蝕 '+t.c[l]+'）',TLN[l].c);logm('進入平行世界：'+TLN[l].n+'｜目前節點：'+tlNodeTxt(t.node[l]),TLN[l].c)}
+function tlGo(l){if(!G.star){tip('達到 Lv60 取得終極星圖後開放');return}const t=G.tl;t.cur=l;t.nk=0;if(TLN[l].ra)t.ra=[0,1,2,3].sort(()=>rnd()-.5).slice(0,2);else t.ra=[];G.zone=TLN[l].z;G.sz=0;initBattle();cm();go('b');ban('進入 '+TLN[l].n+'（夢蝕 '+t.c[l]+'）',TLN[l].c);logm('進入平行世界：'+TLN[l].n+'（夢蝕 '+t.c[l]+'）',TLN[l].c)}
 function tlLeave(){if(!tlOn())return;G.tl.cur=-1;G.tl.ra=[];initBattle();R.cur()}
 function tlPick(l,i){const t=G.tl;if(t.off[l][i]&&t.off[l][i].mk&&!payG(Math.round(3000*(1+t.c[l]/150)),'星痕節點'))return;t.node[l]=t.off[l][i];t.nk=0;if(t.node[l].mk==='rift')t.mra=ri(0,RA.length-1);calc();tlM(l)}
 function tlTogC(l){G.tl.cu[l]^=1;tlM(l)}
@@ -4342,13 +4342,13 @@ function cpL37(t){try{if(t&&t.cp&&typeof CPD!=='undefined'&&CPD[t.cp.k]){const d
 function hud37(){const cw=$('#cw');if(!cw||!cw.insertAdjacentHTML||!G||!P)return;let h=$('#hud37');if(!h){cw.insertAdjacentHTML('beforeend','<div id="hud37"></div>');h=$('#hud37');if(!h)return}
  let s='';const bo=ZS.boss&&ZS.boss.hp>0?ZS.boss:null,tl=tlOn();
  if(bo){const pc=Math.max(0,Math.min(1,bo.hp/bo.mh));let l2='';
-  if(tl){const t=G.tl,l=t.cur,d=bt31(),g=d<999?cdGain29(l):0;l2=`⏱ ${d<999?Math.floor(d):0} 秒｜`+(t.cu&&!t.cu[l]?'夢蝕提升已關':g>0?`現在擊敗：夢蝕 <b style="color:#ffd34d">+${g}</b>`:'超過 90 秒，擊敗不加夢蝕')}
+  if(tl){const t=G.tl,l=t.cur,d=bt31(),g=d<999?cdGain29(l):0;l2=`⏱ ${d<999?Math.floor(d):0} 秒｜`+smHud38(d)}
   else{const d=bo.bt!==undefined?T-bo.bt:0;l2=`⏱ ${Math.floor(d)} 秒｜`+(d>90?'<b style="color:#ff6b5a">狂暴：傷害 ×1.5</b>':`${Math.ceil(90-d)} 秒後狂暴`)}
   let pu='';try{const a=ea(bo)*.35*Math.max(S.mf,arK()/(arK()+S.ar))*(1-S.dr),b=S.hp*P21p()*(1-S.dr),v=Math.round(a+b);pu=`脈衝約 ${fmtN(v)}（${Math.round(v/S.hp*100)}% 生命）`}catch(x){}
   let rs='';try{rs=resTag25(bo).replace('<br><span class="mu">抗性</span> ','')}catch(x){}const cp=cpL37(bo);
   s=`<div class="hn"><b style="color:#ff6b5a">${bo.n} <small>Lv${bo.L}</small></b><span>${fmtN(Math.ceil(bo.hp))} / ${fmtN(Math.ceil(bo.mh))}</span></div><div class="hb"><i style="width:${(pc*100).toFixed(1)}%"></i><em>${Math.ceil(pc*100)}%</em></div><div class="hs">${l2}</div>${pu||rs||cp?`<div class="hs">${[pu,rs,cp].filter(Boolean).join(' ')}</div>`:''}`}
  else if(tl){const t=G.tl,l=t.cur,st=t.st[l]||0;let l2='';if(st>=100)l2=atl34On()?((t.al34||0)>=3?'自動挑戰暫停（連輸 3 次）':(T<(t.at34||0)?`${Math.ceil(t.at34-T)} 秒後自動挑戰界主`:'自動挑戰界主中')):'界主可挑戰';
-  s=`<div class="hn"><b style="color:#e88b3a">⧗ ${TLN[l].n}</b><span>夢蝕 <b style="color:#ffd34d">${tlC()}</b></span></div><div class="hb tl"><i style="width:${Math.min(100,st)}%"></i><em>錨定 ${st}%</em></div><div class="hs">節點 ${t.nk}/${tlk34()}${l2?'｜'+l2:''}</div>`}
+  s=`<div class="hn"><b style="color:#e88b3a">⧗ ${TLN[l].n}${smTag38()}</b><span>夢蝕 <b style="color:#ffd34d">${tlC()}</b></span></div><div class="hb tl"><i style="width:${Math.min(100,st)}%"></i><em>錨定 ${st}%</em></div><div class="hs">擊殺 ${t.nk}/${tlk34()}${l2?'｜'+l2:''}</div>`}
  else{const t=TG1;if(t&&t.el&&t.hp>0)s=`<div class="hn"><b style="color:#e7bd4b">精英 ${t.n} <small>Lv${t.L}</small></b><span>${(t.af||[]).join('·')}</span></div><div class="hb el"><i style="width:${Math.max(0,t.hp/t.mh*100).toFixed(1)}%"></i></div>${cpL37(t)?`<div class="hs">${cpL37(t)}</div>`:''}`}
  if(h._s!==s){h._s=s;h.innerHTML=s;h.style.display=s?'':'none';if(cw.classList)cw.classList.toggle('h37',!!s)}}
 const upd37=upd;upd=function(){const r=upd37.apply(this,arguments);try{hud37()}catch(x){}
@@ -4389,6 +4389,117 @@ try{const T37=[['h','角色'],['k','技能'],['ach','稱號・劇情・成就']]
 /* --- 辭典與更新日誌 --- */
 const gl37=gl21;gl21=function(a){const o=gl37.apply(this,arguments);try{o.push(['系統','寶箱已取消','第 37 版取消寶箱：精英直接掉裝備，掉落位置會亮光柱。\n• 每日目標全完成：1 件史詩以上裝備（10% 傳說）\n• 平行世界寶箱節點：第一次 2 件首領級裝備，之後改給金幣\n• 速通界主：星燼 +1、首領級裝備 +1\n• 舊存檔存下的寶箱會自動打開\n• 背包（未裝備）最多留 300 件，超過時自動分解最弱的非傳說裝備；鎖定、收藏、可升級的不動'])}catch(x){}return o};
 try{CHL.unshift(['v37',VERD,'取消寶箱、打寶更明顯、戰鬥上方資訊',['取消寶箱：精英、每日目標、寶箱節點、速通獎勵都直接掉裝備；舊存檔存下的寶箱自動打開，給一張總結','打寶反饋：光柱、名字和光點從掉落的位置出現（稀有閃光、史詩短光柱、傳說高光柱加光環、終極加畫面閃光），提示附裝備圖示；掉到可換上的裝備會提示「▲ 可換上」','首領血量、界主戰計時、現在擊敗加多少夢蝕、脈衝傷害、平行世界錨定度與節點，都移到戰鬥畫面上方','遊戲速度預設 2 倍（舊存檔沒改過的也換成 2 倍），戰場標出目前速度','裝備欄照人物位置排：頭盔在上、胸甲在中、鞋子在下，武器在兩側；紋身兩格放進裝備欄，點開直接選可紋身的傳說','稱號、劇情、記憶、成就集中在「角色 → 稱號・劇情・成就」，稱號可以選來顯示在名字旁','背包（未裝備）最多留 300 件：超過時自動分解最弱的非傳說裝備，不動鎖定、收藏和可升級的','刪掉多處說明性文字（套裝、通貨、背包、批量分解、專精盤、天賦、平行世界）']])}catch(x){}
+
+/* ===== 第 38 版：平行世界星圖（網狀、迷霧、詞綴三選一與疊加、限時擊敗界主才完成） ===== */
+VER='v38';try{VERD='2026-12-16'}catch(x){}
+try{document.head.insertAdjacentHTML('beforeend',`<style>
+#sm38w{position:relative;overflow:auto;max-height:62vh;background:#140f0b;border:1px solid #3a2c20;border-radius:8px;touch-action:pan-x pan-y}
+#sm38m{position:relative}
+#sm38m svg{position:absolute;left:0;top:0;pointer-events:none}
+.sm38n{position:absolute;padding:0;margin:0;border:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);font-size:11px;line-height:1.1;color:#fff;text-shadow:0 0 2px #000}
+.sm38n b{font-size:12px}
+.sm38n.fog{background:#2a2622!important;color:#6d655c}
+.sm38n.cur{outline:none;filter:drop-shadow(0 0 4px #ffd34d)}
+.sm38lg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;margin:4px 0}
+.sm38af{display:block;width:100%;text-align:left;margin:4px 0}
+</style>`)}catch(x){}
+const DIR38=[[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]];
+const SMSTEP38=10,SMIND38=150,SMLIM38=90;
+const smK=(q,r)=>q+','+r,smP=k=>String(k).split(',').map(Number);
+const smR=k=>{const[q,r]=smP(k);return(Math.abs(q)+Math.abs(r)+Math.abs(q+r))/2};
+function smH(s){let h=2166136261;s=String(s);for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>13;h=Math.imul(h,1540483477);h^=h>>>15;return(h>>>0)/4294967296}
+const SM0={s:0,n:{},at:null,la:null,fx:[],v:0};function smp(g){g=g||G;const t=g&&g.tl;if(!t)return SM0;if(!t.mp)t.mp={s:Math.floor(Math.random()*1e9),n:{},at:null,la:null,fx:[],v:0};return t.mp}
+const smC=k=>smR(k)*SMSTEP38;
+function smTy(k){return k==='0,0'?0:Math.floor(smH(smp().s+'t'+k)*5)}
+function smNb(k){const[q,r]=smP(k);return DIR38.map(d=>smK(q+d[0],r+d[1]))}
+function smIn(k){const d=smR(k);if(!d)return null;const c=smNb(k).filter(x=>smR(x)===d-1);return c[Math.floor(smH(smp().s+'i'+k)*c.length)]}
+function smE(a,b){if(a===b)return false;if(smIn(a)===b||smIn(b)===a)return true;const p=a<b?a+'|'+b:b+'|'+a,m=smp();if(m.fx&&m.fx.includes(p))return true;return smH(m.s+'e'+p)<.42}
+function smL(k){return smNb(k).filter(x=>smE(k,x))}
+function smN(k){const m=smp();return m.n[k]||(m.n[k]={})}
+const smDone=k=>{const n=smp().n[k];return!!(n&&n.done)};
+function smVis(){const m=smp(),V=new Set(['0,0']);for(const k in m.n)if(m.n[k].done){V.add(k);smL(k).forEach(x=>V.add(x))}return V}
+function smFog(V){const F=new Set();V.forEach(k=>smNb(k).forEach(x=>{if(!V.has(x))F.add(x)}));return F}
+/* 詞綴：每個數值不大，靠相連疊加變難；難度點數越高，掉落量、稀有度、金幣越多 */
+const AF38=[
+ {n:'厚甲',t:'怪物生命 +15%',hp:.15,d:1},
+ {n:'兇暴',t:'怪物攻擊 +12%',atk:.12,d:1},
+ {n:'枯竭',t:'你的治療 -15%',heal:-.15,d:1},
+ {n:'群聚',t:'同時出現的怪物 +1',el:1,d:1},
+ {n:'迅疾',t:'怪物移動與攻擊速度 +10%',spd:.1,d:1},
+ {n:'深淵',t:'怪物生命 +10%、攻擊 +10%',hp:.1,atk:.1,d:1.5}];
+function smOff(k){const n=smN(k),a=[0,1,2,3,4,5],o=[];let i=0;while(o.length<3&&i<40){const j=Math.floor(smH(smp().s+'o'+k+'#'+(n.rr||0)+'#'+i)*a.length);if(!o.includes(a[j]))o.push(a[j]);i++}for(const x of a)if(o.length<3&&!o.includes(x))o.push(x);return o}
+let SMC38=null;
+function smEff(k){const m=smp();if(SMC38&&SMC38.k===k&&SMC38.v===m.v)return SMC38.e;const out=[],add=(x,s)=>{const n=m.n[x];if(n&&n.af!=null&&AF38[n.af])out.push([n.af,s,x])};
+ add(k,0);const L1=smL(k);L1.forEach(x=>add(x,1));
+ if(smC(k)>=SMIND38){const s2=new Set();L1.forEach(x=>smL(x).forEach(y=>{if(y!==k&&!L1.includes(y))s2.add(y)}));s2.forEach(y=>add(y,2))}
+ SMC38={k,v:m.v,e:out};return out}
+const smDiff=k=>smEff(k).reduce((a,x)=>a+AF38[x[0]].d,0);
+const smAt=()=>{try{return tlOn()&&G.tl.mp&&G.tl.mp.at||null}catch(x){return null}};
+const smD38=()=>{const k=smAt();return k?smDiff(k):0};
+const smLoot=D=>({q:Math.round(D*6),r:Math.round(D*8),g:Math.round(D*5)});
+function smRC(k){return Math.round(2000*(1+smC(k)/20))}
+/* 戰鬥：詞綴效果 */
+const rm38=rm;rm=function(){const o=rm38.apply(this,arguments);o.spd=o.spd||0;try{const k=smAt();if(k){for(const[i]of smEff(k)){const a=AF38[i];for(const f of['hp','atk','heal','el','spd'])if(a[f])o[f]+=a[f]}o.mat+=.05*smDiff(k)}}catch(x){}return o};
+const mkE38=mkE;mkE=function(){const e=mkE38.apply(this,arguments);try{const s=smAt()?rm().spd:0;if(s>0&&e){e.spd*=1+s;if(e.iv)e.iv/=1+s}}catch(x){}return e};
+let SMX38=0;const dg38=dropGear;dropGear=function(w,boss){let D=0;try{D=smD38()}catch(x){}if(D>0&&w){w=w.slice();w[3]*=1+.08*D;w[4]*=1+.08*D}const r=dg38.call(this,w,boss);if(D>0&&!SMX38){SMX38=1;try{let x=.06*D;while(x>0){if(rnd()<Math.min(1,x))dg38.call(this,w,boss);x-=1}}finally{SMX38=0}}return r};
+const kE38=killE;killE=function(e){const g0=G.gold;const r=kE38.apply(this,arguments);try{const D=smD38();if(D>0&&G.gold>g0)G.gold+=Math.round((G.gold-g0)*.05*D)}catch(x){}return r};
+/* 錨定保留：每 N 次擊殺 +20%，滿了才能挑戰界主；每段給 1 件稀有以上裝備 */
+TLNODE.none='星圖世界';
+tlKill=function(e){const t=G.tl,l=t.cur,k=smAt();if(e.boss||!k)return;t.nk++;if(t.nk>=tlk34()){t.nk=0;const was=t.st[l];t.st[l]=Math.min(100,t.st[l]+20);smN(k).st=t.st[l];const c=tlC();dropGear([0,0,60,30+c/5,Math.min(15,8+c/10),0],1);ban('錨定 '+t.st[l]+'%',TLN[l].c);if(was<100&&t.st[l]>=100){logm(TLN[l].n+' 錨定度已滿，可以挑戰界主','#e7bd4b');ban('錨定度已滿：可挑戰界主','#e7bd4b')}}};
+/* 進入、離開 */
+let SMIN38=0;const tlGo38=tlGo;
+tlGo=function(l){if(SMIN38)return tlGo38.apply(this,arguments);const m=smp(),k=m.at||m.la;if(k&&smTy(k)===l)return smGo(k);go('p2')};
+function smSave(){try{const m=smp(),t=G.tl;if(m.at&&t.cur>=0){const n=smN(m.at);n.st=t.st[t.cur]||0}}catch(x){}}
+const tlLeave38=tlLeave;tlLeave=function(){if(G&&G.tl){smSave();const m=smp();if(m.at){m.la=m.at;m.at=null}}return tlLeave38.apply(this,arguments)};
+function smGo(k){k=String(k);if(!G.star){tip('達到 Lv60 取得終極星圖後開放');return}if(!smVis().has(k)){tip('被迷霧覆蓋：先完成相連的世界');return}const n=smN(k);if(n.af==null){smPickM(k);return}
+ smSave();const t=G.tl,m=smp(),l=smTy(k);m.at=k;m.la=k;m.v++;t.c[l]=smC(k);t.cu[l]=0;t.anc=t.anc||[0,0,0,0,0];t.anc[l]=1;t.st[l]=n.st||0;t.node[l]={t:'none'};
+ SMIN38=1;try{tlGo38(l)}finally{SMIN38=0}t.ra=[];t.c[l]=smC(k);calc()}
+function smPickM(k,re){k=String(k);const o=smOff(k),l=smTy(k);modal(`<h3 style="margin:0;color:${TLN[l].c}">${TLN[l].n}｜夢蝕 ${smC(k)}</h3><div class="mu">${re?'重製後重新選 1 個':'選 1 個詞綴，之後固定在這個世界'}（相連的世界會互相疊加）</div>${o.map(i=>`<button class="sm38af" data-a="smSet" data-p='["${k}",${i}]'><b>${AF38[i].n}</b>　${AF38[i].t}　<span class="mu">難度 +${AF38[i].d}</span></button>`).join('')}`)}
+function smSet(k,i){k=String(k);if(!smOff(k).includes(i))return;const n=smN(k),m=smp();n.af=i;m.v++;if(m.at===k&&tlOn()){cm();calc();ban('詞綴：'+AF38[i].n,'#e88b3a');return}cm();smGo(k)}
+function smRe(k){k=String(k);const n=smN(k);if(n.af==null)return;if(!payG(smRC(k),'詞綴重製'))return;n.rr=(n.rr||0)+1;n.af=null;smp().v++;smPickM(k,1)}
+/* 擊敗界主：90 秒內才算完成，完成後相連世界開放；完成的世界可以繼續刷 */
+function smHud38(d){const k=smAt();if(!k)return'';if(smDone(k))return d<=SMLIM38?'已完成，可以繼續刷':'已完成，可以繼續刷';return d<=SMLIM38?`${Math.max(0,SMLIM38-Math.floor(d))} 秒內擊敗：完成世界`:'超過 90 秒：擊敗不算完成'}
+const smTag38=()=>{const k=smAt();if(!k)return'';const e=smEff(k);return e.length?`<small style="color:#e88b3a"> 詞綴 ×${e.length}</small>`:''};
+const tbw38=tlBossWin;tlBossWin=function(e){const k=smAt(),d=bt31();const r=tbw38.apply(this,arguments);try{if(k){const m=smp(),n=smN(k),t=G.tl;n.st=0;n.kc=(n.kc||0)+1;t.sh+=smC(k)>=50?2:1;
+  if(d<=SMLIM38){n.bt=Math.min(n.bt||999,Math.round(d));if(!n.done){n.done=1;m.v++;t.best=Math.max(t.best||0,smC(k));const nw=smL(k).filter(x=>!smDone(x)&&!(m.n[x]&&m.n[x].af!=null));ban('完成世界：'+TLN[smTy(k)].n+'（夢蝕 '+smC(k)+'）','#ffd34d');logm('完成世界：相連的世界已開放（新出現 '+nw.length+' 個）','#ffd34d')}}
+  else if(!n.done)logm('超過 90 秒擊敗界主，這個世界還沒完成','#e88b3a')}}catch(x){}return r};
+/* 星圖畫面 */
+function smPx(k,u){const[q,r]=smP(k);return[u*1.732*(q+r/2),u*1.5*r]}
+function smCard(){const m=smp(),t=G.tl,V=smVis(),F=smFog(V),u=26,all=[...V,...F],cur=m.at||m.la||'0,0';let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;all.forEach(k=>{const[x,y]=smPx(k,u);x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)});const pd=u+8,W=x1-x0+pd*2,H=y1-y0+pd*2,P=k=>{const[x,y]=smPx(k,u);return[x-x0+pd,y-y0+pd]};
+ let ln='';const seen=new Set();V.forEach(a=>smL(a).forEach(b=>{if(!V.has(b)&&!F.has(b))return;const p=a<b?a+'|'+b:b+'|'+a;if(seen.has(p))return;seen.add(p);const[ax,ay]=P(a),[bx,by]=P(b),dn=smDone(a)&&smDone(b);ln+=`<line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${dn?'#e7bd4b':F.has(b)||F.has(a)?'#3a3128':'#8a7a62'}" stroke-width="${dn?3:2}"/>`}));
+ const nd=all.map(k=>{const[x,y]=P(k),f=F.has(k),l=smTy(k),d=smDone(k),n=m.n[k]||{};return`<button class="sm38n${f?' fog':''}${k===cur&&tlOn()?' cur':''}" data-a="smM" data-p='["${k}"]' style="left:${(x-u*.82).toFixed(1)}px;top:${(y-u*.95).toFixed(1)}px;width:${(u*1.64).toFixed(1)}px;height:${(u*1.9).toFixed(1)}px;background:${f?'':TLN[l].c};opacity:${f?1:d?1:.62}">${f?'?':`<b>${smC(k)}</b>${d?'✓':n.af!=null?AF38[n.af].n:''}${k===cur&&tlOn()?'●':''}`}</button>`}).join('');
+ const dn=Object.keys(m.n).filter(k=>m.n[k].done).length;
+ return`<div class="card" style="border-left:4px solid #e88b3a"><h4>⧗ 星圖 <span class="mu">最高夢蝕 ${t.best||0}｜完成 ${dn} 個世界｜星燼 ${t.sh}</span></h4>
+<div class="sm38lg">${TLN.map((d,l)=>`<span style="color:${d.c}">⬢ ${d.n}</span>`).join('')}<span class="mu">✓ 完成　? 迷霧</span></div>
+<div id="sm38w"><div id="sm38m" style="width:${Math.ceil(W)}px;height:${Math.ceil(H)}px"><svg width="${Math.ceil(W)}" height="${Math.ceil(H)}">${ln}</svg>${nd}</div></div>
+<div class="chiprow">${TLN.map((d,l)=>`<button data-a="tlM" data-p='[${l}]' style="border-color:${d.c}">${d.n}${t.bl[l]?' ✔':''}</button>`).join('')}</div>
+<button data-a="tlShopM">兌換傳說（星燼 ${t.sh}）</button>${tlOn()?`<button data-a="tlLeave">離開平行世界</button>`:''}</div>`}
+tlCard=function(){if(!G.star)return`<div class="card"><h4>⧗ 星圖</h4><span class="mu">Lv60 取得終極星圖後開放</span></div>`;return smCard()};
+function smScroll38(){try{const w=$('#sm38w');if(!w||!w.querySelector)return;const m=smp(),k=m.at||m.la||'0,0',b=w.querySelector(`[data-p='["${k}"]']`);if(b&&b.offsetLeft!==undefined){w.scrollLeft=b.offsetLeft-w.clientWidth/2+21;w.scrollTop=b.offsetTop-w.clientHeight/2+25}}catch(x){}}
+{const f=R.p2;R.p2=function(){const r=f.apply(this,arguments);setTimeout(smScroll38,0);return r}}
+function smM(k){k=String(k);const m=smp(),V=smVis(),l=smTy(k),d=TLN[l];if(!V.has(k)){modal(`<h3 style="margin:0">被迷霧覆蓋</h3><p>先完成和它相連的世界，才看得到這裡。</p>`);return}
+ const n=m.n[k]||{},e=smEff(k),D=smDiff(k),lt=smLoot(D),cnt={};e.forEach(([i,s])=>{const c=cnt[i]=cnt[i]||[0,0,0];c[s]++});const here=m.at===k&&tlOn();
+ const rows=Object.keys(cnt).map(i=>{const c=cnt[i],tot=c[0]+c[1]+c[2],src=[c[0]?'本身':'',c[1]?'相連 '+c[1]:'',c[2]?'間接 '+c[2]:''].filter(Boolean).join('、');return`<li><b>${AF38[i].n}</b>${tot>1?' ×'+tot:''}　${AF38[i].t}　<span class="mu">${src}</span></li>`}).join('');
+ modal(`<h3 style="margin:0;color:${d.c}">${d.n}</h3><div class="mu">夢蝕 ${smC(k)}｜第 ${smR(k)} 圈｜${d.d}</div>
+<div class="card">${kv([['狀態',smDone(k)?`已完成${n.bt?'（最快 '+n.bt+' 秒）':''}`:'未完成：錨定滿後，90 秒內擊敗界主'],['錨定',(here?G.tl.st[l]:n.st||0)+'%'],['本身詞綴',n.af!=null?AF38[n.af].n:'第一次進入時三選一'],['難度',D?`${+D.toFixed(1)}　掉落量 +${lt.q}%｜稀有度 +${lt.r}%｜金幣 +${lt.g}%`:'0']])}
+${rows?`<b>疊加中的詞綴</b><ul class="al">${rows}</ul>`:''}${smC(k)<SMIND38?`<div class="mu">夢蝕 ${SMIND38} 以上，間接相連的世界詞綴也會疊加</div>`:''}</div>
+${here?`<button data-a="go" data-p='["b"]'>回到戰場</button>`:`<button data-a="smGo" data-p='["${k}"]'>${n.af==null?'進入（選詞綴）':'進入'}</button>`}${n.af!=null?`<button data-a="smRe" data-p='["${k}"]'>重製詞綴（${fmtN(smRC(k))} 金）</button>`:''}<button data-a="tlM" data-p='[${l}]'>${d.n}：烙印與終極</button>`)}
+/* 舊的世界詳情：拿掉節點選擇、夢蝕開關、直接進入 */
+const tlM38=tlM;tlM=function(l){const r=tlM38.apply(this,arguments);try{const md=$('#md');if(md&&md.querySelectorAll){md.querySelectorAll('[data-a="tlTogC"],[data-a="tlGo"],[data-a="tlDn32"]').forEach(b=>b.remove());const p=md.querySelector('[data-a="tlPick"]');if(p&&p.closest){const c=p.closest('.card');if(c)c.remove()}md.querySelectorAll('ul.kv li').forEach(li=>{const s=li.querySelector('span');if(s&&/^(夢蝕|錨定度|本輪倒數|最高夢蝕)$/.test(s.textContent))li.remove()})}}catch(x){}return r};
+/* 舊存檔：每條線的夢蝕換成星圖上一條已完成的路線（第 夢蝕÷10 圈） */
+function smMig(g){if(!g||!g.tl||g.tl.mp)return;const t=g.tl,m=smp(g),mg=[];for(let l=0;l<5;l++){const c=(t.c&&t.c[l])||0;if(c<=0)continue;const R=Math.floor(c/SMSTEP38);let prev=null;for(let i=0;i<=R;i++){const k=smK(DIR38[l][0]*i,DIR38[l][1]*i);m.n[k]=m.n[k]||{};m.n[k].done=1;if(prev){const p=prev<k?prev+'|'+k:k+'|'+prev;if(!m.fx.includes(p))m.fx.push(p)}prev=k}mg.push([l,c,R]);t.best=Math.max(t.best||0,R*SMSTEP38)}if(mg.length)m.mg=mg;if(t.cur>=0){t.cur=-1;t.ra=[]}}
+const mig38=mig;mig=function(g){const r=mig38.apply(this,arguments);try{smMig(g)}catch(x){}return r};
+const upd38=upd;upd=function(){const r=upd38.apply(this,arguments);try{const m=G&&G.tl&&G.tl.mp;if(m&&m.mg&&typeof sq23==='function'){const mg=m.mg;delete m.mg;sq23(`<h3 style="margin:0">平行世界改成星圖</h3><p>5 個世界現在連成一張網狀星圖，越往外夢蝕越高。你原本的進度換成星圖上已完成的路線：</p><ul class="al">${mg.map(([l,c,R])=>`<li>${TLN[l].n}：夢蝕 ${c} → 一路完成到第 ${R} 圈</li>`).join('')}</ul><p>烙印、星燼、終極保底都保留。到「地圖 → 平行世界」選相連的世界進入。</p><button data-a="cm">知道了</button>`)}}catch(x){}return r};
+/* 戰場上方：界主戰改成完成條件 */
+try{TLN[4].d='精英帶「反射」'}catch(x){}
+const gl38=gl21;gl21=function(a){const o=gl38.apply(this,arguments);try{o.forEach(r=>{if(r&&typeof r[2]==='string'&&r[2].includes('退回夢蝕'))r[2]='（第 38 版起改成星圖，見「星圖」）\n'+r[2]});o.push(['系統','星圖',`第 38 版起，平行世界是一張網狀星圖。\n• 中心是第 0 圈，每往外 1 圈夢蝕 +${SMSTEP38}\n• 只有完成的世界會開放和它相連的世界；沒相連的被迷霧蓋住，再遠的還沒生成\n• 第一次進入世界時三選一詞綴並固定，之後可以花金幣重製\n• 直接相連的世界詞綴會疊加；夢蝕 ${SMIND38} 以上，間接相連（隔一個）的也會疊加\n• 每 1 點難度：掉落量 +6%、史詩與傳說權重 +8%、金幣 +5%\n• 錨定度保留：每次滿額擊殺 +20%，滿 100% 才能挑戰界主\n• 錨定滿後 ${SMLIM38} 秒內擊敗界主才算完成世界；完成的世界可以繼續刷\n• 每次擊敗界主得星燼 1 個（夢蝕 50 以上 2 個）\n• 裝備夢蝕：在平行世界掉落的裝備記下該世界的夢蝕，攻擊、生命、護甲、屬性、回復這些固定數值每 50 夢蝕 ×1.35；百分比詞條不變`])}catch(x){}return o};
+try{CHL.unshift(['v38',VERD,'平行世界星圖',['平行世界改成一整張網狀星圖：中心往外擴張，每往外 1 圈夢蝕 +10；世界類型生成時就決定','只有完成的世界會開放相連的世界；沒相連的被迷霧蓋住，再遠的先不生成','第一次進入世界時三選一詞綴並固定，可以花金幣重製','直接相連的世界詞綴互相疊加；夢蝕 150 以上，間接相連的也加入疊加','詞綴越多越難，掉落量、史詩與傳說權重、金幣也一起提高','錨定度保留，滿了才能挑戰界主；錨定滿後 90 秒內擊敗界主才算完成世界，完成後仍可繼續刷','拿掉每輪 3 選 1 節點、夢蝕上升開關與退回夢蝕；每段錨定給 1 件稀有以上裝備，每次擊敗界主給星燼','在平行世界掉落的裝備記下該世界的夢蝕：攻擊、生命、護甲、屬性、回復這些固定數值每 50 夢蝕 ×1.35（百分比詞條不變）','舊存檔：每個世界的夢蝕換成星圖上已完成的路線（夢蝕 230 → 完成到第 23 圈）']])}catch(x){}
+/* 裝備夢蝕：在平行世界掉落的裝備記下該世界的夢蝕，固定數值（攻擊、生命、護甲、屬性、回復）依夢蝕放大；百分比詞條不放大 */
+let GMF38=1.35;const DMK38=['atk','hp','ar','l_ar','str','agi','int','vit','rg','mpr'];
+const dmM38=dm=>dm>0?Math.pow(GMF38,dm/50):1;
+let DGI38=0;{const f=dropGear;dropGear=function(){DGI38++;try{return f.apply(this,arguments)}finally{DGI38--}}}
+{const f=genItem;genItem=function(){const it=f.apply(this,arguments);try{if(DGI38&&it&&tlOn()){const c=tlC();if(c>0)it.dm=Math.round(c)}}catch(x){}return it}}
+{const f=istat;istat=function(it){const g=f.apply(this,arguments);try{if(it&&it.dm>0){const m=dmM38(it.dm);for(const k of DMK38)if(typeof g[k]==='number')g[k]*=m}}catch(x){}return g}}
 
 /* ===== 啟動 ===== */
 let acc=0,last=performance.now();
