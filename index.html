@@ -4614,6 +4614,31 @@ let DM40=0;
 /* 背包上限 300：先分解夢蝕低的，再看稀有度與物品等級（傳說以上、鎖定、收藏、可升級的照舊保留） */
 bagCap37=function(){const eq=new Set(G.eq),bag=G.items.filter(i=>!eq.has(i.u));let k=bag.length-300;if(k<=0)return 0;const c=bag.filter(i=>!i.lk&&!i.fv&&EQ[i.id].rar<4&&!(UPG&&UPG.set&&UPG.set.has(i.u))).sort((a,b)=>(a.dm||0)-(b.dm||0)||EQ[a.id].rar-EQ[b.id].rar||ilv(a)-ilv(b));let n=0;for(const it of c){if(k<=0)break;const j=G.items.indexOf(it);if(j>=0){G.items.splice(j,1);autoSalv(it);k--;n++}}return n};
 try{CHL.unshift(['v40',VERD,'固定來源也帶夢蝕',['界主擊敗時給的終極與其他裝備帶該世界的夢蝕','覆界之瞳掉的終極、用星燼兌換的傳說帶你最高完成的夢蝕','背包滿 300 件時先分解夢蝕低的，再看稀有度與物品等級']])}catch(x){}
+/* ===== 第 41 版：平行世界開放後不自動推進；烙印手動選；打完界主跳星圖；重複挑戰開關 ===== */
+VER='v41';try{VERD='2026-12-16'}catch(x){}
+function noAuto41(){return !!(G&&G.star)}
+function rp41On(){return !!(G&&G.set&&G.set.rp41)}
+/* 自動推進、自動挑戰界主：取得星圖後一律不做 */
+{const f=aa26;aa26=function(){if(noAuto41())return;return f.apply(this,arguments)}}
+atl34On=function(){return false};
+{const f=togAA26;togAA26=function(){if(noAuto41()){G.set.aa26=0;tip('平行世界開放後不再自動推進，請自己選世界和詞綴');aaBtn26();return}return f.apply(this,arguments)}}
+{const f=autoCard26;autoCard26=function(){let h=f.apply(this,arguments);try{if(noAuto41())h=h.replace(/<div style="margin:3px 0"><button data-a="togSet26" data-p='\["aa26"\]'[\s\S]*?<\/div>/,'<div style="margin:3px 0" class="mu">自動推進：平行世界開放後關閉，世界、詞綴和烙印都由你選</div>')}catch(x){}return h}}
+{const f=togSet26;togSet26=function(k){if(k==='aa26'&&noAuto41()){G.set.aa26=0;tip('平行世界開放後不再自動推進');return}return f.apply(this,arguments)}}
+{const f=tlM;tlM=function(){const r=f.apply(this,arguments);try{const md=$('#md');if(md&&md.querySelectorAll)md.querySelectorAll('[data-a="togAtl34"]').forEach(b=>b.remove())}catch(x){}return r}}
+/* 烙印（界主給的獎勵詞綴）：第一次也由你決定要不要 */
+{const f=tlBossWin;tlBossWin=function(){const t=G.tl,l=t&&t.cur;let had=null;try{had=t.bl[l]||null}catch(x){}const r=f.apply(this,arguments);try{if(l>=0&&!had&&t.bl[l]){const nb=t.bl[l];t.bl[l]=null;t.pend=[l,nb];calc();setTimeout(tlPendM,60)}}catch(x){}return r}}
+{const f=tlPendM;tlPendM=function(){const r=f.apply(this,arguments);try{const t=G.tl;if(t.pend&&!t.bl[t.pend[0]]){const md=$('#md');if(md){const a=md.querySelector('[data-a="tlKeep"][data-p="[1]"]'),b=md.querySelector('[data-a="tlKeep"][data-p="[0]"]');if(a)a.textContent='取得這個烙印';if(b)b.textContent='不要';const mu=md.querySelector('.mu');if(mu)mu.textContent=TLN[t.pend[0]].n+'目前沒有烙印，要不要取得由你決定'}}}catch(x){}return r}}
+tlKeep=function(y){const t=G.tl;if(!t.pend)return;const[l,nb]=t.pend,had=!!t.bl[l];if(y)t.bl[l]=nb;t.pend=null;calc();cm();logm(y?(had?'換上烙印：':'取得烙印：')+tlBlessTxt(l,nb):(had?'保留原本的烙印':'放棄這個烙印'),'#e7bd4b')};
+/* 打完界主：沒開重複挑戰就離開世界、跳到星圖選下一個 */
+let RPJ41=0;
+{const f=tlBossWin;tlBossWin=function(){let k=null;try{k=smAt()}catch(x){}const r=f.apply(this,arguments);try{if(k&&!rp41On())RPJ41=T+1.5}catch(x){}return r}}
+function rpJump41(){RPJ41=0;if(!tlOn()||rp41On()||ZS.boss)return;tlLeave();go('p2');ban('選下一個世界（戰場下方「重複挑戰」打開就會留在原世界）','#ffd34d')}
+function togRp41(){G.set.rp41=rp41On()?0:1;if(rp41On())RPJ41=0;ban('重複挑戰：'+(rp41On()?'開，打完界主留在這個世界':'關，打完界主跳到星圖'),'#8cf');rpBtn41()}
+function rpBtn41(){try{let b=$('#rpb');if(!b){const bb=$('#bbtn');if(!bb)return;bb.insertAdjacentHTML('afterend','<button id="rpb" data-a="togRp41"></button>');b=$('#rpb')}const on=tlOn(),t='重複挑戰：'+(rp41On()?'開':'關');if(b.textContent!==t)b.textContent=t;b.style.display=on?'':'none';b.style.borderColor=rp41On()?'#8cf':'';b.style.color=rp41On()?'#8cf':'';const a=$('#aab');if(a)a.style.display=noAuto41()?'none':''}catch(x){}}
+let RPC41=0;
+{const f=step;step=function(dt){const r=f.apply(this,arguments);try{if(RPJ41&&T>=RPJ41)rpJump41();RPC41+=dt;if(RPC41>=1){RPC41=0;if(noAuto41()){if(G.set.aa26)G.set.aa26=0;if(G.set.atl34)G.set.atl34=0}rpBtn41()}}catch(x){}return r}}
+{const f=go;go=function(v){const r=f.apply(this,arguments);try{if(v==='b')rpBtn41()}catch(x){}return r}}
+try{CHL.unshift(['v41',VERD,'平行世界改成全手動、打完界主跳星圖、重複挑戰',['取得星圖後不再自動推進，也不再自動挑戰界主：錨定滿了自己按「挑戰首領」','世界詞綴照舊由你三選一；界主給的烙印第一次也由你決定要不要','打完界主會離開世界、跳到星圖，讓你選下一個世界','戰場下方新增「重複挑戰」開關（在平行世界裡才出現），打開後打完界主留在同一個世界，可以一直刷同一隻界主']])}catch(x){}
 
 /* ===== 啟動 ===== */
 let acc=0,last=performance.now();
