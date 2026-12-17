@@ -5699,6 +5699,12 @@ try{GL=null}catch(x){}
 VER='v49';try{VERD='2026-12-17'}catch(x){}
 try{CHL.unshift(['v49',VERD,'精簡系統：刪除每日、每週、試煉、宿敵、神殿，恢復符文合成',['恢復符文合成：3 顆同號碼合成下一號、一鍵合成、鎖定號碼（上一版誤刪；要取消的是裝備合成）','清掉裝備合成剩下的程式與說明','取消每日目標、每週挑戰、回憶試煉、宿敵','取消星燼神殿：舊存檔的升級花費退回金幣，已買的套裝欄位保留；離線上限固定 24 小時','怪物圖鑑不再給掉寶與傳說加成，只記錄擊殺與抗性','地圖的「挑戰」分頁改名「星燼兌換」，開啟終極星圖後才出現','掉落篩選和拾取過濾器合成一個（背包的「拾取過濾器」）；設定頁的舊卡片移除','鍛造頁不再重複顯示套裝卡片（套裝在裝備頁）','辭典與新手說明拿掉專精、已取消系統的舊內容；導覽改成目前的分頁','刪掉的 3 個成就（宿敵、試煉、神殿），舊存檔已拿到的照樣算進加成']])}catch(x){}
 
+/* ===== v50：分解操作移到裝備頁最上方 ===== */
+{const f=R.i;R.i=function(){const r=f.apply(this,arguments);try{const el=$('#v-i');if(el&&el.querySelectorAll){const bk=[...el.querySelectorAll('.card')].find(c=>{const h=c.querySelector('h4');return h&&h.textContent.trim().startsWith('批量分解')});if(bk){bk.id='bulk50';const s=el.querySelector('.subt');if(s)s.insertAdjacentElement('afterend',bk);else el.insertAdjacentElement('afterbegin',bk);const fl=el.querySelector('#flt39');if(fl)bk.insertAdjacentElement('afterend',fl)}}}catch(x){}return r}}
+
+VER='v50';try{VERD='2026-12-17'}catch(x){}
+try{CHL.unshift(['v50',VERD,'分解操作移到裝備頁最上方',['裝備頁最上方先放「批量分解」，接著是「拾取過濾器」，下面才是通貨、套裝、篩選與背包']])}catch(x){}
+
 
 /* ===== 啟動 ===== */
 let acc=0,last=performance.now();
