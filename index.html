@@ -615,7 +615,7 @@ S.lk={};['fire','ice','elec','blood','dark','corr','phys'].forEach(e=>S.lk[e]=g[
 const SX=Object.assign({},TSX);allSp().forEach(x=>{const d=SPFX[x.id]&&SPFX[x.id][x.ab];if(d)for(const k in d)SX[k]=(SX[k]||0)+d[k]});if(Object.keys(SX).length)SX.on=1;S.sx=SX;
 S.th+=SX.thx||0;S.mp*=1+(SX.mpm||0);S.mpr*=1+(SX.mpg||0);S.rx*=1+(SX.rxm||0);S.rrad*=1+(SX.rrx||0);for(const e in S.pr)S.pr[e]+=SX.prs||0;S.find+=SX.findp||0;S.gm*=(1+(SX.gmm||0))*(1+.04*(G.tem.gold||0))*(1+achB());S.xpm=(1+(SX.xpm||0))*(1+achB());
 k17S(S,g);S.cmul=hs(SPX,'crit',1)?1+(.5+S.critd)*1.7:1.5+S.critd;
-colS();if(L.o_ashrobe){S.ar+=S.hp*.1*L.o_ashrobe;S.ds+=S.ar/1000*.1}if(L.o_over)S.more*=1+Math.max(0,S.as-2)*.4*L.o_over;if(L.n_fort)S.ar*=1+.4*L.n_fort;if(L.n_giant)S.hp*=1+.25*L.n_giant;if(L.y_all){const n=G.eq.filter(u=>{const it=u&&byU(u);return it&&EQ[it.id].rar>=4}).length;S.more*=1+.05*Math.max(6,n);S.hp*=1+.04*n}{const nm=G.eq.filter(u=>{const it=u&&byU(u);return it&&EQ[it.id].rar===5}).length;if(nm)S.hp*=1+.15*nm}cstApply(S);if(S.wt==='sw')S.tk*=.85;if(L.n_mana){S.mc*=.5;S.mpr*=1.5}if(L.n_bone)S.mnas*=1+.4*L.n_bone;if(L.n_focus&&G.sk.slice(0,4).filter(n=>n&&SK[n]&&ALLD.includes(SK[n].t)).length<=2)S.more*=1+.4*L.n_focus;if(L.m_manafont){S.mp*=1.4;S.mpr*=1.4}if(L.m_gold){S.gm*=1.8;S.find+=.25}if(L.m_glass){S.more*=1.35;S.hp*=.7}k17F(S);
+colS();if(L.o_ashrobe){S.ar+=S.hp*.1*L.o_ashrobe;S.ds+=S.ar/1000*.1}if(L.o_over)S.more*=1+Math.max(0,S.as-2)*.4*L.o_over;if(L.n_fort)S.ar*=1+.4*L.n_fort;if(L.n_giant)S.hp*=1+.25*L.n_giant;if(L.y_all){const n=G.eq.filter(u=>{const it=u&&byU(u);return it&&EQ[it.id].rar>=4}).length;S.more*=1+.05*Math.max(6,n);S.hp*=1+.04*n}cstApply(S);if(S.wt==='sw')S.tk*=.85;if(L.n_mana){S.mc*=.5;S.mpr*=1.5}if(L.n_bone)S.mnas*=1+.4*L.n_bone;if(L.n_focus&&G.sk.slice(0,4).filter(n=>n&&SK[n]&&ALLD.includes(SK[n].t)).length<=2)S.more*=1+.4*L.n_focus;if(L.m_manafont){S.mp*=1.4;S.mpr*=1.4}if(L.m_gold){S.gm*=1.8;S.find+=.25}if(L.m_glass){S.more*=1.35;S.hp*=.7}k17F(S);
 if(P.hp>S.hp)P.hp=S.hp}
 const need=l=>Math.floor(28*Math.pow(l,1.6)*Math.pow(1.06,l-1)*(l<=5?1.5:l<10?1.5-(l-5)*.1:1)*(l>=40?.75:l>34?1-(l-34)*.05:1)/1.5);
 function canEq(it){const b=EQ[it.id];if(G.lv<reqLv(it))return'等級不足（需 Lv'+reqLv(it)+'）';if(it.cx&&!G.eq.includes(it.u)&&cxN()>=2){const s0=b.s>=10?[10,11]:[b.s];if(!s0.some(x=>{const c=G.eq[x]&&byU(G.eq[x]);return c&&c.cx}))return'最多同時裝備 2 件混沌遺物'}if(b.uq&&G.eq.some(u=>u&&byU(u).id===it.id))return'唯一裝備不可重複裝備';
@@ -1005,7 +1005,7 @@ const scp=(k,s)=>k==='l_ar'?'<span style="color:#7fd87f">【本地+】</span>':k
 function itM(u){const it=byU(u);if(!it)return;const b=EQ[it.id],eq=G.eq.includes(u),s=b.s>=10?(G.eq[10]&&G.eq[11]?10:G.eq[10]?11:10):b.s,old=G.eq[s]&&byU(G.eq[s]);
 modal(`<h3 style="margin:0;color:${itC(it)}">${icon(b,40)} ${itN(it)}${it.en?' +'+it.en:''}</h3><div class="mu">${rcs(b)}｜${baseName(b)}｜${SL[b.s]}${b.wt?'｜'+WTN[b.wt]+(b.th?'（雙手）':'（單手）'):''}${b.ot?'｜'+OTN[b.ot]:''}｜物品等級 ${ilv(it)}${it.dm?'｜夢蝕 '+it.dm+'（攻擊、生命、護甲、回復 ×'+dmM38(it.dm).toFixed(2)+'）':''}｜需求 Lv${reqLv(it)}${b.rar===4?'｜歸屬 '+homeN(b):''}${b.uq?'｜同名只能裝備 1 件':''}</div>
 <div class="card"><b>基礎</b>${q25Txt(it)}${kv(Object.keys(b.b).map(k=>[scp(k,b.s)+s_(k,b.s),fmt(k,b.b[k]*(enM(it.en))*(ilSc(it)[k]||1)*(1+(it.q||0)))]))}</div>
-<div class="card"><b>固定效果</b>${ul(b.fx.map(f=>`${scp(f[0],b.s)}${KN[f[0]]} <b>${f[0]==='tk'||f[0]==='more'?'+':''}${fmt(f[0],f[1])}</b>`).concat(b.rar===5?['<span class="dn">代價：承受傷害 +20%（換取更多傷害 +25%）</span>']:[]))}${it.cx?'</div>'+cxDesc(it)+'<div>':''}${sealed(it)?'</div>'+sealHtml(it)+'<div>':''}${(it.mods||[]).length?`<b style="color:#e88b3a">傳說詞條${b.rar===4?'（強度 '+Math.round(lgS(it)*100)+'%，隨物品等級成長）':''}</b>${ul(it.mods.map(m=>'<b style="color:#e88b3a">'+LGN[m][1]+'</b>：'+LGN[m][2]))}`:''}</div>
+<div class="card"><b>固定效果</b>${ul(b.fx.map(f=>`${scp(f[0],b.s)}${KN[f[0]]} <b>${f[0]==='tk'||f[0]==='more'?'+':''}${fmt(f[0],f[1])}</b>`).concat(b.rar===5?ul47(b):[]))}${it.cx?'</div>'+cxDesc(it)+'<div>':''}${sealed(it)?'</div>'+sealHtml(it)+'<div>':''}${(it.mods||[]).length?`<b style="color:#e88b3a">傳說詞條${b.rar===4?'（強度 '+Math.round(lgS(it)*100)+'%，隨物品等級成長）':''}</b>${ul(it.mods.map(m=>'<b style="color:#e88b3a">'+LGN[m][1]+'</b>：'+LGN[m][2]))}`:''}</div>
 <div class="card"><b>隨機詞綴</b> <span class="mu">Lv${ilv(it)} 物品可出現 ${tierTxt(ilv(it))}（T1 最稀有；夢蝕 100 以上另有只能掉落的 T0）</span><ul class="al">${it.af.map(f=>affLi(f,b)).join('')||'<li class="mu">'+(b.rar>=4?'無隨機詞綴':'無')+'</li>'}</ul></div>
 ${!eq?`<div class="card"><b>與目前裝備比較</b>${old?' <span class="mu">vs '+EQ[old.id].n+'</span>':''}${diffL(it,old)}</div>`:''}
 <div class="card">${kv([['標籤',b.tags.join('、')],['來源',b.src.join('、')],['狀態',(it.lk?'🔒已鎖定 ':'')+(it.fv?'♥已收藏':'')||'—']])}<div class="mu">${b.lore}</div></div>
@@ -1243,7 +1243,7 @@ A('裝備','鍛造篩選','• 鍛造頁上方列出目前已裝備的物品，�
 A('終局','區域精通與圖鑑收藏','• 開啟終極星圖後，7 個舊區域各有 5 星精通（依序達成）：★1 擊殺 300 隻（歸屬權重 ×5）、★2 擊敗該區首領 3 次（星燼 ×2）、★3 撿到 3 件歸屬傳說（追獵保底 45）、★4 擊殺 1000 隻（星燼 ×5）、★5 收集該區全部歸屬傳說（該區首領專屬傳說的第 1 條詞綴必為 T1）\n• 星燼每 12 個換永久天賦點 +1，最多 +5\n• 圖鑑收藏：收集某區全部歸屬傳說得永久加成（灰星海岸金幣 +10%、腐沼異常持續 +10%、霜葬暴擊傷害 +10%、雷鑄攻速 +4%、血宴生命 +5%、虛空範圍 +8%、墜星全傷害 +5%）；首領專屬全收對首領傷害 +10%；平行世界專屬全收夢蝕金幣 +10%');
 A('終局','灰燼夢蝕','• 每擊敗一次界主，該線夢蝕依界主戰時間增加：一次直接跳到大約要打 90 秒的層數（45 秒約 +40、60 秒約 +37、75 秒約 +17，最多 +40），超過 90 秒不漲；戰鬥中生命掉到 35% 以下最多 +5（可在平行世界詳情關閉）\n• 打不動時可以在平行世界詳情「退回夢蝕」\n• 距離上次擊敗界主 6 分鐘內再擊敗，另給星燼 +1、首領級裝備 +1\n• 每 1 點夢蝕：怪物生命與攻擊 +2%、金幣 +1%；史詩與傳說的掉落權重隨夢蝕提高，終極機率 +0.2%（上限 25%）\n• 夢蝕 100 以後收益不再遞減；每到 50 的倍數第一次擊敗界主，永久更多傷害 +4%、生命 +150。夢蝕 60 以後怪物加速變強：怪物生命與攻擊從夢蝕 60 起再乘 1.015^(夢蝕−60)（夢蝕 100 約 ×1.8、150 約 ×3.8、200 約 ×8）\n• 夢蝕 100 以上掉落的 Lv60 裝備，T1 詞綴有機會變成只能掉落的 T0（數值 1.7～2.1 倍基準，夢蝕越高機率越高，最多 12%；夢蝕祭壇燃燒期間 ×1.5）\n• 夢蝕 100 以上，首領給「大烙印」（數值 ×1.5），終極保底縮短\n• 能力有上限（每條線 1 個烙印），難度沒有上限；最高夢蝕會記錄下來');
 A('裝備','掉落篩選','• 在設定頁開啟。沒通過篩選的掉落直接分解成材料與金幣，離線收益也適用\n• 可設定：最低保留稀有度、只留目前武器類型的主手、必須含有某類詞綴（火焰、冰冷、暴擊、生命、護甲、攻速…）；含 T0 詞綴的裝備預設一律保留（可關閉）\n• 傳說與終極一律保留；鍛造、合成、融合的成品不受影響');
-A('裝備','終極獨有詞條','• 萬象法杖「萬象」：每次元素反應傷害 +6%，最多 11 層\n• 終焉之弓「終焉」：投射物 +2 但不穿透，更多傷害 ×1.4\n• 滅世巨斧「滅世」：近戰命中 25% 引發 80% 火焰餘震（內置冷卻 0.3 秒）\n• 不朽戰甲「不朽」：致命傷改為保留 50% 生命並無敵 2 秒（冷卻 60 秒）\n• 灰燼誓約劍「灰燼誓約」（肉生之界）：每次翻滾後 3 秒內近戰傷害 ×1.4，可疊 2 層\n• 元素之心「元素之心」：每 4 秒輪替一種元素，該元素傷害 ×1.6\n• 萬物之戒「萬物」：每件已裝備的傳說以上物品，更多傷害 +5%（至少以 6 件計算）、生命 +4%\n• 每件已裝備的終極：最大生命 +15%\n• 獨有詞條不能被融合帶走');
+A('裝備','終極獨有詞條','• 萬象法杖「萬象」：每次元素反應傷害 +6%，最多 11 層\n• 終焉之弓「終焉」：投射物 +2 但不穿透，更多傷害 ×1.4\n• 滅世巨斧「滅世」：近戰命中 25% 引發 80% 火焰餘震（內置冷卻 0.3 秒）\n• 不朽戰甲「不朽」：致命傷改為保留 50% 生命並無敵 2 秒（冷卻 60 秒）\n• 灰燼誓約劍「灰燼誓約」（肉生之界）：每次翻滾後 3 秒內近戰傷害 ×1.4，可疊 2 層\n• 元素之心「元素之心」：每 4 秒輪替一種元素，該元素傷害 ×1.6\n• 萬物之戒「萬物」：每件已裝備的傳說以上物品，更多傷害 +5%（至少以 6 件計算）、生命 +4%\n• 獨有詞條不能被融合帶走');
 A('區域','離線收益','• 離線最多結算 24 小時，超過 8 小時的部分效率減半\n• 效率 = min(在線平均擊殺效率, 0.2/秒) × 0.75；每 10 次擊殺擲一次精英掉落（60%），裝備最多 60 件，會套用掉落篩選');
 A('區域','區域、小區域與終極星圖','• 全部 7 個大區域，每個大區域再依等級切成約 5 等一格的小區域（例如 Lv6–9、Lv10–12），怪物等級落在該小區域範圍內（隨你的等級夾在範圍內）\n• 裝備掉落與怪物等級掛鉤：只會掉落約「怪物等級 −6 到 +2」的裝備；找不到時取最接近的裝備\n• 達到 Lv60 取得「終極星圖」，可在地圖頁啟用：所有區域的怪物提升至 Lv60，裝備掉落也以 Lv60 為準\n• 裝備需求等級每格間距約 1–2 級（共 48 個等級階，每欄位 48 件）');
 A('通貨','通貨與材料','金幣、8 種區域材料、融合精華。可在「裝備」頁最上方查看，點擊各通貨會顯示功效與用途。');
@@ -5290,27 +5290,30 @@ const KO45={};KSD.forEach(a=>a.forEach(q=>{if(Array.isArray(q))KO45[q[0]]=q}));K
 const OPT45={};{const act=new Set(PL44.map(p=>p[0]));CLU.forEach((C,c)=>{if(!act.has(c))return;C[3].forEach((Q,j)=>{if(!OPT45[Q[0]])OPT45[Q[0]]={c,j,q:Q}})})}
 /* 每類：id、名稱、上層、顏色、圖示、每點數值、強力效果（5/15/25）、關鍵能力（10/20/30；S# 是原專精機制，其他是質變） */
 const CAT45=[
- {id:'str',n:'力量',par:null,c:'#e0603a',ic:'💪',pp:[['str',6],['hp',18]],st:['血氣','蠻擊','戰旗'],ky:['S22','q_sweep','k3a']},
- {id:'phys',n:'物理',par:'str',c:'#c9b79c',ic:'🗡️',pp:[['tb_phys',.05],['dp',.01]],st:['剛猛','破甲','迅步'],ky:['S18','q_iron','S31']},
- {id:'fire',n:'火焰',par:'str',c:'#ff7a3d',ic:'🔥',pp:[['tb_fire',.05],['pr_fire',.006]],st:['烈焰心','煉金','灼魂'],ky:['S6','q_immo','S7']},
- {id:'ar',n:'護甲',par:'str',c:'#b0a090',ic:'🛡️',pp:[['ar',8],['arp',.008]],st:['鐵壁','重裝','磐石'],ky:['S20','q_mount','S21']},
- {id:'agi',n:'敏捷',par:null,c:'#5fc46a',ic:'🏹',pp:[['agi',6],['crit',.006]],st:['致命','連珠','疾風'],ky:['S15','q_pierce','k5b']},
- {id:'elec',n:'閃電',par:'agi',c:'#f2d14b',ic:'⚡',pp:[['tb_elec',.05],['pr_elec',.006]],st:['雷霆心','雷馭','雷霆疾行'],ky:['S12','q_thor','S13']},
- {id:'corr',n:'腐蝕',par:'agi',c:'#8ccf3e',ic:'☣️',pp:[['tb_corr',.05],['pr_corr',.006]],st:['腐蝕心','纏身','蝕甲'],ky:['S2','q_bone','S3']},
- {id:'evr',n:'閃避',par:'agi',c:'#7fd6c9',ic:'💨',pp:[['evr',12],['mv',.004]],st:['輕身','殘影','見切'],ky:['S24','q_perf','S25']},
- {id:'int',n:'智慧',par:null,c:'#5a9de8',ic:'📘',pp:[['int',6],['mpr',.3]],st:['奧流','靈泉','天鳴'],ky:['S35','S27','S26']},
- {id:'ice',n:'冰冷',par:'int',c:'#7fc8ff',ic:'❄️',pp:[['tb_ice',.05],['pr_ice',.006]],st:['寒霜心','霜甲','寒霜疾行'],ky:['S10','q_zero','S11']},
- {id:'sh',n:'護盾',par:'int',c:'#c79cff',ic:'🔰',pp:[['tb_shield',.05],['tb_heal',.025]],st:['堅守','聖盾','慈癒'],ky:['S32','q_bulw','q_aegis']},
- {id:'min',n:'召喚',par:'int',c:'#a78bfa',ic:'💀',pp:[['tb_minion',.05],['mas',.006]],st:['御靈師','亡軍','魂縛'],ky:['S0','S1','k4a']}];
+ {id:'str',n:'力量',par:null,c:'#e0603a',ic:'💪',pp:[['str',6],['hp',18]],st:['血氣','蠻擊','戰旗'],ky:['S22','q_sweep',['k3a','S9','q_rage']]},
+ {id:'phys',n:'物理',par:'str',c:'#c9b79c',ic:'🗡️',pp:[['tb_phys',.05],['dp',.01]],st:['剛猛','破甲','迅步'],ky:['S18','q_iron',['S31','S19','q_stand']]},
+ {id:'fire',n:'火焰',par:'str',c:'#ff7a3d',ic:'🔥',pp:[['tb_fire',.05],['pr_fire',.006]],st:['烈焰心','煉金','灼魂'],ky:['S6','q_immo',['S7','q_wild','q_fstep']]},
+ {id:'ar',n:'護甲',par:'str',c:'#b0a090',ic:'🛡️',pp:[['ar',8],['arp',.008]],st:['鐵壁','重裝','磐石'],ky:['S20','q_mount',['S21','q_thorn','q_fort']]},
+ {id:'agi',n:'敏捷',par:null,c:'#5fc46a',ic:'🏹',pp:[['agi',6],['crit',.006]],st:['致命','連珠','疾風'],ky:['S15','q_pierce',['k5b','S16','S17']]},
+ {id:'elec',n:'閃電',par:'agi',c:'#f2d14b',ic:'⚡',pp:[['tb_elec',.05],['pr_elec',.006]],st:['雷霆心','雷馭','雷霆疾行'],ky:['S12','q_thor',['S13','q_over','q_tstep']]},
+ {id:'corr',n:'腐蝕',par:'agi',c:'#8ccf3e',ic:'☣️',pp:[['tb_corr',.05],['pr_corr',.006]],st:['腐蝕心','纏身','蝕甲'],ky:['S2','q_bone',['S3','q_plague','q_melt']]},
+ {id:'evr',n:'閃避',par:'agi',c:'#7fd6c9',ic:'💨',pp:[['evr',12],['mv',.004]],st:['輕身','殘影','見切'],ky:['S24','q_perf',['S25','q_after2','q_wind']]},
+ {id:'int',n:'智慧',par:null,c:'#5a9de8',ic:'📘',pp:[['int',6],['mpr',.3]],st:['奧流','靈泉','天鳴'],ky:['S35','S27',['S26','q_after','q_eov']]},
+ {id:'ice',n:'冰冷',par:'int',c:'#7fc8ff',ic:'❄️',pp:[['tb_ice',.05],['pr_ice',.006]],st:['寒霜心','霜甲','寒霜疾行'],ky:['S10','q_zero',['S11','q_iwalk','q_iarm']]},
+ {id:'sh',n:'護盾',par:'int',c:'#c79cff',ic:'🔰',pp:[['tb_shield',.05],['tb_heal',.025]],st:['堅守','聖盾','慈癒'],ky:['S32','q_bulw',['q_aegis','q_heal','S23']]},
+ {id:'min',n:'召喚',par:'int',c:'#a78bfa',ic:'💀',pp:[['tb_minion',.05],['mas',.006]],st:['御靈師','亡軍','魂縛'],ky:['S0','S1',['k4a','q_legion','q_soul']]}];
 const CBY45={};CAT45.forEach(c=>CBY45[c.id]=c);
 const SMUL45=[2,2.5,3];
-const CH45={};
+const CH45={},O47=[];
 (function(){TN.length=0;TE.length=0;Object.keys(NB).forEach(k=>delete NB[k]);Object.keys(TBY).forEach(k=>delete TBY[k]);Object.keys(SP44N).forEach(k=>delete SP44N[k]);
  const nm=(k,v)=>'+'+fmt(k,v)+' '+KN[k],E=(a,b)=>TE.push([a,b]);
  TN.push({id:'root',root:1,arm:-1,k:'hp',v:30,name:'起點',x:0,y:0,cost:0,d:'起點：+30 生命'});
  CAT45.forEach((C,ci)=>{const ids=[];
   for(let r=1;r<=30;r++){let n;const base={arm:-1,c45:C.id,r,cost:1,x:ci*60,y:r*20};
-   if(r%10===0){const ref=C.ky[r/10-1];
+   if(r===30){const o47=C.ky[2].map((ref,i)=>{let q;if(ref[0]==='S'){const j=+ref.slice(1),f=bfx32('t44',j);q={id:`c45_${C.id}_30_${i}`,sj:j,k:'hp',v:0,name:f.n,d:f.d};SP44N[j]=q.id}
+     else{const K=KO45[ref];if(!K)throw new Error('ks '+ref);q={id:K[0],ks:1,name:K[1],d:K[2]}}return Object.assign(q,{arm:-1,c45:C.id,r:30,cost:0,hid47:1,o47:i,x:ci*60,y:640+i*20})});
+    n=Object.assign(base,{id:`c45_${C.id}_30`,key:1,pick:1,k:'hp',v:0,name:'三選一',d:'',o47});O47.push(...o47)}
+   else if(r%10===0){const ref=C.ky[r/10-1];
     if(ref[0]==='S'){const j=+ref.slice(1),f=bfx32('t44',j);n=Object.assign(base,{id:`c45_${C.id}_${r}`,key:1,sj:j,k:'hp',v:0,name:f.n,d:f.d});SP44N[j]=n.id}
     else{const q=KO45[ref];if(!q)throw new Error('ks '+ref);n=Object.assign(base,{id:q[0],key:1,ks:1,name:q[1],d:q[2]})}}
    else if(r%5===0){const i=(r-5)/10,o=OPT45[C.st[i]];if(!o)throw new Error('opt '+C.st[i]);const[a1,a2]=o.q[1],m=SMUL45[i],w1=+(a1[1]*m).toFixed(3),w2=+(a2[1]*m).toFixed(3),sx=Object.assign({},SXE[o.c][o.j]||{});
@@ -5322,6 +5325,7 @@ const CH45={};
    TN.push(n);ids.push(n.id);if(r>1)E(ids[r-2],n.id)}
   CH45[C.id]=ids});
  CAT45.forEach(C=>E(C.par?CH45[C.par][9]:'root',CH45[C.id][0]));
+ TN.push(...O47);
  TN.forEach(n=>{NB[n.id]=[];TBY[n.id]=n});TE.forEach(e=>{NB[e[0]].push(e[1]);NB[e[1]].push(e[0])});
  KSA19=null})();
 /* 同一群第 2 個質變打 7 折的舊規則不再適用 */
@@ -5329,25 +5333,26 @@ k19F=function(){};
 /* ---- 規則 ---- */
 const cRank45=c=>{const L=CH45[c];let r=0;if(!L||!G||!G.tal)return 0;while(r<L.length&&G.tal[L[r]])r++;return r};
 const cOpen45=c=>{const C=CBY45[c];return!!C&&(!C.par||cRank45(C.par)>=10)};
-tcan=function(n){if(!n)return'沒有這個節點';if(n.root)return'起點';if(!n.c45)return'這個節點已移除';if(G.tal[n.id])return'已學習';
+tcan=function(n){if(!n)return'沒有這個節點';if(n.root)return'起點';if(n.hid47)return'從第 30 點選擇';if(!n.c45)return'這個節點已移除';if(G.tal[n.id])return'已學習';
  const C=CBY45[n.c45];if(!cOpen45(C.id))return CBY45[C.par].n+'投 10 點後開放';if(n.r>1&&!G.tal[CH45[C.id][n.r-2]])return'要先點前一級';if(tpts()<n.cost)return'天賦點不足';return''};
-tlearn=function(id){const n=TBY[id];if(!n||tcan(n))return;G.tal[id]=1;bSync32();calc();tRe44()};
-function cAdd45(c,k){const C=CBY45[c];if(!C)return;k=Math.max(1,Math.min(30,+k||1));let a=0,why='',got=[];
- for(let i=0;i<k;i++){const r=cRank45(c);if(r>=30){why=C.n+'已滿 30 點';break}const n=TBY[CH45[c][r]];const e=tcan(n);if(e){why=e;break}G.tal[n.id]=1;a++;if(n.big||n.key)got.push(n);
+tlearn=function(id){const n=TBY[id];if(!n||tcan(n))return;if(n.pick){pk47(n.c45);return}G.tal[id]=1;bSync32();calc();tRe44()};
+function cAdd45(c,k){const C=CBY45[c];if(!C)return;k=Math.max(1,Math.min(30,+k||1));let a=0,why='',got=[],pk=0;
+ for(let i=0;i<k;i++){const r=cRank45(c);if(r>=30){why=C.n+'已滿 30 點';break}const n=TBY[CH45[c][r]];const e=tcan(n);if(e){why=e;break}if(n.pick){pk=1;break}G.tal[n.id]=1;a++;if(n.big||n.key)got.push(n);
   const kids=CAT45.filter(x=>x.par===c);if(n.r===10&&kids.length)got.push({open:kids.map(x=>x.n).join('、')})}
- if(!a){tip(why||'無法加點');return}bSync32();calc();tRe44();
+ if(!a&&pk){pk47(c);return}if(!a){tip(why||'無法加點');return}bSync32();calc();tRe44();
  const t=got.map(g=>g.open?'開放 '+g.open:(g.key?'關鍵能力「':'強力效果「')+(g.name||'').replace(C.n+'・','')+'」').join('、');
- if(t)ban(C.n+' '+cRank45(c)+' 點：'+t,C.c);else if(a<k&&why)tip(why)}
+ if(t)ban(C.n+' '+cRank45(c)+' 點：'+t,C.c);else if(a<k&&why)tip(why);if(pk)pk47(c)}
 bSync32=function(){if(!G)return;G.bd32='t44';G.bp32=TN.filter(n=>n.sj!==undefined&&G.tal&&G.tal[n.id]).map(n=>'f'+n.sj);
  const sp=[],ad=s=>{if(s&&!sp.some(q=>q[0]===s[0]&&q[1]===s[1]))sp.push(s)};
  G.bp32.forEach(x=>{const j=+x.slice(1),f=bfx32('t44',j);if(f.sp)ad(f.sp);const k=spKey44(j);if(k&&SPA44[k])ad(SPA44[k])});G.specs=sp.map(([id,ab])=>({id,ab}))};
-const keyOn45=()=>TN.filter(n=>n.key&&G.tal[n.id]);
+const ch47=n=>(n&&n.o47&&n.o47.find(q=>G.tal[q.id]))||null;
+const keyOn45=()=>TN.filter(n=>n.key&&G.tal[n.id]).map(n=>n.pick?(ch47(n)||n):n);
 specTxt=function(){const l=keyOn45().map(n=>n.name);return l.join('、')||'尚未取得關鍵能力'};
 talReset=function(ok){const c=(G.lv<=30||G.fr46)?0:200*G.lv;if(!ok){modal(`<p>把天賦點全部重置？點數全部返還。${c?'花費 '+fmtN(c)+' 金（持有 '+fmtN(G.gold)+'）。':'30 級以前免費。'}</p><button data-a="talReset" data-p='[1]'>重置</button><button data-a="cm">取消</button>`);return}
  if(G.gold<c){tip('金幣不足（需要 '+fmtN(c)+'）');return}G.gold-=c;delete G.fr46;G.tal={};G.bp32=[];G.tend={};bSync32();calc();cm();tRe44();ban('天賦已重置','#e7bd4b')};
 /* ---- 介面 ---- */
 function cMs45(C,r){const n=TBY[CH45[C.id][r-1]];return n}
-function cInfo45(c,r){const C=CBY45[c],n=cMs45(C,r);if(!n)return;const have=!!G.tal[n.id],cur=cRank45(c);
+function cInfo45(c,r){const C=CBY45[c],n=cMs45(C,r);if(!n)return;if(n.pick){pk47(c);return}const have=!!G.tal[n.id],cur=cRank45(c);
  const kind=n.key?(n.ks?'關鍵能力（質變）':'關鍵能力'):'強力效果';
  const st=have?'<b class="up">已取得</b>':!cOpen45(c)?`<span class="mu">${CBY45[C.par].n}投 10 點後開放</span>`:`<span class="mu">${C.n}再投 ${r-cur} 點取得</span>`;
  modal(`<h3 style="margin:0;color:${C.c}">${C.ic} ${n.name.replace(C.n+'・','')}</h3><div class="mu">${C.n}第 ${r} 點・${kind}</div><p>${n.d}</p><div>${st}</div>
@@ -5355,11 +5360,11 @@ function cInfo45(c,r){const C=CBY45[c],n=cMs45(C,r);if(!n)return;const have=!!G.
 function tHelp45(){modal(`<h3 style="margin:0">天賦說明</h3>
  <p>天賦點投進分類。<b>力量、敏捷、智慧</b>是基礎能力，一開始就能投。基礎能力投滿 10 點後，開放它底下的屬性與防禦：</p>
  <ul style="padding-left:18px;margin:4px 0"><li>力量 → 物理、火焰、護甲</li><li>敏捷 → 閃電、腐蝕、閃避</li><li>智慧 → 冰冷、護盾、召喚</li></ul>
- <p>每一類最多 30 點。每點給小幅數值；第 5、15、25 點另外給<b>強力效果</b>；第 10、20、30 點改給<b>關鍵能力</b>（原本的專精機制與質變都在這裡，不再有專精點）。</p>
+ <p>每一類最多 30 點。每點給小幅數值；第 5、15、25 點另外給<b>強力效果</b>；第 10、20、30 點改給<b>關鍵能力</b>（原本的專精機制與質變都在這裡，不再有專精點）。第 30 點的關鍵能力是<b>三選一</b>，之後可以換選。</p>
  <p>點分類上的里程碑可以看效果。30 級以前重置免費，之後花 200×等級 金幣。</p>`)}
 tHelp44=tHelp45;
 function cCard45(C){const r=cRank45(C.id),op=cOpen45(C.id),tl=tpts(),pct=(r/30*100).toFixed(1);
- const ms=[5,10,15,20,25,30].map(m=>{const n=cMs45(C,m),g=!!G.tal[n.id],nx=!g&&op&&m-r<=5;return`<button data-a="cInfo45" data-p='["${C.id}",${m}]' class="ms45 ${g?'got':''} ${n.key?'ky':''} ${nx?'nx':''}"><small>${m}</small>${n.key?'◆ ':''}${n.name.replace(C.n+'・','')}</button>`}).join('');
+ const ms=[5,10,15,20,25,30].map(m=>{const n=cMs45(C,m),g=!!G.tal[n.id],nx=!g&&op&&m-r<=5;return`<button data-a="cInfo45" data-p='["${C.id}",${m}]' class="ms45 ${g?'got':''} ${n.key?'ky':''} ${nx?'nx':''}"><small>${m}</small>${n.key?'◆ ':''}${n.pick?((ch47(n)||{}).name||'三選一'):n.name.replace(C.n+'・','')}</button>`}).join('');
  const pp=C.pp.map(([k,v])=>'+'+fmt(k,v)+' '+KN[k]).join('；');
  const ctl=!op?`<span class="mu">🔒 ${CBY45[C.par].n}投 10 點後開放</span>`:r>=30?`<b style="color:${C.c}">已滿</b>`:`<button data-a="cAdd45" data-p='["${C.id}",1]' ${tl<1?'disabled':''}>＋1</button><button data-a="cAdd45" data-p='["${C.id}",5]' ${tl<1?'disabled':''}>＋5</button>`;
  return`<div class="c45 ${op?'':'lk45'} ${C.par?'kid45':'bs45'}" style="--c:${C.c}"><div class="h45"><b>${C.ic} ${C.n}</b><span class="n45"><b>${r}</b>/30</span><span class="ct45">${ctl}</span></div>
@@ -5390,8 +5395,164 @@ R.e=function(){return R.t()};
 k17Gl=function(){return'• 質變現在是分類第 10、20、30 點的關鍵能力，共 '+TN.filter(n=>n.ks).length+' 個，各有好處與代價：\n'+TN.filter(n=>n.ks).map(n=>'◆ '+CBY45[n.c45].n+' 第 '+n.r+' 點 → '+n.name+'：'+n.d).join('\n')};
 {const f=bcApply;bcApply=function(){const r=f.apply(this,arguments);try{bSync32();calc();tRe44()}catch(x){}return r}}
 
+/* ---- v47：第 30 點關鍵能力三選一 ---- */
+const sw47c=()=>G.lv<=30?0:100*G.lv;
+function pk47(c){const C=CBY45[c];if(!C)return;const h=TBY[CH45[c][29]],cur=ch47(h),have=!!G.tal[h.id],r=cRank45(c),e=have?'':tcan(h),cost=sw47c();
+ const st=have?(cur?'目前選擇：<b>'+cur.name+'</b>。換選'+(cost?'花費 '+fmtN(cost)+' 金（持有 '+fmtN(G.gold)+'）':'免費（30 級以前）'):''):e?'<span class="mu">'+(r<29&&cOpen45(c)?C.n+'再投 '+(29-r)+' 點後可以選擇':e)+'</span>':'選一個，花 1 點天賦點';
+ modal(`<h3 style="margin:0;color:${C.c}">${C.ic} ${C.n}第 30 點・關鍵能力三選一</h3><div class="mu" style="margin:4px 0">${st}</div>
+ ${h.o47.map((q,i)=>{const on=cur&&cur.id===q.id;return`<div class="c45" style="--c:${C.c};margin:6px 0;${on?'background:color-mix(in srgb,'+C.c+' 18%,#1b1612)':''}"><b style="color:${C.c}">◆ ${q.name}</b>${q.ks?' <small class="mu">質變</small>':''}<div style="margin:4px 0">${q.d}</div>
+ ${on?'<b class="up">已選擇</b>':(!have&&e)?'':`<button data-a="pick47" data-p='["${c}",${i}]' class="pri44">${have?'改選這個':'選這個'}</button>`}</div>`}).join('')}`)}
+function pick47(c,i,ok){const C=CBY45[c],h=C&&TBY[CH45[c][29]],q=h&&h.o47[+i];if(!q)return;const have=!!G.tal[h.id];
+ if(!have){const e=tcan(h);if(e){tip(e);return}G.tal[h.id]=1;G.tal[q.id]=1;bSync32();calc();cm();tRe44();ban(C.n+' 30 點：關鍵能力「'+q.name+'」',C.c);return}
+ const cur=ch47(h);if(cur&&cur.id===q.id)return;const cost=sw47c();
+ if(!ok&&cost){modal(`<p>把${C.n}第 30 點改成「${q.name}」？花費 ${fmtN(cost)} 金（持有 ${fmtN(G.gold)}）。</p><button data-a="pick47" data-p='["${c}",${+i},1]'>改選</button><button data-a="cm">取消</button>`);return}
+ if(G.gold<cost){tip('金幣不足（需要 '+fmtN(cost)+'）');return}G.gold-=cost;h.o47.forEach(x=>delete G.tal[x.id]);G.tal[q.id]=1;bSync32();calc();cm();tRe44();ban(C.n+' 30 點改成「'+q.name+'」',C.c)}
+/* 點滿 30 但沒有選項（舊存檔或異常）時補第 1 個 */
+function fix47(g){try{if(!g||!g.tal)return;CAT45.forEach(C=>{const h=TBY[CH45[C.id][29]];if(g.tal[h.id]&&!h.o47.some(q=>g.tal[q.id]))g.tal[h.o47[0].id]=1;if(!g.tal[h.id])h.o47.forEach(q=>{if(g.tal[q.id])delete g.tal[q.id]})})}catch(x){console.error(x)}}
+
+/* 構築分享碼：第 30 點的選項也要帶過去 */
+{const f=bcApply;bcApply=function(s0){let ids=[];try{const s=s0!==undefined?s0:($('#bct')||{}).value;const m=String(s).trim().match(/^AB\d+:(.*)$/s);const o=JSON.parse(b64d((m?m[1]:s).replace(/\s+/g,'')));ids=(o&&o.tal)||[]}catch(x){}
+ const r=f.apply(this,arguments);try{CAT45.forEach(C=>{const h=TBY[CH45[C.id][29]];if(!G.tal[h.id])return;const q=h.o47.find(x=>ids.includes(x.id));if(q){h.o47.forEach(x=>delete G.tal[x.id]);G.tal[q.id]=1}});fix47(G);bSync32();calc();try{tRe44()}catch(x){}}catch(x){console.error(x)}return r}}
+
+/* ---- v47：終極裝備重做：只能裝備一件、拿掉代價；每件一個獨有特效＋獨有提升；新增 13 件 ---- */
+/* 終極提升：在最後結算時套用（[數值, 'x' 乘 / '+' 加, 值]） */
+const U47={
+ '初觀之杖':[['rx','x',2,'傳說互動傷害 ×2'],['rrad','x',1.5,'傳說互動範圍 ×1.5']],
+ '墜星之弓':[['crit','x',1.4,'暴擊率 ×1.4'],['cmul','+',1,'暴擊傷害 +100%']],
+ '焚界巨斧':[['area','+',0.6,'技能範圍 +60%'],['hp','x',1.2,'最大生命 ×1.2']],
+ '不朽星甲':[['hp','x',1.5,'最大生命 ×1.5'],['ar','x',1.5,'護甲 ×1.5']],
+ '九相之心':[['sdur','+',0.6,'異常持續 +60%'],['dotm','x',1.5,'持續傷害 ×1.5']],
+ '萬界之戒':[['cdm','x',0.8,'冷卻時間 ×0.8'],['mpr','x',2,'魔力回復 ×2']],
+ '無名者之誓':[['as','x',1.25,'攻擊速度 ×1.25'],['tk','x',0.85,'承受傷害 ×0.85']],
+ '風暴之眼':[['as','x',1.25,'攻擊速度 ×1.25'],['area','+',0.4,'技能範圍 +40%']],
+ '萬軍之冠':[['mp','x',1.6,'最大魔力 ×1.6'],['cdm','x',0.85,'冷卻時間 ×0.85']],
+ '天命之匣':[['cdm','x',0.75,'冷卻時間 ×0.75'],['mpr','x',1.6,'魔力回復 ×1.6']],
+ '焚盡之手':[['as','x',1.2,'攻擊速度 ×1.2'],['dotm','x',1.35,'持續傷害 ×1.35']],
+ '朽盡之履':[['mv','+',0.25,'移動速度 +25%'],['dotm','x',1.35,'持續傷害 ×1.35']],
+ '觀星之刃':[['crit','x',1.5,'暴擊率 ×1.5'],['cmul','+',0.6,'暴擊傷害 +60%']],
+ '九重斷斧':[['as','x',1.3,'攻擊速度 ×1.3'],['area','+',0.2,'技能範圍 +20%']],
+ '星海之杖':[['cdm','x',0.7,'冷卻時間 ×0.7'],['mp','x',1.4,'最大魔力 ×1.4']],
+ '記憶之索':[['hp','x',1.25,'最大生命 ×1.25'],['tk','x',0.8,'承受傷害 ×0.8']],
+ '眾星之肩':[['hp','x',1.4,'最大生命 ×1.4'],['mpr','x',1.4,'魔力回復 ×1.4']],
+ '不歸之徑':[['mv','+',0.2,'移動速度 +20%'],['tk','x',0.85,'承受傷害 ×0.85']],
+ '眠星之燈':[['mpr','x',2,'魔力回復 ×2'],['crit','x',1.3,'暴擊率 ×1.3']],
+ '覆界之淚':[['sdur','+',0.6,'異常持續 +60%'],['crit','x',1.3,'暴擊率 ×1.3']],
+ '霜誓長劍':[['crit','x',1.4,'暴擊率 ×1.4'],['hp','x',1.2,'最大生命 ×1.2']],
+ '腐王之斧':[['dotm','x',1.5,'持續傷害 ×1.5'],['hp','x',1.2,'最大生命 ×1.2']],
+ '雷鳴之弓':[['as','x',1.2,'攻擊速度 ×1.2'],['cmul','+',0.6,'暴擊傷害 +60%']],
+ '亡骸王杖':[['mcap','+',3,'召喚物上限 +3'],['mnm','x',1.5,'召喚物傷害 ×1.5']],
+ '誓約壁壘':[['ar','x',1.6,'護甲 ×1.6'],['hp','x',1.2,'最大生命 ×1.2']],
+ '征兆之冠':[['cdm','x',0.8,'冷卻時間 ×0.8'],['crit','x',1.3,'暴擊率 ×1.3']],
+ '熾心胸甲':[['hp','x',1.4,'最大生命 ×1.4'],['tk','x',0.88,'承受傷害 ×0.88']],
+ '雷擎肩甲':[['mv','+',0.3,'移動速度 +30%'],['as','x',1.15,'攻擊速度 ×1.15']],
+ '千刃之握':[['as','x',1.3,'攻擊速度 ×1.3']],
+ '歸零之帶':[['hp','x',1.3,'最大生命 ×1.3'],['mpr','x',1.4,'魔力回復 ×1.4']],
+ '巨像之脛':[['ar','x',1.4,'護甲 ×1.4'],['hp','x',1.25,'最大生命 ×1.25']],
+ '殘影之靴':[['mv','+',0.3,'移動速度 +30%'],['tk','x',0.88,'承受傷害 ×0.88']],
+ '零界指環':[['crit','x',1.4,'暴擊率 ×1.4'],['cmul','+',0.4,'暴擊傷害 +40%']]};
+/* 新的獨有特效 */
+const Y47=[
+ ['y_frost47','凜誓','近戰命中時 30% 機率冰冷；命中冰冷或冰凍的敵人時引發碎冰，周圍 80 內 200% 冰冷傷害（同一個敵人每 0.5 秒最多一次）〔傷害：冰冷｜標籤：冰冷、範圍〕'],
+ ['y_rotaxe','腐王','近戰命中時腐蝕 +1 層（同一個敵人每 0.3 秒一次）；對腐蝕 6 層以上的敵人，近戰傷害 ×1.5'],
+ ['y_thunder','雷鳴','投射物命中時 20% 機率落雷，目標周圍 90 內 250% 閃電傷害並麻痺目標（內置冷卻 0.2 秒）〔傷害：閃電｜標籤：閃電、範圍〕'],
+ ['y_lich','亡骸王','召喚物命中時 25% 機率引爆魂火，周圍 70 內 180% 腐蝕傷害；每有 1 隻召喚物，你受到的傷害 -2%（最多 -16%）〔傷害：腐蝕｜標籤：腐蝕、召喚物、範圍〕'],
+ ['y_bulwark','壁壘','受到傷害時 20% 機率格擋，這次傷害 -70%；格擋後 2 秒內傷害 +40%'],
+ ['y_omen','征兆','每擊殺 1 個敵人得到 1 層征兆（最多 5 層）；施放技能時用掉全部征兆，這次施放 1.2 秒內的命中傷害每層 +25%'],
+ ['y_ember','熾心','生命低於 50% 時，每秒回復 6% 最大生命，並對周圍 100 內造成 120% 火焰傷害〔傷害：火焰｜標籤：火焰、範圍〕'],
+ ['y_storm47','雷擎','每秒對 220 內所有麻痺中的敵人造成 100% 閃電傷害（最多 8 個）〔傷害：閃電｜標籤：閃電〕'],
+ ['y_blades','千刃','直接命中時疊 1 層千刃（最多 15 層，每 0.1 秒最多 1 層，2 秒沒命中歸零），每層傷害 +3%'],
+ ['y_zero47','歸零','每 8 秒得到 15% 最大生命的護盾（最多 40%）；有護盾時受到的傷害 -15%'],
+ ['y_colossus','巨像','每次受到傷害疊 1 層巨像（最多 10 層，每 0.3 秒最多 1 層，5 秒沒受傷歸零）：每層受到的傷害 -3%、近戰與範圍傷害 +5%'],
+ ['y_blink','疾影','翻滾冷卻 -30%；翻滾後在原地留下殘影，1 秒後爆炸，周圍 100 內 400% 物理傷害〔傷害：物理｜標籤：物理、範圍〕'],
+ ['y_null','零界','對首領與精英的傷害 ×1.5；受到首領與精英的傷害 -25%']];
+/* 新的 13 件終極：[部位, 武器類型/副手類型, 名稱, 特效, 固定數值, 數值範本（EQ 索引或 b）, 劇情線, 故事] */
+const N47=[
+ [0,'sw','霜誓長劍','y_frost47',['tb_ice','critd'],1016,1,'劍上的霜從來不化，因為立誓的人還沒回來。'],
+ [0,'ax','腐王之斧','y_rotaxe',['tb_corr','tb_melee'],1017,3,'腐王把整個王國砍進了這把斧頭。'],
+ [0,'bw','雷鳴之弓','y_thunder',['tb_elec','tb_proj'],950,1,'拉滿弦的時候，天上會先響一聲。'],
+ [0,'st','亡骸王杖','y_lich',['tb_minion','mpr'],1018,2,'杖頭的骨頭還記得自己曾經是誰。'],
+ [1,'sh','誓約壁壘','y_bulwark',['dr','th'],{ar:90,hp:500},0,'它擋住過一整個世界的火。'],
+ [2,'','征兆之冠','y_omen',['crit','cdr'],980,1,'每一個倒下的敵人，都在冠上留下一點光。'],
+ [3,'','熾心胸甲','y_ember',['rg','tb_fire'],952,0,'胸甲裡有一顆還在燒的心。'],
+ [4,'','雷擎肩甲','y_storm47',['tb_elec','as'],1020,4,'祂把雷扛在肩上，走過了整片星海。'],
+ [5,'','千刃之握','y_blades',['as','critd'],982,0,'握過一千把刀的手，最後只想再握一次。'],
+ [6,'','歸零之帶','y_zero47',['mpr','dr'],1019,3,'繫上它，一切都會回到最初。'],
+ [7,'','巨像之脛','y_colossus',['th','tb_area'],1021,2,'巨像倒下了，腿甲還站著。'],
+ [8,'','殘影之靴','y_blink',['as','dp'],983,2,'你走過的地方，總會晚一步才出現你的影子。'],
+ [10,'','零界指環','y_null',['ds','crit'],954,4,'戒指裡是一個什麼都沒有的世界。']];
+(function(){try{
+ /* 1. 新特效放進傳說詞條表 */
+ Y47.forEach(a=>{if(!LGN[a[0]]){const e=a.slice();LG.push(e);LGN[a[0]]=e}else{LGN[a[0]][1]=a[1];LGN[a[0]][2]=a[2]}try{KEEP35.add(a[0])}catch(x){}});
+ /* 符文之語原本也給 4 個終極特效，改成別的效果，讓終極特效只來自終極 */
+ const RWX={'不朽':['undead'],'觀星':['n_beat'],'九重':['x35_spl'],'萬象':['o_mark']};
+ RW44.forEach(w=>{if(RWX[w[0]]){w[4]=RWX[w[0]];const d=LGN[w[4][0]];if(d)w[5]=d[2]}});
+ try{LGN.y_fate[2]='鑲嵌的符文數值 ×1.5'}catch(x){}
+ /* 2. 新增 13 件 */
+ const fv=k=>{const v=(EFV[k]||.1)*FS[5]*(1+60/90)*1.5;return+(k==='rg'||k==='mpr'?v.toFixed(1):v.toFixed(3))};
+ N47.forEach(([s,t,nm,y,ks,tp,ln,lore])=>{if(EQ.some(b=>b&&b.n===nm))return;const T0=typeof tp==='number'?EQ[tp]:null;const fx=ks.map(k=>[k,fv(k)]);
+  const b={id:String(EQ.length+1).padStart(3,'0'),n:nm,s,rar:5,lv:60,b:T0?JSON.parse(JSON.stringify(T0.b)):Object.assign({},tp),fx,home:'r',wt:s===0?t:'',ot:s===1?t:'',mods:[y],
+   tags:[...new Set(fx.map(f=>f[0].startsWith('tb_')?'標籤傷害':'傷害'))],src:[],uq:true,th:T0?T0.th:false,z:T0?T0.z:6,ex:false,lore,lt:3,n47:1};
+  EQ.push(b);if(TLN[ln]&&!TLN[ln].my.includes(nm))TLN[ln].my.push(nm)});
+ /* 3. 拿掉固定的更多傷害 +25%／承受傷害 +20%，每件只留自己的獨有特效 */
+ EQ.forEach(b=>{if(!b||b.rar!==5)return;b.fx=b.fx.filter(f=>f[0]!=='more'&&f[0]!=='tk');const y=(b.mods||[]).find(m=>m.startsWith('y_'));if(y)b.mods=[y]});
+ {const b=EQ.find(x=>x&&x.n==='覆界之淚');if(b)b.fx=[['tb_dot',fv('tb_dot')],['critd',fv('critd')]]}
+ try{src23()}catch(x){}
+}catch(x){console.error(x)}})();
+/* 身上的終極（只取第一件） */
+function ult47(){try{for(const u of G.eq){const it=u&&byU(u);if(it&&EQ[it.id].rar===5)return EQ[it.id]}}catch(x){}return null}
+const u47Txt=b=>(U47[b.n]||[]).map(a=>a[3]).join('、');
+/* 4. 只能裝備一件 */
+{const f=canEq;canEq=function(it){const e=f.apply(this,arguments);if(e)return e;try{const b=EQ[it.id];if(b&&b.rar===5&&!G.eq.includes(it.u)){const g=s=>s>=10?10:s;const o=G.eq.find((u,s)=>{const x=u&&byU(u);return x&&EQ[x.id].rar===5&&(b.s>=10||g(s)!==g(b.s))});if(o)return'終極裝備只能裝備一件（先卸下「'+EQ[byU(o).id].n+'」）'}}catch(x){}return''}}
+function one47(g){let n=0;try{let k=0;(g.eq||[]).forEach((u,s)=>{const it=u&&(g.items||[]).find(i=>i.u===u);if(it&&EQ[it.id]&&EQ[it.id].rar===5){if(k){g.eq[s]=null;n++}else k=1}})}catch(x){}return n}
+{const f=equip;equip=function(u){const r=f.apply(this,arguments);try{if(one47(G)){calc();cm();R.cur()}}catch(x){}return r}}
+/* 5. 終極提升：最後結算 */
+{const f=k19Fin;k19Fin=function(S0){f.apply(this,arguments);try{if(!G)return;const b=ult47();if(b&&U47[b.n])U47[b.n].forEach(([k,o,v])=>{if(o==='x')S0[k]=(S0[k]||0)*v;else S0[k]=(S0[k]||0)+v})}catch(x){}}}
+/* 6. 新特效的行為 */
+const BL47=[];
+{const f=k20M;k20M=function(e,el,o){let m=f.apply(this,arguments);try{const L=S.lg||{};if(!e)return m;const tg=(o&&o.tg)||[],dir=o&&!o.dot&&!o.al;
+ if(L.y_rotaxe&&tg.includes('melee')&&e.ps&&e.ps.s>=6)m*=1.5;
+ if(L.y_bulwark&&T<(P.bw47T||0))m*=1.4;
+ if(L.y_omen&&T<(P.om47T||0))m*=P.om47m||1;
+ if(L.y_blades&&T<(P.bl47T||0))m*=1+.03*(P.bl47n||0);
+ if(L.y_colossus&&T<(P.cl47T||0)&&(tg.includes('melee')||tg.includes('area')))m*=1+.05*(P.cl47n||0);
+ if(L.y_null&&(e.boss||e.el))m*=1.5}catch(x){}return m}}
+{const f=k19D;k19D=function(e){let m=f.apply(this,arguments);try{const L=S.lg||{};
+ if(L.y_lich)m*=1-Math.min(.16,.02*AL.length);
+ if(L.y_bulwark&&rnd()<.2){m*=.3;P.bw47T=T+2;ft(P.x,P.y-26,'格擋','#ffd34d',true)}
+ if(L.y_zero47&&P.sh>0)m*=.85;
+ if(L.y_colossus){if(T>=(P.cl47T||0))P.cl47n=0;m*=1-.03*(P.cl47n||0);if(T>=(P.cl47G||0)){P.cl47G=T+.3;P.cl47n=Math.min(10,(P.cl47n||0)+1)}P.cl47T=T+5}
+ if(L.y_null&&e&&(e.boss||e.el))m*=.75}catch(x){}return m}}
+{const f=k20React;k20React=function(e,el,cr,v,o){f.apply(this,arguments);try{const L=S.lg||{};if(!e||!o||o.dot)return;const tg=o.tg||[];
+ if(!o.al){
+  if(L.y_frost47&&tg.includes('melee')){if((e.fz>0||(e.ch&&e.ch.s>0))&&T>=(e.f47T||0)){e.f47T=T+.5;const x=e.x,y=e.y;setTimeout(()=>boom(x,y,80,2,'ice','碎冰',['ice','area']),0)}if(e.hp>0&&rnd()<.3)applyS(e,'chill',1,{})}
+  if(L.y_rotaxe&&tg.includes('melee')&&e.hp>0&&T>=(e.r47T||0)){e.r47T=T+.3;applyS(e,'corr',1,{})}
+  if(L.y_thunder&&tg.includes('proj')&&T>=(P.th47T||0)&&rnd()<.2){P.th47T=T+.2;const x=e.x,y=e.y;if(e.hp>0)applyS(e,'shock',1,{});setTimeout(()=>boom(x,y,90,2.5,'elec','雷鳴',['elec','area']),0)}
+  if(L.y_blades&&T>=(P.bl47G||0)){P.bl47G=T+.1;if(T>=(P.bl47T||0))P.bl47n=0;P.bl47n=Math.min(15,(P.bl47n||0)+1);P.bl47T=T+2}}
+ if(L.y_lich&&tg.includes('minion')&&T>=(P.lc47T||0)&&rnd()<.25){P.lc47T=T+.15;const x=e.x,y=e.y;setTimeout(()=>boom(x,y,70,1.8,'corr','魂火',['corr','minion','area']),0)}}catch(x){}}}
+{const f=killE;killE=function(e){const d=e&&!e.dc&&!e.crys;const r=f.apply(this,arguments);try{if(d&&S.lg&&S.lg.y_omen)P.om47=Math.min(5,(P.om47||0)+1)}catch(x){}return r}}
+{const f=cast;cast=function(n,fc,rp){const r=f.apply(this,arguments);try{if(r!==false&&!rp&&S.lg&&S.lg.y_omen&&(P.om47||0)>0){P.om47m=1+.25*P.om47;P.om47T=T+1.2;ft(P.x,P.y-40,'征兆 ×'+P.om47,'#ffd34d',true);P.om47=0}}catch(x){}return r}}
+{const f=dodge;dodge=function(){const x=P&&P.x,y=P&&P.y,d0=P&&P.dcd;const r=f.apply(this,arguments);try{if(S.lg&&S.lg.y_blink&&P.dcd>0&&P.dcd!==d0){P.dcd*=.7;if(BL47.length<6)BL47.push({x,y,t:T+1})}}catch(x){}return r}}
+{const f=k22Tick;k22Tick=function(dt){f.apply(this,arguments);try{if(!P||!G||P.dead>0)return;const L=S.lg||{};
+ if(L.y_ember){P.em47=(P.em47||0)+dt;if(P.em47>=1){P.em47=0;if(P.hp<S.hp*.5){P.hp=Math.min(S.hp,P.hp+S.hp*.06);boom(P.x,P.y,100,1.2,'fire','熾心',['fire','area'])}}}
+ if(L.y_storm47){P.st47=(P.st47||0)+dt;if(P.st47>=1){P.st47=0;let c=0;EN.forEach(q=>{if(c<8&&q.hp>0&&q.shk>0&&Math.hypot(q.x-P.x,q.y-P.y)<220){c++;hitE(q,1,'elec',Object.assign({},NO19,{tg:['elec']}))}})}}
+ if(L.y_zero47){P.zr47=(P.zr47||0)+dt;if(P.zr47>=8){P.zr47=0;P.sh=Math.min(S.hp*.4,(P.sh||0)+S.hp*.15);ft(P.x,P.y-30,'歸零','#5ee',true)}}
+ for(let i=BL47.length-1;i>=0;i--){const b=BL47[i];if(T>=b.t){BL47.splice(i,1);if(L.y_blink)boom(b.x,b.y,100,4,'phys','殘影',['phys','area'])}}
+}catch(x){}}}
+/* 7. 物品說明與辭典 */
+function ul47(b){const t=u47Txt(b);return(t?['<span style="color:#ffd34d">終極提升：'+t+'</span>']:[]).concat(['<span class="mu">終極裝備只能裝備一件</span>'])}
+{const f=gl21;gl21=function(L){let o=f.apply(this,arguments);try{o=o.map(r=>{if(r[1]!=='終極獨有詞條')return r;return[r[0],r[1],'• 終極裝備一次只能裝備一件；沒有代價\n• 每件有自己的獨有特效與終極提升，其他裝備、符文之語、紋身都拿不到\n'+EQ.filter(b=>b&&b.rar===5).map(b=>{const y=(b.mods||[]).find(m=>m.startsWith('y_')),d=LGN[y]||['','',''];const l=TLN.findIndex(t=>t.my.includes(b.n));return'• '+b.n+'（'+(l>=0?TLN[l].n:'—')+'）「'+d[1]+'」：'+d[2]+'｜提升：'+u47Txt(b)}).join('\n')]})}catch(x){}return o}}
+try{GL=null}catch(x){}
+/* 8. 舊存檔：終極的詞條換成新的；身上多件終極只留第一件 */
+{const f=mig;mig=function(g){const r=f.apply(this,arguments);try{if(r&&r.items){(r.items||[]).forEach(it=>{const b=EQ[it.id];if(b&&b.rar===5)it.mods=b.mods.slice()});const n=one47(r);if(!r.v47u){r.v47u=1;if(n||(r.items||[]).some(it=>EQ[it.id]&&EQ[it.id].rar===5))r.v47un=n?2:1}}}catch(x){console.error(x)}return r}}
+{const f=newGame;newGame=function(){const r=f.apply(this,arguments);try{if(G){G.v47u=1;delete G.v47un}}catch(x){}return r}}
+{let n=0;const iv=setInterval(()=>{try{if(++n>90){clearInterval(iv);return}if(!G||!G.v47un||G.v45n||G.v46n||G.v47n||document.querySelector('#md .mod'))return;const two=G.v47un===2;delete G.v47un;clearInterval(iv);
+ modal(`<h3 style="margin:0">v47：終極裝備重做</h3><ul style="padding-left:18px;margin:6px 0">
+ <li>終極裝備一次只能裝備一件，拿掉原本的代價（承受傷害 +20%、更多傷害 +25%、每件生命 +15%）。</li>
+ <li>每件終極只留自己的獨有特效，另外加上一組只有它有的強力終極提升；平衡靠只能裝一件，選哪件就決定你的流派。</li>
+ <li>新增 13 件終極，共 33 件，分布在 5 條平行世界。</li>${two?'<li><b>你原本身上有多件終極</b>，只留下第一件，其他放回背包。</li>':''}</ul><button data-a="cm">知道了</button>`)}catch(x){}},2100)}
+
 /* ---- v45 收尾：名稱、舊存檔退點、辭典、更新紀錄 ---- */
-VER='v46';try{VERD='2026-12-17'}catch(x){}
+VER='v47';try{VERD='2026-12-17'}catch(x){}
 /* 專精併入天賦的關鍵能力：頁面名稱改回「天賦」 */
 try{Object.keys(SUBT).forEach(v=>SUBT[v].forEach(e=>{if(e[0]==='t')e[1]='天賦'}))}catch(x){}
 try{if(UL21.t)UL21.t[1]='天賦'}catch(x){}
@@ -5413,7 +5574,7 @@ try{const t=document.querySelector('nav button[data-v="t"]');if(t)t.textContent=
 const GLDEL45=['天賦樹','專精節點','操作與規劃'];
 const GLADD45=[
  ['天賦','天賦分類','• 天賦點投進分類，每類最多 30 點，要照順序一點一點投\n• 基礎能力：力量、敏捷、智慧，一開始就能投\n• 基礎能力投滿 10 點後開放底下的分類：力量→物理、火焰、護甲；敏捷→閃電、腐蝕、閃避；智慧→冰冷、護盾、召喚\n• 每點給該類的小幅數值，例如火焰每點 +火焰傷害與火焰穿透\n• 30 級以前重置免費，之後花 200×等級 金幣'],
- ['天賦','強力效果與關鍵能力','• 每類第 5、15、25 點是強力效果：兩項較大的數值加上 1 個獨特效果\n• 第 10、20、30 點是關鍵能力：改變玩法的機制或質變（例如焚爆、碎骨、不動如山、迴響施法），這一點不給小幅數值\n• 原本的專精機制都在關鍵能力裡，不再有專精點；兌換的永久專精點改成每點 +2 天賦點\n• 點分類卡上的里程碑可以看效果與還差幾點']];
+ ['天賦','強力效果與關鍵能力','• 每類第 5、15、25 點是強力效果：兩項較大的數值加上 1 個獨特效果\n• 第 10、20、30 點是關鍵能力（第 30 點三選一，之後可以花金幣換選）：改變玩法的機制或質變（例如焚爆、碎骨、不動如山、迴響施法），這一點不給小幅數值\n• 原本的專精機制都在關鍵能力裡，不再有專精點；兌換的永久專精點改成每點 +2 天賦點\n• 點分類卡上的里程碑可以看效果與還差幾點']];
 {const f=buildGL;buildGL=function(){let L=f.apply(this,arguments);try{L=L.filter(e=>!GLDEL45.includes(e[1]));GLADD45.forEach(e=>L.push(e.slice()))}catch(x){console.error(x)}return L}}
 try{GL=null}catch(x){}
 try{CHL.unshift(['v45',VERD,'天賦改成分類投點',['天賦點投進 11 個分類：力量、敏捷、智慧，以及各自開放的物理、火焰、護甲、閃電、腐蝕、閃避、冰冷、護盾','基礎能力投滿 10 點才開放底下的分類；每類最多 30 點','第 5、15、25 點強力效果，第 10、20、30 點關鍵能力','專精點取消，40 個專精機制挑出 20 個，加上 13 個質變，放進關鍵能力','永久專精點改成每點 +2 天賦點','舊存檔天賦點全部返還']])}catch(x){}
@@ -5427,6 +5588,16 @@ try{CHL.unshift(['v45',VERD,'天賦改成分類投點',['天賦點投進 11 個�
  <li>智慧第 15 點改成「靈泉」，第 20 點改成「魔力爆發」（原本的御靈師與亡者增援移到召喚）。</li>
  <li>你在智慧投了 15 點以上，<b>下一次重置天賦免費</b>。</li></ul><button data-a="cm">知道了</button><button data-a="go" data-p='["t"]'>去點天賦</button>`)}catch(x){}},1700)}
 try{CHL.unshift(['v46',VERD,'智慧新增召喚系',['智慧投滿 10 點後開放召喚系，天賦分類共 12 個','召喚每點 +召喚物技能傷害與召喚物攻速；強力效果御靈師、亡軍、魂縛；關鍵能力亡者增援、共享之力、亡者統帥','共享之力與魔力爆發加回關鍵能力','智慧第 15 點改成靈泉、第 20 點改成魔力爆發','智慧投了 15 點以上的存檔，下一次重置天賦免費']])}catch(x){}
+
+/* ---- v47：第 30 點三選一 ---- */
+{const f=mig;mig=function(g){const r=f.apply(this,arguments);try{if(r&&!r.v47){r.v47=1;let n=0;if(r.tal)CAT45.forEach(C=>{const h=TBY[CH45[C.id][29]],o=h.o47[0];if(r.tal[o.id]&&!r.tal[h.id]){r.tal[h.id]=1}if(r.tal[h.id])n++});fix47(r);if(n)r.v47n=1}else fix47(r)}catch(x){console.error(x)}return r}}
+{const f=newGame;newGame=function(){const r=f.apply(this,arguments);try{if(G){G.v47=1;delete G.v47n}}catch(x){}return r}}
+{let n=0;const iv=setInterval(()=>{try{if(++n>90){clearInterval(iv);return}if(!G||!G.v47n||G.v45n||G.v46n||document.querySelector('#md .mod'))return;delete G.v47n;clearInterval(iv);
+ modal(`<h3 style="margin:0">v47：第 30 點關鍵能力三選一</h3><ul style="padding-left:18px;margin:6px 0">
+ <li>每一類第 30 點的關鍵能力改成三選一，每個選項是不同的特殊效果。</li>
+ <li>你已經點滿的分類，保留原本的效果（第 1 個選項）。</li>
+ <li>點分類卡上的第 30 點可以換選：30 級以前免費，之後花 100×等級 金幣。</li></ul><button data-a="cm">知道了</button><button data-a="go" data-p='["t"]'>去看天賦</button>`)}catch(x){}},1900)}
+try{CHL.unshift(['v47',VERD,'第 30 點三選一、終極裝備重做',['終極裝備一次只能裝備一件，拿掉承受傷害 +20%、更多傷害 +25% 與每件生命 +15%','每件終極只留自己的獨有特效，另加一組只有它有的強力終極提升（例如不朽星甲：最大生命與護甲 ×1.5）；平衡靠只能裝一件','新增 13 件終極（共 33 件）：霜誓長劍、腐王之斧、雷鳴之弓、亡骸王杖、誓約壁壘、征兆之冠、熾心胸甲、雷擎肩甲、千刃之握、歸零之帶、巨像之脛、殘影之靴、零界指環','符文之語「不朽、觀星、九重、萬象」改成其他效果，終極特效只從終極拿到','覆界之淚的兩條失效數值換成持續傷害與暴擊傷害','每類第 30 點的關鍵能力改成三選一，共 36 個選項','新加的選項包含 v45 拿掉的貼身肉搏、斬殺、必然之擊、暴擊連鎖、生生不息，以及燎原、疫潮、不死軍團等質變','換選：30 級以前免費，之後花 100×等級 金幣','已點滿 30 的存檔保留原本效果']])}catch(x){}
 
 
 /* ===== 啟動 ===== */
