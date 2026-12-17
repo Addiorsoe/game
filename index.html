@@ -5284,7 +5284,7 @@ const GLADD44=[
 try{GL=null}catch(x){}
 try{CHL.unshift(['v44',VERD,'元素、詞綴、符文、天賦大改版',['傷害屬性只留物理、火焰、冰冷、閃電、腐蝕','裝備詞綴分前綴（偏攻擊）與後綴（偏防禦與特殊），最多 3 條；武器與飾品 2 前 1 後，防具 2 後 1 前；詞綴種類 62→46','星核改成 1～21 號符文，照順序鑲入組成 22 種符文之語，圖鑑可查；一鍵合成；最多 4 孔','裝備圖示標出夢蝕值並依夢蝕畫特效；地區掉落夢蝕 ±20%','拾取過濾器改成規則清單：保留、標示或分解','天賦樹重做：20 個主題各 1～3 群散在不同方向，交錯走廊；專精改成樹上的 40 個專精節點；星圖介面可拖曳縮放、搜尋、規劃','取消天賦與專精的自動配點；舊存檔天賦與專精點全部返還']])}catch(x){}
 
-/* ---- v45 天賦改成分類投點：力量、敏捷、智慧各投 10 點開放對應的屬性與防禦；每類最多 30 點；第 5、15、25 點強力效果，第 10、20、30 點關鍵能力 ---- */
+/* ---- v45/v46 天賦改成分類投點（v46：智慧下新增召喚系）：力量、敏捷、智慧各投 10 點開放對應的屬性與防禦；每類最多 30 點；第 5、15、25 點強力效果，第 10、20、30 點關鍵能力 ---- */
 const KO45={};KSD.forEach(a=>a.forEach(q=>{if(Array.isArray(q))KO45[q[0]]=q}));K17.forEach(g=>(g||[]).forEach(q=>{q=typeof q==='string'?KO45[q]:q;if(Array.isArray(q))KO45[q[0]]=q}));
 /* 找天賦群的強力選項（名稱唯一，只取現行的天賦群） */
 const OPT45={};{const act=new Set(PL44.map(p=>p[0]));CLU.forEach((C,c)=>{if(!act.has(c))return;C[3].forEach((Q,j)=>{if(!OPT45[Q[0]])OPT45[Q[0]]={c,j,q:Q}})})}
@@ -5298,9 +5298,10 @@ const CAT45=[
  {id:'elec',n:'閃電',par:'agi',c:'#f2d14b',ic:'⚡',pp:[['tb_elec',.05],['pr_elec',.006]],st:['雷霆心','雷馭','雷霆疾行'],ky:['S12','q_thor','S13']},
  {id:'corr',n:'腐蝕',par:'agi',c:'#8ccf3e',ic:'☣️',pp:[['tb_corr',.05],['pr_corr',.006]],st:['腐蝕心','纏身','蝕甲'],ky:['S2','q_bone','S3']},
  {id:'evr',n:'閃避',par:'agi',c:'#7fd6c9',ic:'💨',pp:[['evr',12],['mv',.004]],st:['輕身','殘影','見切'],ky:['S24','q_perf','S25']},
- {id:'int',n:'智慧',par:null,c:'#5a9de8',ic:'📘',pp:[['int',6],['mpr',.3]],st:['奧流','御靈師','天鳴'],ky:['S35','S0','S26']},
+ {id:'int',n:'智慧',par:null,c:'#5a9de8',ic:'📘',pp:[['int',6],['mpr',.3]],st:['奧流','靈泉','天鳴'],ky:['S35','S27','S26']},
  {id:'ice',n:'冰冷',par:'int',c:'#7fc8ff',ic:'❄️',pp:[['tb_ice',.05],['pr_ice',.006]],st:['寒霜心','霜甲','寒霜疾行'],ky:['S10','q_zero','S11']},
- {id:'sh',n:'護盾',par:'int',c:'#c79cff',ic:'🔰',pp:[['tb_shield',.05],['tb_heal',.025]],st:['堅守','聖盾','慈癒'],ky:['S32','q_bulw','q_aegis']}];
+ {id:'sh',n:'護盾',par:'int',c:'#c79cff',ic:'🔰',pp:[['tb_shield',.05],['tb_heal',.025]],st:['堅守','聖盾','慈癒'],ky:['S32','q_bulw','q_aegis']},
+ {id:'min',n:'召喚',par:'int',c:'#a78bfa',ic:'💀',pp:[['tb_minion',.05],['mas',.006]],st:['御靈師','亡軍','魂縛'],ky:['S0','S1','k4a']}];
 const CBY45={};CAT45.forEach(c=>CBY45[c.id]=c);
 const SMUL45=[2,2.5,3];
 const CH45={};
@@ -5342,8 +5343,8 @@ bSync32=function(){if(!G)return;G.bd32='t44';G.bp32=TN.filter(n=>n.sj!==undefine
  G.bp32.forEach(x=>{const j=+x.slice(1),f=bfx32('t44',j);if(f.sp)ad(f.sp);const k=spKey44(j);if(k&&SPA44[k])ad(SPA44[k])});G.specs=sp.map(([id,ab])=>({id,ab}))};
 const keyOn45=()=>TN.filter(n=>n.key&&G.tal[n.id]);
 specTxt=function(){const l=keyOn45().map(n=>n.name);return l.join('、')||'尚未取得關鍵能力'};
-talReset=function(ok){const c=G.lv<=30?0:200*G.lv;if(!ok){modal(`<p>把天賦點全部重置？點數全部返還。${c?'花費 '+fmtN(c)+' 金（持有 '+fmtN(G.gold)+'）。':'30 級以前免費。'}</p><button data-a="talReset" data-p='[1]'>重置</button><button data-a="cm">取消</button>`);return}
- if(G.gold<c){tip('金幣不足（需要 '+fmtN(c)+'）');return}G.gold-=c;G.tal={};G.bp32=[];G.tend={};bSync32();calc();cm();tRe44();ban('天賦已重置','#e7bd4b')};
+talReset=function(ok){const c=(G.lv<=30||G.fr46)?0:200*G.lv;if(!ok){modal(`<p>把天賦點全部重置？點數全部返還。${c?'花費 '+fmtN(c)+' 金（持有 '+fmtN(G.gold)+'）。':'30 級以前免費。'}</p><button data-a="talReset" data-p='[1]'>重置</button><button data-a="cm">取消</button>`);return}
+ if(G.gold<c){tip('金幣不足（需要 '+fmtN(c)+'）');return}G.gold-=c;delete G.fr46;G.tal={};G.bp32=[];G.tend={};bSync32();calc();cm();tRe44();ban('天賦已重置','#e7bd4b')};
 /* ---- 介面 ---- */
 function cMs45(C,r){const n=TBY[CH45[C.id][r-1]];return n}
 function cInfo45(c,r){const C=CBY45[c],n=cMs45(C,r);if(!n)return;const have=!!G.tal[n.id],cur=cRank45(c);
@@ -5353,7 +5354,7 @@ function cInfo45(c,r){const C=CBY45[c],n=cMs45(C,r);if(!n)return;const have=!!G.
  <div style="margin-top:8px">${!have&&cOpen45(c)&&r-cur<=tpts()?`<button data-a="cAdd45" data-p='["${c}",${r-cur}]' class="pri44">投 ${r-cur} 點取得</button>`:''}</div>`)}
 function tHelp45(){modal(`<h3 style="margin:0">天賦說明</h3>
  <p>天賦點投進分類。<b>力量、敏捷、智慧</b>是基礎能力，一開始就能投。基礎能力投滿 10 點後，開放它底下的屬性與防禦：</p>
- <ul style="padding-left:18px;margin:4px 0"><li>力量 → 物理、火焰、護甲</li><li>敏捷 → 閃電、腐蝕、閃避</li><li>智慧 → 冰冷、護盾</li></ul>
+ <ul style="padding-left:18px;margin:4px 0"><li>力量 → 物理、火焰、護甲</li><li>敏捷 → 閃電、腐蝕、閃避</li><li>智慧 → 冰冷、護盾、召喚</li></ul>
  <p>每一類最多 30 點。每點給小幅數值；第 5、15、25 點另外給<b>強力效果</b>；第 10、20、30 點改給<b>關鍵能力</b>（原本的專精機制與質變都在這裡，不再有專精點）。</p>
  <p>點分類上的里程碑可以看效果。30 級以前重置免費，之後花 200×等級 金幣。</p>`)}
 tHelp44=tHelp45;
@@ -5381,7 +5382,7 @@ R.t=function(){const el=$('#v-t');if(!el)return;try{bSync32()}catch(x){}const tl
  </style>
  <div class="card hd45"><b style="font-size:16px">天賦</b><div class="pts43"><span>天賦點<b class="${tl>0?'up':''}">剩 ${tl}</b><small class="mu">共 ${TOTP()}</small></span><span>關鍵能力<b>${ko.length}</b><small class="mu">個生效中</small></span></div>
  ${ko.length?`<div class="mu" style="margin-top:4px">${ko.map(n=>'◆ '+n.name).join('　')}</div>`:''}
- <div style="margin-top:4px"><button data-a="talReset">重置${G.lv<=30?'（免費）':''}</button><button data-a="tHelp45">？ 說明</button></div></div>
+ <div style="margin-top:4px"><button data-a="talReset">重置${(G.lv<=30||G.fr46)?'（免費）':''}</button><button data-a="tHelp45">？ 說明</button></div></div>
  ${CAT45.filter(C=>!C.par).map(B=>`<div class="card"><h4>${B.ic} ${B.n}系</h4><div class="gp45">${cCard45(B)}<div class="kids45" style="--gc:${B.c}">${CAT45.filter(C=>C.par===B.id).map(cCard45).join('')}</div></div></div>`).join('')}`+sum43();
  try{col43(el,'t')}catch(x){}};
 R.e=function(){return R.t()};
@@ -5390,7 +5391,7 @@ k17Gl=function(){return'• 質變現在是分類第 10、20、30 點的關鍵�
 {const f=bcApply;bcApply=function(){const r=f.apply(this,arguments);try{bSync32();calc();tRe44()}catch(x){}return r}}
 
 /* ---- v45 收尾：名稱、舊存檔退點、辭典、更新紀錄 ---- */
-VER='v45';try{VERD='2026-12-17'}catch(x){}
+VER='v46';try{VERD='2026-12-17'}catch(x){}
 /* 專精併入天賦的關鍵能力：頁面名稱改回「天賦」 */
 try{Object.keys(SUBT).forEach(v=>SUBT[v].forEach(e=>{if(e[0]==='t')e[1]='天賦'}))}catch(x){}
 try{if(UL21.t)UL21.t[1]='天賦'}catch(x){}
@@ -5404,18 +5405,28 @@ try{const t=document.querySelector('nav button[data-v="t"]');if(t)t.textContent=
 {const f=newGame;newGame=function(){const r=f.apply(this,arguments);try{if(G){G.v45=1;delete G.v45n}}catch(x){}return r}}
 {let n=0;const iv=setInterval(()=>{try{if(++n>60){clearInterval(iv);return}if(!G||!G.v45n||document.querySelector('#md .mod'))return;const had=G.v45n===1;delete G.v45n;clearInterval(iv);if(!had)return;
  modal(`<h3 style="margin:0">v45：天賦改成分類投點</h3><ul style="padding-left:18px;margin:6px 0">
- <li>天賦點投進分類：力量、敏捷、智慧投滿 10 點，開放底下的屬性與防禦（力量→物理、火焰、護甲；敏捷→閃電、腐蝕、閃避；智慧→冰冷、護盾）。</li>
+ <li>天賦點投進分類：力量、敏捷、智慧投滿 10 點，開放底下的屬性與防禦（力量→物理、火焰、護甲；敏捷→閃電、腐蝕、閃避；智慧→冰冷、護盾、召喚）。</li>
  <li>每類最多 30 點；第 5、15、25 點強力效果，第 10、20、30 點關鍵能力。</li>
  <li>專精點取消，原本的專精機制都變成關鍵能力；兌換過的永久專精點，每點改成 +2 天賦點。</li>
  <li><b>你的天賦點已全部返還</b>，請到「角色 → 天賦」重新分配。</li></ul><button data-a="cm">知道了</button><button data-a="go" data-p='["t"]'>去點天賦</button>`)}catch(x){}},1500)}
 /* 辭典 */
 const GLDEL45=['天賦樹','專精節點','操作與規劃'];
 const GLADD45=[
- ['天賦','天賦分類','• 天賦點投進分類，每類最多 30 點，要照順序一點一點投\n• 基礎能力：力量、敏捷、智慧，一開始就能投\n• 基礎能力投滿 10 點後開放底下的分類：力量→物理、火焰、護甲；敏捷→閃電、腐蝕、閃避；智慧→冰冷、護盾\n• 每點給該類的小幅數值，例如火焰每點 +火焰傷害與火焰穿透\n• 30 級以前重置免費，之後花 200×等級 金幣'],
+ ['天賦','天賦分類','• 天賦點投進分類，每類最多 30 點，要照順序一點一點投\n• 基礎能力：力量、敏捷、智慧，一開始就能投\n• 基礎能力投滿 10 點後開放底下的分類：力量→物理、火焰、護甲；敏捷→閃電、腐蝕、閃避；智慧→冰冷、護盾、召喚\n• 每點給該類的小幅數值，例如火焰每點 +火焰傷害與火焰穿透\n• 30 級以前重置免費，之後花 200×等級 金幣'],
  ['天賦','強力效果與關鍵能力','• 每類第 5、15、25 點是強力效果：兩項較大的數值加上 1 個獨特效果\n• 第 10、20、30 點是關鍵能力：改變玩法的機制或質變（例如焚爆、碎骨、不動如山、迴響施法），這一點不給小幅數值\n• 原本的專精機制都在關鍵能力裡，不再有專精點；兌換的永久專精點改成每點 +2 天賦點\n• 點分類卡上的里程碑可以看效果與還差幾點']];
 {const f=buildGL;buildGL=function(){let L=f.apply(this,arguments);try{L=L.filter(e=>!GLDEL45.includes(e[1]));GLADD45.forEach(e=>L.push(e.slice()))}catch(x){console.error(x)}return L}}
 try{GL=null}catch(x){}
 try{CHL.unshift(['v45',VERD,'天賦改成分類投點',['天賦點投進 11 個分類：力量、敏捷、智慧，以及各自開放的物理、火焰、護甲、閃電、腐蝕、閃避、冰冷、護盾','基礎能力投滿 10 點才開放底下的分類；每類最多 30 點','第 5、15、25 點強力效果，第 10、20、30 點關鍵能力','專精點取消，40 個專精機制挑出 20 個，加上 13 個質變，放進關鍵能力','永久專精點改成每點 +2 天賦點','舊存檔天賦點全部返還']])}catch(x){}
+/* ---- v46：智慧下新增召喚系 ---- */
+{const f=mig;mig=function(g){const r=f.apply(this,arguments);try{if(r&&!r.v46){r.v46=1;const n=Object.keys(r.tal||{}).filter(k=>r.tal[k]&&/^c45_int_/.test(k)).length;if(n>=15){r.fr46=1;r.v46n=1}}}catch(x){console.error(x)}return r}}
+{const f=newGame;newGame=function(){const r=f.apply(this,arguments);try{if(G){G.v46=1;delete G.v46n;delete G.fr46}}catch(x){}return r}}
+{let n=0;const iv=setInterval(()=>{try{if(++n>90){clearInterval(iv);return}if(!G||!G.v46n||G.v45n||document.querySelector('#md .mod'))return;delete G.v46n;clearInterval(iv);
+ modal(`<h3 style="margin:0">v46：智慧新增召喚系</h3><ul style="padding-left:18px;margin:6px 0">
+ <li>智慧投滿 10 點後，除了冰冷、護盾，也開放<b>召喚</b>：每點 +召喚物技能傷害與召喚物攻速。</li>
+ <li>召喚的強力效果：御靈師、亡軍、魂縛；關鍵能力：亡者增援、共享之力、亡者統帥。</li>
+ <li>智慧第 15 點改成「靈泉」，第 20 點改成「魔力爆發」（原本的御靈師與亡者增援移到召喚）。</li>
+ <li>你在智慧投了 15 點以上，<b>下一次重置天賦免費</b>。</li></ul><button data-a="cm">知道了</button><button data-a="go" data-p='["t"]'>去點天賦</button>`)}catch(x){}},1700)}
+try{CHL.unshift(['v46',VERD,'智慧新增召喚系',['智慧投滿 10 點後開放召喚系，天賦分類共 12 個','召喚每點 +召喚物技能傷害與召喚物攻速；強力效果御靈師、亡軍、魂縛；關鍵能力亡者增援、共享之力、亡者統帥','共享之力與魔力爆發加回關鍵能力','智慧第 15 點改成靈泉、第 20 點改成魔力爆發','智慧投了 15 點以上的存檔，下一次重置天賦免費']])}catch(x){}
 
 
 /* ===== 啟動 ===== */
