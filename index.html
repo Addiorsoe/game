@@ -799,7 +799,7 @@ else if(m[0]==='r')tel({k:'r',x:e.x,y:e.y,r:150,ri:62,tot,dmg:dm*1.4,src:m[1],co
 else{for(let i=0;i<3;i++)if(EN.length<35){const a2=ri(0,6);EN.push(mkE(m[2],false,e.x+Math.cos(a2)*50,e.y+Math.sin(a2)*50))}e.busy=.6}}}
 function resTel(t){if(t.pl){k19Tel(t);EN.forEach(e=>{if(e.hp>0&&inTel(t,e.x,e.y,e.r))hitE(e,t.dm,t.el,Object.assign({sk:t.src,ov:t.ov},t.o))});const c=ELC[t.el]||'#ff7a2a';ring(t.x,t.y,t.r,c,.45);ring(t.x,t.y,t.r*.6,'#fff',.3);fxe(t.x,t.y,t.el,18);SHK=.15}
 else{if(P.dead<=0&&inTel(t,P.x,P.y,P.r))hurtP(t.dmg*(1-((S.rs&&S.rs[t.el])||0)),t.src);if(t.fx==='sl'&&inTel(t,P.x,P.y,P.r))P.slow=S.ks.q_mount?0:3;if(t.fx==='bn'&&inTel(t,P.x,P.y,P.r))P.bn=3;if(t.fx==='hl'&&t.own)t.own.hp=Math.min(t.own.mh,t.own.hp+t.own.mh*.03);fxe(t.x,t.y,t.el||'phys',12);ring(t.x,t.y,t.r||60,ELC[t.el]||'#ffb347',.35);SHK=.2}if(t.fn)t.fn()}
-function summon(n,dur,mm){n+=(S.lg.lord?2:0)+(S.lg.n_bone?2:0)+(S.ks.k4a?3:0)+S.mcnt;if(hs(S.sp,'sum',0))n+=2;for(let i=0;i<n&&AL.length<S.mcap;i++)AL.push({x:P.x+ri(-20,20),y:P.y+ri(-20,20),t:dur*(1+S.mdur)*(S.ks.q_corpse?.7:1),d0:dur*(1+S.mdur),at:0,hp:1,mm})}
+function summon(n,dur,mm){n+=(S.lg.lord?2:0)+(S.lg.n_bone?2:0)+S.mcnt;if(hs(S.sp,'sum',0))n+=2;for(let i=0;i<n&&AL.length<S.mcap;i++)AL.push({x:P.x+ri(-20,20),y:P.y+ri(-20,20),t:dur*(1+S.mdur)*(S.ks.q_corpse?.7:1),d0:dur*(1+S.mdur),at:0,hp:1,mm})}
 function cast(n,fc,rp){const d=SK[n];if(!d||d.t==='aura'||!wk(n))return false;const o=sm(n),p=P,t=d.t,tg=TG1,L=S.lg,sp=o.el&&o.el!=='phys'&&['proj','nova','chain','ground'].includes(t),dist=tg?Math.hypot(tg.x-p.x,tg.y-p.y):0;
 if(['proj','melee','chain','ground','dash'].includes(t)&&!tg)return false;
 if(t==='proj'&&dist>290||t==='melee'&&dist>(SKU[n]==='fthrust'?118:58)||t==='chain'&&dist>230||t==='ground'&&dist>330||t==='dash'&&dist>(o.back?160:260))return false;
@@ -879,7 +879,7 @@ PR=PR.filter(p=>p.l>0&&p.x>-20&&p.x<W+20&&p.y>-20&&p.y<H+20);
 for(const p of EP){(p.tr=p.tr||[]).push([p.x,p.y]);if(p.tr.length>7)p.tr.shift();p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt;if(Math.hypot(P.x-p.x,P.y-p.y)<P.r+4){hurtP(p.dmg,p.src,p.e);p.l=0}}EP=EP.filter(p=>p.l>0);
 for(const t of TL){t.l+=dt;if(t.l>=t.tot){t.done=1;resTel(t)}}TL=TL.filter(t=>!t.done);
 for(const h of HZ){h.t-=dt;h.tk-=dt;if(h.tk<=0){h.tk=.5;if(Math.hypot(P.x-h.x,P.y-h.y)<h.r)hurtP(h.dmg*(1-((S.rs&&S.rs.corr)||0)),h.n+'毒沼')}}HZ=HZ.filter(h=>h.t>0);
-for(const a of AL){a.t-=dt;a.at-=dt;let b=null,bd=1e9;EN.forEach(e=>{const dd=Math.hypot(e.x-a.x,e.y-a.y);if(e.hp>0&&dd<bd){bd=dd;b=e}});if(b){if(bd>20){a.x+=(b.x-a.x)/bd*95*dt;a.y+=(b.y-a.y)/bd*95*dt}else if(a.at<=0){a.at=1.2/S.mnas;hitE(b,(a.mm||.6)*S.mnm*(S.lg.lord?1.5:1)*(S.ks.k4a?1.288:1),'phys',{al:1,tg:['minion']})}}}AL.forEach(a=>{if(a.t<=0){if(S.ks.q_corpse)boom(a.x,a.y,70,1.5,'dark','屍爆');if(S.ks.q_legion&&a.d0&&rnd()<.6)a.t=a.d0}});if(hs(S.sp,'sum',1))AL.forEach(a=>{if(a.t<=0)boom(a.x,a.y,80,1.5,'dark','殉爆')});v12Tick(dt);AL=AL.filter(a=>a.t>0);P.t2=(P.t2||0)+dt;if(P.t2>=1){P.t2=0;const au=S.au;if(au&&(au.tk>0||au.sl))EN.forEach(e=>{if(e.hp>0&&Math.hypot(e.x-P.x,e.y-P.y)<au.r*(1+S.area)){if(au.tk>0)hitE(e,au.tk,au.el,{al:1,dot:1});if(au.sl)e.sl=Math.max(e.sl,au.sl+.5)}})}RQ.forEach(r=>r.t-=dt);RQ.filter(r=>r.t<=0).forEach(r=>cast(r.n,false,true));RQ=RQ.filter(r=>r.t>0);if(S.au&&G.set.fx<1&&rnd()<.3)fxe(P.x+Math.cos(T*3)*S.au.r*.6,P.y+Math.sin(T*3)*S.au.r*.6,S.au.el,1);FXR.forEach(f=>f.l-=dt);FXR=FXR.filter(f=>f.l>0);SHK=Math.max(0,SHK-dt);
+for(const a of AL){a.t-=dt;a.at-=dt;let b=null,bd=1e9;EN.forEach(e=>{const dd=Math.hypot(e.x-a.x,e.y-a.y);if(e.hp>0&&dd<bd){bd=dd;b=e}});if(b){if(bd>20){a.x+=(b.x-a.x)/bd*95*dt;a.y+=(b.y-a.y)/bd*95*dt}else if(a.at<=0){a.at=1.2/S.mnas;hitE(b,(a.mm||.6)*S.mnm*(S.lg.lord?1.5:1)*(S.ks.k4a?2.5:1),'phys',{al:1,tg:['minion']})}}}AL.forEach(a=>{if(a.t<=0){if(S.ks.q_corpse)boom(a.x,a.y,70,1.5,'dark','屍爆');if(S.ks.q_legion&&a.d0&&rnd()<.6)a.t=a.d0}});if(hs(S.sp,'sum',1))AL.forEach(a=>{if(a.t<=0)boom(a.x,a.y,80,1.5,'dark','殉爆')});v12Tick(dt);AL=AL.filter(a=>a.t>0);P.t2=(P.t2||0)+dt;if(P.t2>=1){P.t2=0;const au=S.au;if(au&&(au.tk>0||au.sl))EN.forEach(e=>{if(e.hp>0&&Math.hypot(e.x-P.x,e.y-P.y)<au.r*(1+S.area)){if(au.tk>0)hitE(e,au.tk,au.el,{al:1,dot:1});if(au.sl)e.sl=Math.max(e.sl,au.sl+.5)}})}RQ.forEach(r=>r.t-=dt);RQ.filter(r=>r.t<=0).forEach(r=>cast(r.n,false,true));RQ=RQ.filter(r=>r.t>0);if(S.au&&G.set.fx<1&&rnd()<.3)fxe(P.x+Math.cos(T*3)*S.au.r*.6,P.y+Math.sin(T*3)*S.au.r*.6,S.au.el,1);FXR.forEach(f=>f.l-=dt);FXR=FXR.filter(f=>f.l>0);SHK=Math.max(0,SHK-dt);
 for(const f of FT){f.l-=dt;f.y-=22*dt}FT=FT.filter(f=>f.l>0);for(const q of PT){q.vy+=(q.g||0)*dt;if(q.ty==='d'){const c=Math.cos(.05),sn=Math.sin(.05),vx=q.vx*c-q.vy*sn;q.vy=q.vx*sn+q.vy*c;q.vx=vx}q.x+=q.vx*dt;q.y+=q.vy*dt;q.l-=dt}PT=PT.filter(q=>q.l>0);
 DD.forEach(d=>d.t-=dt);DD=DD.filter(d=>d.t>0);if(ZS.n%5===0&&ZS.n>0&&G.zone===7&&G.rift.d%5===0&&!ZS.boss&&ZS.kills>3)ZS.n++}
 /* ===== 繪製 ===== */
@@ -1804,7 +1804,7 @@ function k17S(S,g){const ks=S.ks;if(ks.q_moon)S.critd-=.2;if(ks.q_sure){const ra
 S.em5={};if(ks.q_melt)S.sx.cpp=(S.sx.cpp||0)+.05}
 /* 計算階段：其他靜態數值（最後套用） */
 function k17F(S){const ks=S.ks;
-if(ks.q_legion)S.mnm*=.85;if(ks.q_soul)S.mcap=Math.max(1,S.mcap-1);
+if(ks.q_legion)S.mnm*=.85;if(ks.q_soul)S.mcap=Math.max(1,S.mcap-1);if(ks.k4a)S.mcap=Math.max(1,Math.floor(S.mcap/2));
 if(ks.q_surge)S.hp*=.95;if(ks.q_shade||ks.q_phant)S.hp*=.95;if(ks.q_tstep)S.hp*=.92;
 if(ks.q_devour)S.rg*=.5;if(ks.q_thirst)S.rg*=.75;if(ks.q_life){S.rg*=2;S.ls=0}
 if(ks.q_bsac){S.more*=1+.2*ks.q_bsac;S.mpr=0}if(ks.q_stun)S.more*=.95;if(ks.q_eov)S.more*=.9;if(ks.q_thorn)S.more*=.95;
@@ -3987,7 +3987,7 @@ try{SK['召喚骷髏'].cnt=3;SK['召喚骷髏'].m=.35;SK['召喚骷髏'].lv=8;SK
  SK31.st=SK31.st.filter(n=>n!=='召喚骷髏');['召喚骷髏','骨巨人','亡靈法師','射手分身'].forEach(n=>{if(!SK31.any.includes(n))SK31.any.push(n);delete SW[n];LV31[n]=SK[n].lv});KEEP31.push('骨巨人','亡靈法師','射手分身')}catch(x){console.error(x)}
 const KN32={golem:'強力',mage:'法術',clone:'遠程'};
 const cap32=k=>k==='golem'?Math.max(1,Math.floor(S.mcap/6)):k==='mage'?Math.max(2,Math.floor(S.mcap/4)):1+((S.b32&&S.b32.mir)?1:0);
-const mmul32=()=>S.mnm*(S.lg.lord?1.5:1)*(S.ks.k4a?1.288:1);
+const mmul32=()=>S.mnm*(S.lg.lord?1.5:1)*(S.ks.k4a?2.5:1);
 const cast32s=cast;cast=function(n,fc,rp){const d=SK[n];if(!d||!d.k32)return cast32s.apply(this,arguments);const k=d.k32,sv=AL,cp=S.mcap,mine=AL32.filter(a=>a.k===k);
  AL=mine;S.mcap=cap32(k);let r;try{r=cast32s.apply(this,arguments)}finally{const nw=AL;AL=sv;S.mcap=cp;nw.forEach(a=>{if(!a.k){a.k=k;a.at=.3;if(k==='clone'){a.cl=.45*(1+((S.b32&&S.b32.mir)?.2:0))}}});AL32=AL32.filter(a=>a.k!==k).concat(nw)}
  return r};
@@ -6610,6 +6610,92 @@ try{CHL[0][3].push(
  '終極不再隨機掉落：每件終極綁一個星圖挑戰（世界類型＋夢蝕門檻，90 秒內擊敗界主完成世界），完成就得到並永久鎖定，每件只能拿一次；舊存檔已有的終極記為取得並鎖定',
  '新的「📖 裝備圖鑑」在右上角選單：只收傳說與終極，沒取得的也會列出掉落地點',
  '傳說部位平衡：項鍊、戒指類傳說改到副手或鞋子，75 件傳說與終極改成符合部位的名稱；每件傳說的固定詞綴改成跟它的流派有關；污染沒有次數上限，金幣每次 ×2')}catch(x){}
+
+
+/* ===== v54：天賦關鍵效果改版（使用者 14:53Z 選「1 2 1 2 1」） ===== */
+/* 激勵 → 連鎖激勵；聖盾 → 盾轉攻；15 個「所有傷害 +10%」→ 配合主題的條件 +15%；亡者增援 → 加亡者遺志；亡者統帥 → 少而精 */
+const KC54={
+ q_sweep:['周圍 120 內有 3 隻以上敵人時，所有傷害 +15%'],
+ q_mount:['生命高於 70% 時，所有傷害 +15%'],
+ q_pierce:['對 200 距離以外的敵人，所有傷害 +15%'],
+ q_bone:['對腐蝕 8 層以上的敵人，所有傷害 +15%'],
+ q_perf:['翻滾後 2 秒內，所有傷害 +15%'],
+ q_wild:['對燃燒中的敵人，所有傷害 +15%'],
+ q_thorn:['受擊後 3 秒內，所有傷害 +15%'],
+ q_fort:['站著不動 2 秒後，所有傷害 +15%'],
+ q_plague:['附近每有 1 隻腐蝕中的敵人，所有傷害 +3%（最多 +15%）'],
+ q_melt:['對首領與精英，所有傷害 +15%'],
+ q_after:['新星與範圍技能的傷害 +15%'],
+ q_eov:['4 秒內用 3 種以上元素命中時，所有傷害 +15%'],
+ k4a:['召喚物數量達上限時，所有傷害 +15%'],
+ q_legion:['場上每隻召喚物使所有傷害 +3%（最多 +15%）'],
+ q_soul:['有召喚物在場時，所有傷害 +15%']};
+const K4A54='召喚上限減半，每隻召喚物傷害 ×2.5、持續時間 ×2（少而精）；代價：最大生命 -12%';
+const JL54='連鎖激勵：增益期間每放一次攻擊技能，所有增益延長 0.5 秒（每個增益最多延長到原本的 2 倍）';
+const DZ54='盾轉攻：護盾結束（被打破或時間到）時，把它吸收的傷害的 50% 存起來，下一次攻擊技能命中的第一個敵人額外受到這些傷害';
+const YZ54='亡者遺志：召喚物消失時，其他召喚物傷害 +10%（5 秒，最多 5 層）';
+/* 文字與資料 */
+(function(){try{
+ for(let i=KB21.length-1;i>=0;i--)if(KC54[KB21[i]])KB21.splice(i,1);
+ const fix=(id,d)=>{if(!KC54[id]||typeof d!=='string')return d;if(id==='k4a')d=K4A54;d=d.split('；另外：所有傷害 +10%').join('');return d+'；另外：'+KC54[id][0]};
+ const seen=new Set();const each=f=>{TN.forEach(f);for(const k in TBY){const h=TBY[k];if(h){f(h);if(Array.isArray(h.o47))h.o47.forEach(f)}}};
+ each(n=>{if(!n||seen.has(n))return;seen.add(n);if(KC54[n.id])n.d=fix(n.id,n.d)});
+ try{KSD.forEach(a=>a.forEach(q=>{if(Array.isArray(q)&&KC54[q[0]])q[2]=fix(q[0],q[2])}))}catch(x){}
+ try{K17.forEach(a=>a.forEach(q=>{if(Array.isArray(q)&&KC54[q[0]])q[2]=fix(q[0],q[2])}))}catch(x){}
+ const U='<br><b style="color:#e88b3a">獨特：</b>';
+ const j=TBY.c45_sh_15_o2;if(j){const sx=Object.assign({},j.sx||{});delete sx.bfd;j.sx=sx;j.d=String(j.d).split('<br>')[0]+U+JL54}
+ const z=TBY.c45_sh_15_o0;if(z){const sx=Object.assign({},z.sx||{});delete sx.shm;z.sx=sx;z.d=String(z.d).split('<br>')[0]+U+DZ54}
+ const m=TBY.c45_min_10;if(m&&String(m.d).indexOf('亡者遺志')<0)m.d=m.d+'；'+YZ54;
+ try{SPEC.sum.ab[0][1]='每次召喚額外 +2 隻，召喚物上限 8→10，召喚物傷害 ×1.144；'+YZ54}catch(x){}
+}catch(x){console.error(x)}})();
+/* 狀態追蹤 */
+const C54={t:-9,n3:0,cr:0,el:{}};
+const on54=id=>!!(G&&G.tal&&G.tal[id]);
+const ATK54=t=>!['summ','aura','shield','heal','buff'].includes(t);
+(function(){const f=v12Tick;v12Tick=function(dt){try{if(P&&S){
+ if(P.mx54===undefined||Math.hypot(P.x-P.mx54,P.y-P.my54)>1){P.mx54=P.x;P.my54=P.y;P.mv54=T}
+ if(P.st==='dodge')P.dg54=T;
+ const K=S.ks||{};if((K.q_sweep||K.q_plague)&&T-C54.t>=.25){C54.t=T;let a=0,b=0;for(const e of EN){if(e.hp<=0)continue;const d=Math.hypot(e.x-P.x,e.y-P.y);if(d<120)a++;if(d<200&&e.ps&&e.ps.t>0&&e.ps.s>0)b++}C54.n3=a>=3?1:0;C54.cr=b}
+ if(on54('c45_min_10')){let c=0;for(const a of AL)if(a.t<=0)c++;if(c>0){P.ml54=Math.min(5,(T<(P.mlT54||0)?(P.ml54||0):0)+c);P.mlT54=T+5}}
+}}catch(x){}return f.apply(this,arguments)}})();
+(function(){const f=hurtP;hurtP=function(raw,src,e,pure){const h=P?P.hp:0,s=P?P.sh:0;const r=f.apply(this,arguments);try{if(!pure&&P&&(P.hp<h||P.sh<s))P.ht54=T}catch(x){}return r}})();
+/* 條件加成（取代 +10%）＋亡者遺志 */
+function k54M(e,el,o){const K=S.ks;if(!K)return 1;let m=1;const tg=o&&o.tg;
+ if(K.q_sweep&&C54.n3)m*=1.15;
+ if(K.q_mount&&P.hp>S.hp*.7)m*=1.15;
+ if(K.q_pierce&&e&&Math.hypot(e.x-P.x,e.y-P.y)>200)m*=1.15;
+ if(K.q_bone&&e&&e.ps&&e.ps.t>0&&e.ps.s>=8)m*=1.15;
+ if(K.q_perf&&T-(P.dg54===undefined?-9:P.dg54)<2)m*=1.15;
+ if(K.q_wild&&e&&e.bn&&e.bn.t>0)m*=1.15;
+ if(K.q_thorn&&T-(P.ht54===undefined?-9:P.ht54)<3)m*=1.15;
+ if(K.q_fort&&P.mv54!==undefined&&T-P.mv54>=2)m*=1.15;
+ if(K.q_plague)m*=1+.03*Math.min(5,C54.cr);
+ if(K.q_melt&&e&&(e.boss||e.el))m*=1.15;
+ if(K.q_after&&tg&&(tg.includes('nova')||tg.includes('ground')||tg.includes('area')))m*=1.15;
+ if(K.q_eov){let n=0;for(const k in C54.el)if(T-C54.el[k]<4)n++;if(n>=3)m*=1.15}
+ if(K.k4a&&AL.length>=S.mcap)m*=1.15;
+ if(K.q_legion)m*=1+.03*Math.min(5,AL.length);
+ if(K.q_soul&&AL.length>0)m*=1.15;
+ if(tg&&tg.includes('minion')&&T<(P.mlT54||0)&&P.ml54>0&&on54('c45_min_10'))m*=1+.1*P.ml54;
+ return m}
+(function(){const f=k20M;k20M=function(e,el,o){return f.apply(this,arguments)*k54M(e,el,o)}})();
+/* 元素紀錄、盾轉攻的額外傷害 */
+(function(){const f=hitE;hitE=function(e,m,el,o){const alive=e&&e.hp>0;const r=f.apply(this,arguments);try{if(alive&&!(o&&o.dot))C54.el[el]=T;
+ if(P.sq54>0){if(T>=(P.sqT54||0)){P.sa54=Math.min(S.hp,(P.sa54||0)+P.sq54);P.sq54=0}else if(alive&&!(o&&(o.al||o.dot))&&e.hp>0){const a=Math.round(P.sq54);P.sq54=0;e.hp-=a;ft(e.x,e.y-(e.r||12)-26,'盾轉攻 '+fmtN(a),'#5ee',true);if(e.hp<=0)killE(e)}}}catch(x){}return r}})();
+/* 盾轉攻：記錄吸收量，護盾結束時存起來 */
+function sh54End(){if(!on54('c45_sh_15_o0'))return;const a=P.ab54||0;P.ab54=0;if(a<=0)return;P.sa54=Math.min(S.hp,(P.sa54||0)+a*.5);ft(P.x,P.y-30,'盾轉攻 +'+fmtN(Math.round(a*.5)),'#5ee')}
+(function(){const f=k18Sh;k18Sh=function(a,e){try{if(a>0&&on54('c45_sh_15_o0')){P.ab54=(P.ab54||0)+a;if(P.sh<=0){const r=f.apply(this,arguments);sh54End();return r}}}catch(x){}return f.apply(this,arguments)}})();
+(function(){const f=k18ShEnd;k18ShEnd=function(){try{sh54End()}catch(x){}return f.apply(this,arguments)}})();
+/* 施放：連鎖激勵、盾轉攻出手 */
+(function(){const f=cast;cast=function(n,fc,rp){const r=f.apply(this,arguments);try{if(r!==false&&P&&SK[n]){const t=SK[n].t;
+ for(const b of P.bf)if(b.d54===undefined){b.d54=b.t;b.x54=0}
+ if(ATK54(t)){if(on54('c45_sh_15_o2'))for(const b of P.bf){const a=Math.min(.5,b.d54-b.x54);if(a>0){b.t+=a;b.x54+=a}}
+  if(P.sa54>0&&!(P.sq54>0)){P.sq54=P.sa54;P.sa54=0;P.sqT54=T+1.5}}}}catch(x){}return r}})();
+/* 亡者統帥（少而精）：持續時間 ×2（上限減半與傷害 ×2.5 在數值計算裡） */
+(function(){const f=summon;summon=function(n,dur,mm){if(S&&S.ks&&S.ks.k4a)dur*=2;return f.call(this,n,dur,mm)}})();
+
+VER='v54';try{VERD='2026-12-17'}catch(x){}
+try{CHL.unshift(['v54',VERD,'天賦關鍵效果改版',['護盾第 15 點「激勵」的獨特效果改成連鎖激勵：增益期間每放一次攻擊技能，所有增益延長 0.5 秒（最多延長到原本的 2 倍）','護盾第 15 點「聖盾」的獨特效果改成盾轉攻：護盾結束時，把吸收傷害的 50% 加到下一次攻擊技能','15 個關鍵效果原本都附帶「所有傷害 +10%」，改成跟各自主題有關的條件加成（條件達成時 +15%），例如燎原對燃燒中的敵人、堡壘站著不動 2 秒後','召喚第 10 點「亡者增援」新增亡者遺志：召喚物消失時，其他召喚物傷害 +10%（5 秒，最多 5 層）','亡者統帥改成少而精：召喚上限減半，每隻召喚物傷害 ×2.5、持續時間 ×2；修正文字原本寫傷害 +80%、實際只有 +28.8% 的錯誤']])}catch(x){}
 
 
 /* ===== 啟動 ===== */
