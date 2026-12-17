@@ -1009,7 +1009,7 @@ modal(`<h3 style="margin:0;color:${itC(it)}">${icon(b,40)} ${itN(it)}${it.en?' +
 <div class="card"><b>隨機詞綴</b> <span class="mu">Lv${ilv(it)} 物品可出現 ${tierTxt(ilv(it))}（T1 最稀有；夢蝕 100 以上另有只能掉落的 T0）</span><ul class="al">${it.af.map(f=>affLi(f,b)).join('')||'<li class="mu">'+(b.rar>=4?'無隨機詞綴':'無')+'</li>'}</ul></div>
 ${!eq?`<div class="card"><b>與目前裝備比較</b>${old?' <span class="mu">vs '+EQ[old.id].n+'</span>':''}${diffL(it,old)}</div>`:''}
 <div class="card">${kv([['標籤',b.tags.join('、')],['來源',b.src.join('、')],['狀態',(it.lk?'🔒已鎖定 ':'')+(it.fv?'♥已收藏':'')||'—']])}<div class="mu">${b.lore}</div></div>
-<div>${eq?`<button data-a="unequip" data-p='[${G.eq.indexOf(u)}]'>卸下</button>`:`<button data-a="equip" data-p='[${u}]'>裝備</button>`}<button data-a="tg2" data-p='[${u},"lk"]'>${it.lk?'解鎖':'鎖定'}</button><button data-a="tg2" data-p='[${u},"fv"]'>${it.fv?'取消收藏':'收藏'}</button>${eq?'':`<button data-a="salv" data-p='[${u}]'>分解</button>`}<button data-a="tmM" data-p='[${u}]'>幻化${it.tm!=null?'（已套用）':''}</button><button data-a="fuGo" data-p='[${u}]'>鍛造</button></div>`)}
+<div>${eq?`<button data-a="unequip" data-p='[${G.eq.indexOf(u)}]'>卸下</button>`:`<button data-a="equip" data-p='[${u}]'>裝備</button>`}<button data-a="tg2" data-p='[${u},"lk"]'>${it.lk?'解鎖':'鎖定'}</button><button data-a="tg2" data-p='[${u},"fv"]'>${it.fv?'取消收藏':'收藏'}</button>${eq?'':`<button data-a="salv" data-p='[${u}]'>分解</button>`}<button data-a="fuGo" data-p='[${u}]'>鍛造</button></div>`)}
 let FU=0;function tg2(u,k){const it=byU(u);it[k]^=1;itM(u)}
 function salv(u,ok){const it=byU(u),b=EQ[it.id];if(it.lk||G.eq.includes(u)){tip('已鎖定或裝備中的物品無法分解');return}
 if(b.rar>=3&&!ok){modal(`<p>確定分解 <span style="color:${rc31(b)}">${b.n}</span>（${rarN31(b)}）？</p><button data-a="salv" data-p='[${u},1]'>確認分解</button>`);return}
@@ -1019,7 +1019,7 @@ function slotM(s){if(SF.s!==s)SF.sel=0;SF.s=s;const o=G.eq[s]&&byU(G.eq[s]),ok=x
 const det=sel?(()=>{const b=EQ[sel.id],e=canEq(sel);return`<div class="card dsel" style="border-left:3px solid ${rc31(b)}"><h4 style="color:${rc31(b)}">${icon(b,36)}${rm31(b)}${b.n}${sel.en?' +'+sel.en:''} <span class="mu">Lv${ilv(sel)}｜${rarN31(b)}</span></h4>${EV[sel.u]?kv([['傷害值',`${EV.base[0]} → <b>${EV[sel.u][0]}</b> ${evS(EV[sel.u][0],EV.base[0],'')}`],['生存值',`${EV.base[1]} → <b>${EV[sel.u][1]}</b> ${evS(EV[sel.u][1],EV.base[1],'')}`]]):''}<b>與目前裝備比較</b>${diffL(sel,o)}${md(sel)}${sel.af.length?`<b>隨機詞綴</b><ul class="al">${sel.af.map(f=>affLi(f,b)).join('')}</ul>`:''}${e?`<div class="dn">${e}</div>`:''}<button data-a="equip" data-p='[${sel.u}]' ${e?'disabled':''}>裝備</button><button data-a="itM" data-p='[${sel.u}]'>完整詳情</button></div>`})():`<p class="mu">點選下方圖示查看詳情與比較（共 ${l.length} 件）｜⚔傷害值 🛡生存值＝換上後的變化，無法套用的增傷與已達上限的數值不計入</p>`;
 modal(`<h3 style="margin:0">${SL[s]}</h3><div style="margin:4px 0">${kinds.length>1?`<select data-ch="setSF" data-p='["k"]'><option value="">全部類型</option>${kinds.map(k=>`<option value="${k}" ${SF.k===k?'selected':''}>${KT[k]}</option>`).join('')}</select>`:''}<select data-ch="setSF" data-p='["r"]'><option value="-1">全部稀有度</option>${RAR.map((n,i)=>`<option value="${i}" ${SF.r===i?'selected':''}>${n}</option>`).join('')}<option value="9" ${lgOnly?'selected':''}>傳說以上</option></select></div><div class="chiprow">${SSN.map((n,k)=>`<button data-a="setSS" data-p='[${s},${k}]' style="${SS===k?'border-color:#e88b3a;color:#e88b3a':''}">${n}${SS===k?(SD>0?'▼':'▲'):''}</button>`).join('')}</div>${o?`<div class="card pk" style="border-left:3px solid ${RC[EQ[o.id].rar]}">${tile(o,'itM')}<div><span class="mu">已裝備</span><br><b style="color:${RC[EQ[o.id].rar]}">${EQ[o.id].n}</b>${md(o)}<button data-a="unequip" data-p='[${s}]'>卸下</button></div></div>`:'<p class="mu">空欄位</p>'}${det}${l.length?`<div class="g">${l.map(x=>tile(x,'slotSel',x.u===SF.sel,0,evX(x))).join('')}</div>`:'<p class="mu">背包沒有適用物品</p>'}`,'slot')}
 const IP={sw:'M4 20L17 7M15 4l5 5M3 21l3-3',ax:'M5 20L16 7M12 4c4-2 8 1 7 6l-3-1-4-5z',st:'M6 20L15 9M17 4a3 3 0 100 6 3 3 0 000-6',bw:'M7 3c9 3 9 15 0 18M7 3v18M3 12h14M14 9l3 3-3 3',sh:'M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6z',tm:'M6 4h11v16H6zM9 4v16M12 9h3',qv:'M9 5l6 13M7 6l6 13M11 4l6 13',ch:'M12 3l5 6-5 12-5-12zM7 9h10',s2:'M5 15a7 7 0 0114 0v5H5zM5 15h14M12 8v4',s3:'M8 4L4 8l2 4 2-1v9h8v-9l2 1 2-4-4-4-2 2h-4z',s4:'M3 16c1-6 5-10 9-10s8 4 9 10zM8 16v3M16 16v3',s5:'M7 20v-6l-2-4 2-1 1 3V5h2v7V4h2v8V5h2v8V7h2v9l-3 4z',s6:'M3 9h18v6H3zM10 9v6h4V9',s7:'M7 3h10l1 18h-5l-1-9-1 9H6z',s8:'M8 3h6v9l6 3v5H6v-5z',s9:'M5 4c0 8 4 10 7 10s7-2 7-10M12 14v2M12 16a3 3 0 100 6 3 3 0 000-6',s10:'M12 8a6 6 0 100 12 6 6 0 000-12M10 4h4l1 3H9z',s11:'M12 8a6 6 0 100 12 6 6 0 000-12M10 4h4l1 3H9z'},KT={sw:'劍',ax:'斧',st:'法杖',bw:'長弓',sh:'盾',tm:'魔導書',qv:'箭袋',ch:'護符',s2:'頭盔',s3:'胸甲',s4:'肩甲',s5:'手套',s6:'腰帶',s7:'護腿',s8:'戰靴',s9:'項鍊',s10:'戒指',s11:'戒指'};
-const kind=b=>b.s===0?b.wt:b.s===1?b.ot:'s'+b.s,icon=(b,z)=>`<img class="px" src="${pxItem(b)}" width="${z||22}" height="${z||22}" alt="">`;
+const kind=b=>b.s===0?b.wt:b.s===1?b.ot:'s'+b.s,icon=(b,z)=>`<img class="px" decoding="async" src="${pxItem(b)}" width="${z||22}" height="${z||22}" alt="">`;
 R.h=()=>{const c=CL[G.cls],sl=i=>{const u=G.eq[i],it=u&&byU(u),b=it&&EQ[it.id];return`<button data-a="slotM" data-p='[${i}]' style="${b?`border-color:${rc31(b)};color:${rc31(b)}`:''}" title="${b?b.n:SL[i]}">${b?icon(tmB(it,b),34)+'<br>'+b.n.slice(0,7)+(it.en?' +'+it.en:''):'<span class="mu">'+SL[i]+'<br>—</span>'}</button>`};
 $('#v-h').innerHTML=`<div class="card"><h4>${G.name}｜${G.cls} Lv${G.lv}</h4><button data-a="bestAll" style="border-color:#5fc86a">⇧ 全部換最佳${(upScan(),UPG.n)?`（${UPG.n} 格可升級）`:''}</button><div class="doll"><div>${[0,2,4,3,5,9].map(sl).join('')}</div><div style="text-align:center">${typeof artSrc==='function'&&artSrc('player')?`<img class="px" src="${artSrc('player')}" width="64" height="64" alt="無名者" style="background:none">`:`<svg viewBox="0 0 60 120" width="60"><circle cx="30" cy="18" r="12" fill="${c.col}"/><rect x="14" y="32" width="32" height="46" rx="8" fill="${c.col}" opacity=".8"/><rect x="16" y="80" width="12" height="34" fill="${c.col}" opacity=".6"/><rect x="32" y="80" width="12" height="34" fill="${c.col}" opacity=".6"/></svg>`}</div><div>${[1,10,11,6,7,8].map(sl).join('')}</div></div><button data-a="statM" style="width:100%;margin-top:6px">查看完整人物數值</button></div>`};
 function statM(){const f=n=>(n*100).toFixed(1)+'%',sec=(t,c,body)=>`<div class="card" style="border-left:3px solid ${c}"><b>${t}</b>${body}</div>`;
@@ -1677,7 +1677,7 @@ const ACH=[].concat(
  ['cx1','混沌初現','取得混沌遺物',()=>G.st.cx>=1],['cx10','混沌收藏','累計取得 10 件混沌遺物',()=>G.st.cx>=10],
  ['cd200','圖鑑 200','圖鑑發現 200 件',()=>Object.keys(G.codex).length>=200],['cd400','圖鑑 400','圖鑑發現 400 件',()=>Object.keys(G.codex).length>=400],['col1','歸屬收藏','完成 1 個區域的歸屬傳說收藏',()=>colN()>=1],['col7','七區收藏','完成全部 7 個區域收藏',()=>colN()>=7],
  ['m5','區域精通','任一區域精通 ★5',()=>[0,1,2,3,4,5,6].some(z=>mstStar(z)>=5)],
- ['en10','精煉 +10','把一件裝備強化到 +10',()=>G.items.some(i=>i.en>=10)],['en15','精煉 +15','把一件裝備強化到 +15',()=>G.items.some(i=>i.en>=15)],['cor','夢染者','夢染 5 件裝備',()=>G.st.cor>=5],['div','神化者','神化 5 件裝備',()=>G.st.div>=5],
+ ['en10','精煉 +10','把一件裝備強化到 +10',()=>G.items.some(i=>i.en>=10)],['en15','精煉 +15','把一件裝備強化到 +15',()=>G.items.some(i=>i.en>=15)],
  ['th1','抓到你了','擊殺灰燼竊賊',()=>G.st.thief>=1],['th10','竊賊剋星','擊殺 10 隻灰燼竊賊',()=>G.st.thief>=10],['nem','宿敵終結','擊敗宿敵',()=>G.st.nem>=1],['trial','回憶試煉','完成回憶試煉',()=>G.st.trial>=1],
  ['r50','夢蝕 200','任一平行世界夢蝕達到 200',()=>G.tl&&(G.tl.best||0)>=200],['xsp','專精溢出','兌換永久天賦點 3 次',()=>(G.xsp||0)>=3],['gam','豪賭','在灰燼商人購買 20 次',()=>G.st.gam>=20],['tem','神殿供奉','星燼神殿任一項升到 5 級',()=>Object.values(G.tem).some(v=>v>=5)]]);
 const achN=()=>ACH.filter(a=>G.ach[a[0]]).length,achB=()=>Math.min(.08,Math.floor(achN()/5)*.01);
@@ -2726,12 +2726,12 @@ SPEC.combo.ab[0]=['連擊（貼身）','每次命中使傷害 +1%，最多 25 �
 SPEC.crit.ab[1]=['致命加成','暴擊加成額外增加 70%：暴擊倍率 = 1 + (50% + 暴擊傷害)×1.7'];
 SPEC.agi.ab[0]=['疾風之軀','攻擊速度加成效果 ×1.45（含敏捷與裝備；上限 3 次/秒不變）'];
 /* --- 融合：只做「轉移傳說詞條」 --- */
-function fuHtml24(A,B){const fc={gold:2000,ess:2};let pv='';if(A&&B){const bm=(B.mods||[]).filter(m=>!m.startsWith('y_')&&!(A.mods||[]).includes(m)),room=3-(A.mods||[]).filter(m=>!m.startsWith('y_')).length;pv=`<div class="mu">${EQ[A.id].n} 會得到：${bm.slice(0,Math.max(0,room)).map(m=>'「'+LGN[m][1]+'」').join('、')||'（沒有可轉移的詞條）'}${room<=0?'（基底已有 3 條傳說詞條）':''}</div>`}
+function fuHtml24(A,B){const fc={gold:2000,ess:2};let pv='';if(A&&B){const bm=(B.mods||[]).filter(m=>!m.startsWith('y_')&&!(A.mods||[]).includes(m)),room=3-(A.mods||[]).filter(m=>!m.startsWith('y_')).length;pv=`<div class="mu">${EQ[A.id].n} 會得到：${bm.slice(0,Math.max(0,room)).map(m=>'「'+LGN[m][1]+'」').join('、')||'（沒有可轉移的詞條）'}${room<=0?'（基底已有 3 條傳說詞條）':''}${EQ[A.id].rar<4&&!lg48(A)?'<br><span class="dn">基底不是傳說：帶上傳說詞條後只會留下 1 條前綴</span>':''}</div>`}
  return`<details class="card"><summary style="min-height:44px;padding:10px 0"><b>融合（轉移傳說詞條）</b>　<span class="mu">把 B 的傳說詞條轉到 A 身上</span></summary><div class="mu">A 保留自己的全部內容（詞綴、強化、星核孔），再加上 B 的傳說詞條（最多 3 條，終極詞條不能轉移）；B 會消失。兩件需同欄位類型。</div><div class="pk">${['A','B'].map(k=>{const x=k==='A'?A:B;return`<div style="text-align:center"><span class="mu">${k==='A'?'基底 A':'詞條來源 B'}</span>${x?tile(x,'pickM','','["'+k+'"]'):`<button class="it" data-a="pickM" data-p='["${k}"]' style="width:96px"><span class="ski">＋</span><span class="nm">選擇</span></button>`}</div>`}).join('<b>←</b>')}</div>${pv}花費：${fc.gold} 金＋融合精華 ×${fc.ess}（持有 ${G.ess}）<br><button data-a="fuse">融合</button></details>`}
 fuse=function(ok){const A=byU(FA),Bm=byU(FB);if(!A||!Bm||A===Bm){tip('請選擇兩件不同的裝備');return}if(sealChk(A)||sealChk(Bm))return;const ba=EQ[A.id],bb=EQ[Bm.id];if(scl(ba)!==scl(bb)){tip('兩件裝備需為同一欄位類型');return}
  const bm=(Bm.mods||[]).filter(m=>!m.startsWith('y_')&&!(A.mods||[]).includes(m)),room=3-(A.mods||[]).filter(m=>!m.startsWith('y_')).length,add=bm.slice(0,Math.max(0,room));if(!add.length){tip(room<=0?'基底 A 已經有 3 條傳說詞條':'B 沒有可以轉移的傳說詞條');return}
  if(G.gold<2000||G.ess<2){tip('需要 2000 金＋融合精華 ×2');return}
- if(!ok){modal(`<p>把 <b>${bb.n}</b> 的 ${add.map(m=>'「'+LGN[m][1]+'」').join('、')} 轉到 <b>${ba.n}</b>？<b>${bb.n}</b> 會消失，無法復原。</p><button data-a="fuse" data-p='[1]'>確認融合</button>`);return}
+ if(!ok){modal(`<p>把 <b>${bb.n}</b> 的 ${add.map(m=>'「'+LGN[m][1]+'」').join('、')} 轉到 <b>${ba.n}</b>？<b>${bb.n}</b> 會消失，無法復原。${ba.rar<4&&!lg48(A)?'<br><span class="dn">'+ba.n+' 帶上傳說詞條後，詞綴只會留下 1 條前綴（和傳說一樣）</span>':''}</p><button data-a="fuse" data-p='[1]'>確認融合</button>`);return}
  G.gold-=2000;G.ess-=2;if(Bm.so)Bm.so.forEach(x=>{if(x)gmAdd23(x[0],x[1])});G.items.splice(G.items.indexOf(Bm),1);if(G.eq.includes(Bm.u))G.eq[G.eq.indexOf(Bm.u)]=null;A.mods=(A.mods||[]).concat(add);FB=0;calc();cm();R.f();modal(`<h3 style="margin:0">融合完成</h3><p><b style="color:${RC[ba.rar]}">${ba.n}</b>${A.mods.map(m=>'<br>'+LGN[m][1]+'：'+LGN[m][2]).join('')}</p>`)};
 /* --- 界主挫折保護：同一個世界連輸 5 次後每次 -5%（最多 -25%），贏了重置 --- */
 const die24=die;die=function(){const b=ZS.boss;die24.apply(this,arguments);try{if(P.dead>0&&b&&b.tl&&tlOn()){G.ls24=G.ls24||[0,0,0,0,0];G.ls24[G.tl.cur]++}}catch(x){}};
@@ -2860,7 +2860,7 @@ const MSTAR25=[100,1000,10000],BSTAR25=[5,25,100];
 /* 圖鑑鍵：m<怪物編號>、b<首領編號>、w<世界>（界主）、e（覆界之瞳） */
 function monKey25(e){if(!e)return null;if(e.boss2)return null;if(e.eye||e.bi===7)return'e';if(e.boss)return e.tl&&G.tl&&G.tl.cur>=0?'w'+G.tl.cur:'b'+(e.bi!==undefined?e.bi:0);return e.mi!==undefined?'m'+e.mi:null}
 const MK25=(()=>{const o=[];M.forEach((m,i)=>o.push(['m'+i,m[0]]));for(let i=0;i<7;i++)o.push(['b'+i,B[i][0]]);TLN.forEach((t,i)=>o.push(['w'+i,'強化・'+B[t.z][0]+'（'+t.n+'）']));o.push(['e','覆界之瞳']);return o})();
-const mon25=()=>{G.mon25=G.mon25||{};return G.mon25};const cd25=()=>{G.cd25=G.cd25||{};return G.cd25};
+const mon25=()=>{G.mon25=G.mon25||{};return G.mon25};const cd25=()=>({});
 function star25(k){const n=mon25()[k]||0,t=k[0]==='m'?MSTAR25:BSTAR25;return t.filter(x=>n>=x).length}
 function monB25(){let f=0,l=0;MK25.forEach(([k])=>{const s=star25(k);if(k[0]==='m')f+=.005*s;else l+=.01*s});return{find:Math.min(.225,f),leg:Math.min(.39,l)}}
 /* 卡片等級：1／2／3／4／5 張（累計 1、3、6、10、15） */
@@ -2880,7 +2880,7 @@ const killE25=killE;killE=function(e){const was=e&&!e.dc&&!e.crys;killE25.apply(
  if(k[0]==='m'&&[100,1000,10000].includes(m[k])){ban('圖鑑 ★'+star25(k)+'・'+e.n,'#9fdcff');logm('怪物圖鑑：'+e.n+' ★'+star25(k)+'（全域掉寶 +0.5%）','#9fdcff');calc()}
  if(k[0]!=='m'&&[5,25,100].includes(m[k])){ban('圖鑑 ★'+star25(k)+'・'+cdNm25(k),'#9fdcff');calc()}
  const p=k[0]==='m'?(e.el?.005:.0005):k[0]==='e'?.1:k[0]==='w'?.05:.03,p2=p*(k[0]!=='m'&&star25(k)>=3?2:1)*(e.cd2x25?2:1);
- if((G.lv>=50||tlOn())&&rnd()<p2){const c=cd25();c[k]=(c[k]||0)+1;ban('怪物卡・'+cdNm25(k),'#ffd34d');logm('獲得怪物卡：'+cdNm25(k)+'（Lv'+cdLv25(k)+'）','#ffd34d')}
+ if(0){const c=cd25();c[k]=(c[k]||0)+1;ban('怪物卡・'+cdNm25(k),'#ffd34d');logm('獲得怪物卡：'+cdNm25(k)+'（Lv'+cdLv25(k)+'）','#ffd34d')}
  if(e.mk25){const r=rnd();if(r<.4){const gd=Math.round(200*Math.pow(1.06,(e.L||1)-1));G.gold+=gd;ft(e.x,e.y-20,'+'+gd+' 金','#ffd34d')}else if(r<.8){G.mat[0]=(G.mat[0]||0)+3;ft(e.x,e.y-20,'+3 星砂','#9fdcff')}else{try{const c=MT25[e.mi]==='phys'?pick(GMK23):MT25[e.mi];gmAdd23(GMK23.includes(c)?c:'fire',0,1)}catch(x){}}}
  if(k[0]==='m'){const mi=e.mi,nm=Object.keys(MX25).find(n=>MX25[n]===mi);if(nm){let q=1/3000*(e.el?10:1)*(e.mk25?3:1)*(star25(k)>=3?2:1);if(rnd()<q){const i=EQ.findIndex(b=>b.n===nm);const it=genItem(i,Math.min(60,zL()));addItem(it);ban('專屬傳說・'+nm+'！','#ff8a3a');logm('怪物專屬傳說：'+nm,'#ff8a3a')}}}}catch(x){}};
 /* 插一般怪物卡：該怪物加入怪物池，帶「卡印」 */
@@ -3062,7 +3062,7 @@ Object.assign(UL21,{
  wk:[36,'每週挑戰','地圖 → 挑戰：每週一隻強化首領，打贏給星燼 ×5 和 1 件指定部位傳說。','p3'],
  tw:[42,'夢階之塔','地圖上看得到夢階之塔了。它在墜星神座中央，60 級取回全部記憶後才能登上。','p'],
  card:[50,'怪物卡','怪物開始掉落怪物卡。卡片收在怪物圖鑑，60 級後可以插進平行世界。','mon']});
-const UL26=['t','f','e','mon','rer','gem','mer','set','d','fuse','cx','wk','tw','card','tem'];
+const UL26=['t','f','e','mon','rer','gem','mer','set','d','fuse','cx','wk','tw','tem'];
 function ul26ok(k){const u=UL21[k];return!u||!G||G.lv>=u[0]}
 ul21Tick=function(){if(!G)return;G.ul21=G.ul21||{};const k=Object.keys(UL21).find(k=>!G.ul21[k]&&G.lv>=UL21[k][0]);if(!k)return;const md=document.querySelector('#md .mod');if(md&&md.dataset)return;G.ul21[k]=1;const u=UL21[k],v=u[3]||k;modal(`<h3 style="margin:0">🔓 開放：${u[1]}</h3><p>${u[2]}</p>${R[v]?`<button data-a="menuGo" data-p='["${v}"]'>前往${u[1]}</button>`:'<button data-a="cm">好</button>'}`)};
 function nx26(){if(!G)return null;const l=Object.keys(UL21).filter(k=>G.lv<UL21[k][0]).sort((a,b)=>UL21[a][0]-UL21[b][0]);return l.length?l[0]:null}
@@ -3226,7 +3226,7 @@ function monHtml26(){const b=monB25(),card=cd25();
   return`<div class="card mon25${MJ26===k?' mj26':''}" id="mon26-${k}"><b>${nm}</b> <span style="color:#ffd34d">${'★'.repeat(s)}${'☆'.repeat(3-s)}</span> <span class="mu">擊殺 ${fmtN(n)}${need?' / '+fmtN(need):''}</span><br>${m?`<span class="mu">生命 ×${(m[1]/150).toFixed(1)}｜攻擊 ×${(m[2]/12).toFixed(1)}｜</span>`:''}<span class="mu">攻擊類型</span> <span style="color:${ELC[t]}">${ELN[t]}</span>｜<span class="mu">抗性</span> ${rs||'無'}${ex?`<br><span class="mu">專屬傳說：</span>${G.codex[xi]?`<button class="lk26" data-a="cdJump26" data-p='[${xi}]' style="color:#ff8a3a">${ex} ›</button>`:`<button class="lk26" data-a="cdJump26" data-p='[${xi}]'>？？？（只由此怪物掉落）›</button>`}`:''}${card[k]?`<br><span style="color:#ffd34d">怪物卡 ×${card[k]}（Lv${cdLv25(k)}）</span>`:''}</div>`};
  const grp=(l,t)=>{const seen=l.filter(([k])=>(mon25()[k]||0)>0),un=l.length-seen.length;return`<h4>${t}</h4>${seen.map(row).join('')}${un?`<div class="card mu">尚有 ${un} 種未遇到</div>`:''}`};
  const ms=MK25.filter(x=>x[0][0]==='m'),bs=MK25.filter(x=>x[0][0]!=='m'),st=MK25.reduce((a,[k])=>a+star25(k),0),cards=Object.keys(card).filter(k=>card[k]>0);
- return`<div class="card"><h4>怪物圖鑑 ★ ${st}／${MK25.length*3}</h4><b style="color:#9fdcff">掉寶 +${(b.find*100).toFixed(1)}%｜傳說 +${(b.leg*100).toFixed(0)}%</b><div class="mu">一般怪物擊殺 100／1,000／10,000 各 +0.5% 掉寶；首領擊殺 5／25／100 各 +1% 傳說。抗性是種類的固定值，不隨等級變化。所有角色共用。</div></div>${ul26ok('card')||cards.length?`<div class="card"><h4>怪物卡 ${cards.length}</h4>${cards.length?cards.map(k=>`<span class="chip26">${cdNm25(k)} ×${card[k]}（Lv${cdLv25(k)}）</span>`).join(' '):'<span class="mu">還沒有怪物卡</span>'}<div class="mu">${G.lv>=60?'到「平行世界」點選一個世界，就能把卡插進卡槽。':'卡片 50 級開始掉落，60 級後可以插進平行世界。'}</div>${G.lv>=60?`<button data-a="go" data-p='["p2"]'>插入平行世界</button>`:''}</div>`:''}${grp(ms,'一般怪物')}${grp(bs,'首領')}`}
+ return`<div class="card"><h4>怪物圖鑑 ★ ${st}／${MK25.length*3}</h4><b style="color:#9fdcff">掉寶 +${(b.find*100).toFixed(1)}%｜傳說 +${(b.leg*100).toFixed(0)}%</b><div class="mu">一般怪物擊殺 100／1,000／10,000 各 +0.5% 掉寶；首領擊殺 5／25／100 各 +1% 傳說。抗性是種類的固定值，不隨等級變化。所有角色共用。</div></div>${0?`<div class="card"><h4>怪物卡 ${cards.length}</h4>${cards.length?cards.map(k=>`<span class="chip26">${cdNm25(k)} ×${card[k]}（Lv${cdLv25(k)}）</span>`).join(' '):'<span class="mu">還沒有怪物卡</span>'}<div class="mu">${G.lv>=60?'到「平行世界」點選一個世界，就能把卡插進卡槽。':'卡片 50 級開始掉落，60 級後可以插進平行世界。'}</div>${G.lv>=60?`<button data-a="go" data-p='["p2"]'>插入平行世界</button>`:''}</div>`:''}${grp(ms,'一般怪物')}${grp(bs,'首領')}`}
 R.mon=function(){const el=$('#v-mon');if(!el)return;el.innerHTML=subHtml('mon')+monHtml26();if(MJ26){const k=MJ26;MJ26=null;setTimeout(()=>{try{const c=document.getElementById('mon26-'+k);if(c&&c.scrollIntoView)c.scrollIntoView({block:'center'})}catch(x){}},50)}};
 /* 舊入口：選單的「圖鑑」 */
 try{const mM=menuM;menuM=function(){const m0=modal;modal=function(h,c){return m0(String(h).replace(`data-p='["d"]'>裝備圖鑑</button>`,`data-p='["d"]'>裝備圖鑑</button><button data-a="menuGo" data-p='["mon"]'>怪物圖鑑</button>`),c)};try{return mM.apply(this,arguments)}finally{modal=m0}}}catch(x){}
@@ -3247,7 +3247,7 @@ function cloudErr26(e){const c=String((e&&(e.code||e.message))||e||''),m=String(
  return'未知錯誤（'+c.slice(0,60)+'）'}
 /* 遷移 */
 function v26Init(g){try{g.set=g.set||{};if(g.set.aa26===undefined)g.set.aa26=1;if(g.set.ae26===undefined)g.set.ae26=(g.lv||1)<=5?1:0;if(g.set.at26===undefined)g.set.at26=(g.lv||1)<=5&&!Object.keys(g.tal||{}).length?1:0;g.ch26=g.ch26||{e:0,b:0,d:0};g.lz25=g.lz25||{};g.aaL26=g.aaL26||{};
- g.ul21=g.ul21||{};for(const k of ['mon','rer','set','d','fuse','cx','wk','tw','card'])if((g.lv||1)>=UL21[k][0])g.ul21[k]=1;
+ g.ul21=g.ul21||{};for(const k of ['mon','rer','set','d','fuse','cx','wk','tw'])if((g.lv||1)>=UL21[k][0])g.ul21[k]=1;
  g.mem23=g.mem23||{};if(g.mem23[6]&&!g.mem23['6a'])g.mem23['6a']=1;
  if(g.wkr26){g.zone=g.wkr26[0];g.sz=g.wkr26[1];g.wkr26=null}
  (g.items||[]).forEach(it=>{if(it.cx&&it.cx.core==='uns')it.cx.um=2});
@@ -4834,17 +4834,17 @@ const PSK44={};PRE44.forEach(a=>PSK44[a[0]]='P');SUF44.forEach(a=>PSK44[a[0]]='S
 try{AFX.length=0;const mk=(a,ps,s,v)=>({k:a[0],w:a[1],v:+(v).toFixed(6),s,g:a[4]||'',int:a[6]?1:0,lv:a[5]||1,r3:a[7]?1:0,ps});
  PRE44.forEach(a=>{AFX.push(mk(a,'P',a[3],a[2]*AFM44));if(a[0]!=='wd'){const s=a[0]==='as'?[5]:ARM44.filter(x=>!a[3].includes(x));if(s.length)AFX.push(Object.assign(mk(a,'P',s,a[2]*AFM44*ARMP44),{arm:1}))}});
  SUF44.forEach(a=>AFX.push(mk(a,'S',a[3],a[2]*AFM44)))}catch(x){}
-const AFN44=[1,2,3,3,3,3];AFN.splice(0,6,...AFN44);
-const psCap44=s=>WPS44.includes(s)?{P:2,S:1}:{P:1,S:2};
+const AFN44=[1,2,3,3,1,3];AFN.splice(0,6,...AFN44);
+const psCap44=(s,r)=>r===4?{P:1,S:0}:WPS44.includes(s)?{P:2,S:1}:{P:1,S:2};
 const afSide44=k=>PSK44[k]||'S';
 /* 擲詞綴：keep 是保留的詞綴（洗鍊用） */
-function rollAf44(b,LV,n,keep,K){const af=(keep||[]).map(f=>f.slice()),cap=psCap44(b.s),grp={},used={P:0,S:0};
+function rollAf44(b,LV,n,keep,K){const af=(keep||[]).map(f=>f.slice()),cap=psCap44(b.s,b.rar),grp={},used={P:0,S:0};
  af.forEach(f=>{used[afSide44(f[0])]++;const a=afEnt(f[0],b);if(a&&a.g)grp[a.g]=1});
  const tw=TIERS.map((x,i)=>tierOk(i,LV)?x[2]:0);let g=0;
  while(af.length<n&&g++<120){const sides=['P','S'].filter(s=>used[s]<cap[s]);if(!sides.length)break;
   const c=AFX.filter(a=>a.s.includes(b.s)&&LV>=(a.lv||1)&&sides.includes(a.ps)&&!(a.r3&&b.rar<3)&&!af.some(f=>f[0]===a.k)&&!(a.g&&grp[a.g]));if(!c.length)break;
   const wt=a=>a.w*(K&&K.has(a.k)?3:1)*(1/(cap[a.ps]-used[a.ps]>0?1:1));const t=c.reduce((x,a)=>x+wt(a),0);let r=rnd()*t,a=c[0];for(const x of c){r-=wt(x);if(r<0){a=x;break}}
-  if(a.g)grp[a.g]=1;used[a.ps]++;const ti=rollRar(tw);let v=a.v*Math.max(1,LV)*(TIERS[ti][0]+rnd()*(TIERS[ti][1]-TIERS[ti][0]));if(b.rar>=4)v*=.8;v=a.int?Math.max(1,Math.round(v)):+v.toFixed(4);af.push([a.k,v,ti])}
+  if(a.g)grp[a.g]=1;used[a.ps]++;const ti=rollRar(tw);let v=a.v*Math.max(1,LV)*(TIERS[ti][0]+rnd()*(TIERS[ti][1]-TIERS[ti][0]));if(b.rar>=5)v*=.8;v=a.int?Math.max(1,Math.round(v)):+v.toFixed(4);af.push([a.k,v,ti])}
  /* 前綴在前、後綴在後 */
  return af.filter(f=>afSide44(f[0])==='P').concat(af.filter(f=>afSide44(f[0])==='S'))}
 let RERK44=null;
@@ -4859,14 +4859,14 @@ tideFix=function(it){const el=elM44(tideEl()),b=EQ[it.id];if(!it.af||it.cx||!it.
 const AFREN44={tb_nova:'tb_area',tb_ground:'tb_area',tb_buff:'tb_sup',tb_aura:'tb_sup',tb_shield:'tb_sup',tb_heal:'tb_sup',tb_dark:'tb_corr',pen_dark:'pen_corr',pen_holy:'pen_elec',res_dark:'res_corr',res_holy:'res_elec',l_ar:'ar'};
 function afMig44(it){const b=it&&EQ[it.id];if(!b||!it.af||it.cx)return 0;const n0=JSON.stringify(it.af),LV=Math.max(1,b.lv);let L=[];
  it.af.forEach(f=>{let k=AFREN44[f[0]]||f[0];if(!PSK44[k])return;const ov=OLDV44[f[0]],e=afEnt(k,b);if(!e||!e.s.includes(b.s))return;let r=ov?f[1]/(ov*LV):1;if(f[0]==='l_ar')r*=1.1/.9;let v=r*e.v*LV;v=e.int?Math.max(1,Math.round(v)):+v.toFixed(4);const t=f[2]!==undefined?f[2]:tierOf([k,v],b);const o=L.find(x=>x[0]===k);if(o){if(v>o[1]){o[1]=v;o[2]=t}}else L.push([k,v,t])});
- const cap=psCap44(b.s),n=AFN44[b.rar]||0,sc=f=>(f[2]<0?-1:f[2])*10-f[1]/(afBase(f[0],b)||1);
+ const cap=psCap44(b.s,b.rar),n=AFN44[b.rar]||0,sc=f=>(f[2]<0?-1:f[2])*10-f[1]/(afBase(f[0],b)||1);
  const keep=[],grp={};const ord=L.slice().sort((a,c)=>sc(a)-sc(c));const used={P:0,S:0};
  for(const f of ord){if(keep.length>=n)break;const sd=afSide44(f[0]),e=afEnt(f[0],b);if(used[sd]>=cap[sd])continue;if(e&&e.g&&grp[e.g])continue;if(e&&e.g)grp[e.g]=1;used[sd]++;keep.push(f)}
  it.af=keep.filter(f=>afSide44(f[0])==='P').concat(keep.filter(f=>afSide44(f[0])==='S'));return JSON.stringify(it.af)!==n0?1:0}
 /* 物品詳情：固有 → 前綴／後綴 → 傳說 → 符文孔 → 比較；其餘收進「詳細資料」 */
-function afHtml44(it,b){const cap=psCap44(b.s),n=AFN44[b.rar]||0,P=it.af.filter(f=>afSide44(f[0])==='P'),S0=it.af.filter(f=>afSide44(f[0])==='S');
+function afHtml44(it,b){const L48=lg48(it),cap=L48?{P:1,S:0}:psCap44(b.s,b.rar),n=L48?1:(AFN44[b.rar]||0),P=it.af.filter(f=>afSide44(f[0])==='P'),S0=it.af.filter(f=>afSide44(f[0])==='S');
  const li=a=>a.length?a.map(f=>affLi(f,b)).join(''):'<li class="mu">—</li>';
- return`<b>前綴</b> <span class="mu">${P.length}/${cap.P}｜偏攻擊</span><ul class="al">${li(P)}</ul><b>後綴</b> <span class="mu">${S0.length}/${cap.S}｜偏防禦與特殊</span><ul class="al">${li(S0)}</ul><div class="mu">${['普通','魔法','稀有','史詩','傳說','終極'][b.rar]||''}最多 ${n} 條；${WPS44.includes(b.s)?'武器、副手、戒指、項鍊最多 2 前 1 後':'防具最多 1 前 2 後，防具上的前綴數值 ×0.6'}｜Lv${ilv(it)} 可出現 ${tierTxt(ilv(it))}</div>`}
+ return`<b>前綴</b> <span class="mu">${P.length}/${cap.P}｜偏攻擊</span><ul class="al">${li(P)}</ul><b>後綴</b> <span class="mu">${S0.length}/${cap.S}｜偏防禦與特殊</span><ul class="al">${li(S0)}</ul><div class="mu">${L48?'':(['普通','魔法','稀有','史詩','傳說','終極'][b.rar]||'')+'最多 '+n+' 條；'}${L48?(b.rar===4?'傳說只有 1 條前綴、沒有後綴（換來自己的傳說詞條）':'帶著傳說詞條，和傳說一樣只有 1 條前綴'):WPS44.includes(b.s)?'武器、副手、戒指、項鍊最多 2 前 1 後':'防具最多 1 前 2 後，防具上的前綴數值 ×0.6'}｜Lv${ilv(it)} 可出現 ${tierTxt(ilv(it))}</div>`}
 {const f=itM;itM=function(u){const r=f.apply(this,arguments);try{const it=byU(u),box=$('#md .mod>div');if(!it||!box||!box.querySelectorAll)return r;const b=EQ[it.id];
  box.querySelectorAll(':scope>.card').forEach(c=>{const t=c.querySelector('b');const tx=t?t.textContent:'';
   if(tx==='隨機詞綴'){c.innerHTML=afHtml44(it,b);c.classList.add('af44')}
@@ -4955,10 +4955,10 @@ gmDrill=function(u,n){const it=byU(u);if(!it)return;soFix23(it);const b=EQ[it.id
 soHtml23=function(it,btn){soFix23(it);const b=EQ[it.id];const w=rwOf44(it);return it.so.map((x,i)=>{if(typeof x!=='number')return btn?`<button class="so23" data-a="gmPick" data-p='[${it.u},${i}]'>＋ 空孔</button>`:'<span class="so23 mu">◇</span>';const d=rnSt44(b.s,x);const t=`${rnN44(x)}（${KN[d[0]]} +${fmt(d[0],d[1])}）`;return btn?`<button class="so23" data-a="gmOut" data-p='[${it.u},${i}]' style="border-color:${rnC44(x)};color:${rnC44(x)}" title="取下要 ${rnFee44(it)} 金幣">${t} ✕</button>`:`<span class="so23" style="color:${rnC44(x)}">${t}</span>`}).join(' ')+(w.length?`<div style="color:#ffd34d">符文之語：${w.map(x=>'<b>'+x[0]+'</b>（'+x[5]+'）').join('；')}</div>`:'')};
 /* 圖鑑 */
 function rwCodex44(){const g=['武器・副手','防具','飾品'];return`<div class="card"><h4>符文之語圖鑑</h4><div class="mu">把符文<b>依照順序</b>鑲進孔數剛好相同的裝備（只看該部位），就會啟動符文之語：得到數值加成，並得到特殊效果。同一個特殊效果不重複計算。</div>${RW44.map(w=>{const on=RWA44.includes(w[0]);return`<div class="rw44${on?' on':''}"><b>${w[0]}</b>${on?' <span style="color:#6f6">生效中</span>':''} <span class="mu">${w[1].length} 孔｜${w[2].map(i=>g[i]).join('、')}</span><br>${w[1].map(n=>`<span style="color:${rnC44(n)}">${rnN44(n)}</span>`).join(' → ')}<br>${Object.keys(w[3]).map(k=>KN[k]+' +'+fmt(k,w[3][k])).join('、')}｜<span style="color:#e88b3a">${w[5]}</span></div>`}).join('')}</div>`}
-R.gem=()=>{const inv=[];for(let n=1;n<=21;n++){const c=rnCnt44(n),lk=G.rnl44&&G.rnl44[n];inv.push(`<div class="rn44${c?'':' z'}" style="border-color:${rnC44(n)}"><b style="color:${rnC44(n)}">${rnN44(n)}</b> ×${c}<div class="mu" style="font-size:11px">${[0,1,2].map(g=>KN[R44[n-1][2+g][0]]+'+'+fmt(R44[n-1][2+g][0],R44[n-1][2+g][1])).join('｜')}</div>${n<21&&c>=3?`<button data-a="gmMix" data-p='[${n}]' title="${fmtN(rnMixC44(n))} 金幣">合成 → ${n+1}</button>`:''}<button data-a="rnLk44" data-p='[${n}]' aria-label="${lk?'解除鎖定':'鎖定，不參與一鍵合成'}" style="min-width:34px">${lk?'🔒':'🔓'}</button></div>`)}
+R.gem=()=>{const inv=[];for(let n=1;n<=21;n++){const c=rnCnt44(n),lk=G.rnl44&&G.rnl44[n];inv.push(`<div class="rn44${c?'':' z'}" style="border-color:${rnC44(n)}"><b style="color:${rnC44(n)}">${rnN44(n)}</b> ×${c}<div class="mu" style="font-size:11px">${[0,1,2].map(g=>KN[R44[n-1][2+g][0]]+'+'+fmt(R44[n-1][2+g][0],R44[n-1][2+g][1])).join('｜')}</div></div>`)}
  const eqr=G.eq.map((u,si)=>{const it=u&&byU(u);if(!it)return'';const b=EQ[it.id];soFix23(it);return`<div class="card"><b style="color:${itC(it)}">${SL[b.s]}｜${itN(it)}</b> <span class="mu">${it.so.length} 孔</span><div>${soHtml23(it,1)}</div><button data-a="gmDrill" data-p='[${u}]'>打孔</button></div>`}).join('');
- $('#v-gem').innerHTML=`<div class="card"><h4>符文</h4><div class="mu">每顆符文有固定編號 1～21，號碼越大越稀有、效果越強。同一顆符文鑲在武器、防具、飾品上效果不同。3 顆同號碼可以合成下一號。裝備最多 4 個孔。</div><button class="pri27" data-a="rnMix44">一鍵合成</button> <button data-a="rwM44">符文之語圖鑑</button> <span class="mu">一鍵合成會把每種湊滿 3 顆的往上合成（鎖定的號碼不合成）</span></div>
- <div class="card"><b>符文背包</b><div class="rn44g">${inv.join('')}</div><div class="mu">合成費用：n 號 → n+1 號 花 100×n² 金幣</div></div>${eqr||'<div class="card mu">還沒有穿上裝備。</div>'}`};
+ $('#v-gem').innerHTML=`<div class="card"><h4>符文</h4><div class="mu">每顆符文有固定編號 1～21，號碼越大越稀有、效果越強。同一顆符文鑲在武器、防具、飾品上效果不同。裝備最多 4 個孔。</div><button data-a="rwM44">符文之語圖鑑</button></div>
+ <div class="card"><b>符文背包</b><div class="rn44g">${inv.join('')}</div></div>${eqr||'<div class="card mu">還沒有穿上裝備。</div>'}`};
 function rnMix44(){rnMixAll44()}
 function rwM44(){modal(rwCodex44())}
 try{UL21.gem=[12,'符文','裝備最多 4 個孔，可以鑲入 1～21 號符文。依序鑲入特定組合會啟動「符文之語」，得到特殊效果，可以在圖鑑查詢。'];['i','f','mer','gem','d'].forEach(k=>{if(SUBT[k])SUBT[k]=SUBT[k].map(x=>x[0]==='gem'?['gem','符文']:x)})}catch(x){}
@@ -5598,6 +5598,62 @@ try{CHL.unshift(['v46',VERD,'智慧新增召喚系',['智慧投滿 10 點後開�
  <li>你已經點滿的分類，保留原本的效果（第 1 個選項）。</li>
  <li>點分類卡上的第 30 點可以換選：30 級以前免費，之後花 100×等級 金幣。</li></ul><button data-a="cm">知道了</button><button data-a="go" data-p='["t"]'>去看天賦</button>`)}catch(x){}},1900)}
 try{CHL.unshift(['v47',VERD,'第 30 點三選一、終極裝備重做',['終極裝備一次只能裝備一件，拿掉承受傷害 +20%、更多傷害 +25% 與每件生命 +15%','每件終極只留自己的獨有特效，另加一組只有它有的強力終極提升（例如不朽星甲：最大生命與護甲 ×1.5）；平衡靠只能裝一件','新增 13 件終極（共 33 件）：霜誓長劍、腐王之斧、雷鳴之弓、亡骸王杖、誓約壁壘、征兆之冠、熾心胸甲、雷擎肩甲、千刃之握、歸零之帶、巨像之脛、殘影之靴、零界指環','符文之語「不朽、觀星、九重、萬象」改成其他效果，終極特效只從終極拿到','覆界之淚的兩條失效數值換成持續傷害與暴擊傷害','每類第 30 點的關鍵能力改成三選一，共 36 個選項','新加的選項包含 v45 拿掉的貼身肉搏、斬殺、必然之擊、暴擊連鎖、生生不息，以及燎原、疫潮、不死軍團等質變','換選：30 級以前免費，之後花 100×等級 金幣','已點滿 30 的存檔保留原本效果']])}catch(x){}
+
+/* ---- v48：傳說只有 1 條前綴＋自己的傳說詞條（沒有後綴） ---- */
+/* 規則對象：傳說（rar4）；以及帶著傳說詞條（非終極詞條）的傳說以下裝備。終極不變。 */
+function lg48(it){try{const b=it&&EQ[it.id];if(!b||!it.af||it.cx)return false;if(b.rar===4)return true;if(b.rar<4&&(it.mods||[]).some(m=>!String(m).startsWith('y_')))return true}catch(x){}return false}
+function pS48(f,b){const e=afEnt(f[0],b),t=f[2]||0;return(10-t)*1e3+(e&&e.v?f[1]/e.v:0)}
+/* 只留最好的一條前綴（先看階級，再看數值）；沒有前綴就補擲一條 */
+function norm48(it,mig){if(!lg48(it))return 0;const b=EQ[it.id],n0=JSON.stringify(it.af);
+ let P=it.af.filter(f=>afSide44(f[0])==='P');
+ if(P.length>1)P=[P.slice().sort((x,y)=>pS48(y,b)-pS48(x,b))[0]];
+ if(mig&&b.rar===4&&P.length){P=P.map(f=>{const a=afEnt(f[0],b),v=f[1]/.8;return[f[0],a&&a.int?Math.max(1,Math.round(v)):+v.toFixed(4),f[2]||0]})}
+ if(!P.length){const LV=Math.min(60,Math.max(b.lv,it.il||0));let K=null;try{if(b.rar>=4)K=lgTagK24(b)}catch(x){}P=rollAf44(Object.assign({},b,{rar:4}),LV,1,[],K).filter(f=>afSide44(f[0])==='P').slice(0,1)}
+ it.af=P;try{if(typeof LKS!=='undefined'&&byU(FU)===it)LKS=LKS.filter(i=>i<it.af.length)}catch(x){}
+ return JSON.stringify(it.af)!==n0?1:0}
+/* 新裝備（掉落、商店、融合結果）都經過 addItem */
+{const f=addItem;addItem=function(it){try{norm48(it)}catch(x){}return f.apply(this,arguments)}}
+/* 洗鍊後維持規則 */
+{const f=rer;rer=function(){const it=byU(FU);try{return f.apply(this,arguments)}finally{try{if(it&&norm48(it))calc()}catch(x){}}}}
+/* 舊存檔：傳說只留最好的一條前綴（舊值原本打 8 折，改回全額） */
+{const f=mig;mig=function(g){const r=f.apply(this,arguments);try{if(r&&!r.v48){r.v48=1;let n=0;(r.items||[]).forEach(it=>{try{if(norm48(it,1))n++}catch(x){}});if(n)r.v48n=n}}catch(x){console.error(x)}return r}}
+{const f=newGame;newGame=function(){const r=f.apply(this,arguments);try{if(G){G.v48=1;delete G.v48n}}catch(x){}return r}}
+{let n=0;const iv=setInterval(()=>{try{if(++n>120){clearInterval(iv);return}if(!G||!G.v48n||G.v45n||G.v46n||G.v47n||document.querySelector('#md .mod'))return;const c=G.v48n;delete G.v48n;clearInterval(iv);
+ modal(`<h3 style="margin:0">v48：傳說裝備只有 1 條前綴</h3><ul style="padding-left:18px;margin:6px 0">
+ <li>傳說裝備只有 1 條前綴，加上自己的傳說詞條，沒有後綴。</li>
+ <li>史詩維持 3 條詞綴；要多詞綴選史詩，要傳說詞條選傳說。終極不變。</li>
+ <li>傳說的前綴數值不再打 8 折。</li>
+ <li><b>你的 ${c} 件傳說已經調整</b>：每件保留最好的一條前綴（數值補回全額），其他詞綴移除。</li>
+ <li>符文合成、幻化、神化、夢染與怪物卡已經取消；裝備上已有的夢染或神化效果保留，外觀恢復原樣。</li></ul><button data-a="cm">知道了</button>`)}catch(x){}},1500)}
+/* 融合（轉移傳說詞條）：基底不是傳說也會套用同一規則，先提醒 */
+{const f=fuse;fuse=function(ok){const A=byU(FA);let was=null;try{if(A)was=lg48(A)}catch(x){}const r=f.apply(this,arguments);try{if(ok&&A&&!was&&norm48(A)){calc();R.f()}}catch(x){}return r}}
+
+/* ---- v48：取消合成（符文）、幻化、神化、夢染；刪除怪物卡 ---- */
+corrupt=function(){tip('夢染已經取消')};divine=function(){tip('神化已經取消')};
+tmM=function(){tip('幻化已經取消')};tmSet=function(){};
+gmMix=function(){tip('符文合成已經取消')};rnMixAll44=function(){tip('符文合成已經取消')};rnMix44=function(){};rnLk44=function(){};
+/* 舊存檔夢染、神化過的裝備：效果保留，不再封印 */
+sealChk=function(){return false};
+sealHtml=function(it){if(!sealed(it))return'';return`<div class="card" style="border-left:4px solid ${it.sl2==='cor'?'#b04ae0':'#ffe08a'}"><b>${SEALN[it.sl2]}（舊版效果保留）</b>${it.ca?`<br>夢染詞綴：<b style="color:#d77cff">${KN[it.ca[0]]} +${fmt(it.ca[0],it.ca[1])}</b>`:''}<div class="mu">夢染與神化已經取消；這件裝備保留得到的效果，可以照常強化、洗鍊、融合。</div></div>`};
+/* 怪物卡：不再掉落，平行世界沒有卡槽 */
+csCards25=function(){return[]};csHtml25=function(){return''};csPut25=function(){};
+try{delete UL21.card}catch(x){}
+/* 舊存檔：清掉幻化外觀與怪物卡 */
+{const f=mig;mig=function(g){const r=f.apply(this,arguments);try{if(r&&!r.v48c){r.v48c=1;(r.items||[]).forEach(it=>{if(it&&it.tm!=null)delete it.tm});delete r.tmU;delete r.cd25;if(r.tl)delete r.tl.cs25;if(r.ul21)delete r.ul21.card}}catch(x){console.error(x)}return r}}
+{const f=newGame;newGame=function(){const r=f.apply(this,arguments);try{if(G)G.v48c=1}catch(x){}return r}}
+/* 辭典：拿掉已取消的系統 */
+const GLDEL48=['外觀幻化','終極打造（冒險／穩定）','夢染與神化','怪物卡'];
+{const f=buildGL;buildGL=function(){let L=f.apply(this,arguments);try{L=L.filter(e=>!GLDEL48.includes(e[1])).map(e=>{let t=String(e[2]);
+ t=t.replace(/\n?•?[^\n]*一鍵合成[^\n]*/g,'').replace(/[；。]?\s*3 顆同號[^\n；。]*合成[^\n；。]*[；。]?/g,'；').replace(/融合與終極打造/g,'融合').replace(/、?夢染/g,'').replace(/、?神化/g,'').replace(/、?幻化/g,'').replace(/[^\n。；]*怪物卡[^\n。；]*[。；]?/g,'').replace(/；\n/g,'\n').replace(/；$/,'');
+ return[e[0],e[1],t]})}catch(x){console.error(x)}return L}}
+try{GL=null}catch(x){}
+/* 效能：背包、挑選清單、圖鑑格子裡的物品不再播放無限動畫（數百個同時重繪會讓手機卡頓），畫面外的格子延後繪製 */
+try{document.head.insertAdjacentHTML('beforeend','<style id="st48p">.g .it,.g .it::before,.g .it::after,.g .it *{animation:none!important}.g>.it{content-visibility:auto;contain-intrinsic-size:auto 100px}</style>')}catch(x){}
+
+VER='v48';try{VERD='2026-12-17'}catch(x){}
+{const f=buildGL;buildGL=function(){let L=f.apply(this,arguments);try{L.forEach(e=>{if(e[1]==='前綴與後綴'&&String(e[2]).indexOf('傳說裝備')<0)e[2]=String(e[2]).replace('• 每件裝備最多 3 條隨機詞綴','• 每件裝備最多 3 條隨機詞綴\n• 傳說裝備：只有 1 條前綴、沒有後綴，換來自己的傳說詞條；史詩有 3 條詞綴，終極不變\n• 把傳說詞條融合到傳說以下的裝備上，那件裝備也會只剩 1 條前綴')})}catch(x){console.error(x)}return L}}
+try{GL=null}catch(x){}
+try{CHL.unshift(['v48',VERD,'傳說只有 1 條前綴，移除合成、幻化、神化、夢染與怪物卡',['傳說裝備只有 1 條前綴加上自己的傳說詞條，沒有後綴；史詩維持 3 條詞綴，終極不變','傳說的前綴數值不再打 8 折','把傳說詞條融合到傳說以下的裝備上，那件裝備也會只剩 1 條前綴（確認前會提醒）','舊存檔的傳說保留最好的一條前綴（數值補回全額），其他詞綴移除','取消符文合成：高號符文只能靠掉落取得','取消幻化、神化、夢染與終極打造；舊存檔已有的夢染或神化效果保留，裝備不再封印，可以照常強化、洗鍊、融合','移除怪物卡（掉落、平行世界欄位、圖鑑）','背包效能：裝備格子不再播放無限循環的發光動畫，畫面外的格子延後繪製，手機上捲動背包更順']])}catch(x){}
 
 
 /* ===== 啟動 ===== */
