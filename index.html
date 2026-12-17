@@ -5871,6 +5871,250 @@ function mig51it(it){if(!it||typeof it!=='object')return;const dm=it.dm||0;delet
  o.push(['戰鬥','抗性與星圖','• 抗性上限 75%\n• 在星圖裡，怪物的元素傷害隨夢蝕越來越痛（夢蝕 300 時約 2.5 倍），抗性詞綴因此更重要'])}catch(x){}return o}}
 /* 第一次載入 v51：說明 */
 
+/* ===== 第 52 版：傳奇與終極的流派定位重整、星圖稀有地形（限定傳奇與終極） ===== */
+const Q52C={};const q52=k=>{Q52C[k]=(Q52C[k]||0)+1};
+const dir52=o=>!!(o&&!o.dot&&!o.al&&!o.q52);
+const tg52=(o,k)=>!!(o&&o.tg&&o.tg.includes(k));
+const XO52=t=>({q52:1,nore:1,noex:1,tg:t});
+/* --- 1. 稀有地形 --- */
+const RT52=[
+ {id:'blood',n:'血月祭壇',c:'#d0303a',i:'☾',d:'流血與暴擊'},
+ {id:'frost',n:'霜核冰窟',c:'#9fe0ff',i:'❄',d:'冰冷與冰凍'},
+ {id:'storm',n:'雷暴尖塔',c:'#ffe066',i:'ϟ',d:'閃電與麻痺'},
+ {id:'hive',n:'腐沼母巢',c:'#8fdc4f',i:'✺',d:'腐蝕與蟲群'},
+ {id:'giant',n:'星骸戰場',c:'#c9a84a',i:'⚔',d:'近戰與生命'},
+ {id:'time',n:'時隙迴廊',c:'#c9a8ff',i:'⌛',d:'冷卻與技能循環'}];
+function rtP52(k){try{const r=smR(k);if(!k||k==='0,0'||r<2)return 0;return Math.min(.12,.04+.01*r)}catch(x){return 0}}
+function rt52(k){try{k=String(k);const p=rtP52(k);if(!p)return-1;const m=smp();if(smH(m.s+'rt'+k)>=p)return-1;return Math.floor(smH(m.s+'rtt'+k)*RT52.length)%RT52.length}catch(x){return-1}}
+function rtCur52(){try{if(!tlOn())return-1;const k=smAt();return k?rt52(k):-1}catch(x){return-1}}
+/* --- 2. 新詞條（傳奇重做 8 件、終極重做 11 件、稀有地形限定 18 件） --- */
+const LG52=[
+ ['q52_frostedge','寒鋒','近戰技能命中冰冷中的敵人時，再加 1 層冰冷；近戰技能對冰凍中的敵人傷害 +40%'],
+ ['q52_charge','蓄雷','每秒累積 1 層雷能（最多 10 層）；施放閃電技能時消耗全部雷能，之後 1 秒內每層傷害 +12%'],
+ ['q52_venom','毒鏃','投射物命中腐蝕中的敵人時，再加 2 層腐蝕（同一敵人每 0.5 秒一次）；投射物對腐蝕 6 層以上的敵人傷害 +30%'],
+ ['q52_rend','噬甲','近戰技能命中有 40% 機率造成暗蝕；近戰技能對暗蝕中的敵人傷害 +35%'],
+ ['q52_banner','戰旗','每 8 秒在腳下插一面戰旗（持續 8 秒）；站在戰旗 130 範圍內，傷害 +25%、受到的傷害 -12%'],
+ ['q52_bastion','堡心','每次受到傷害累積 1 層堡心（最多 20 層）；翻滾時消耗全部堡心，對周圍 130 造成每層 30% 物理傷害〔傷害：物理｜標籤：物理、範圍、新星〕'],
+ ['q52_bone','拾骸','每次擊殺累積 1 層骸骨（最多 5 層）；下一次施放技能時消耗全部骸骨，之後 1 秒內每層傷害 +10%'],
+ ['q52_frostfire','霜焰共生','火焰技能命中有 30% 機率造成 1 層冰冷；火焰與冰冷的標籤傷害互相加總（兩邊都吃到對方的加成）'],
+ ['y_all52','萬界','身上傳說的固定詞綴數值 ×1.5；除這件以外每件已裝備的傳說，傷害 +6%（最多 4 件，+24%）'],
+ ['y_mem52','記憶連段','施放和上一個不同的技能時累積 1 層連段（最多 7 層）；連放同一個技能扣 2 層，5 秒沒施放就歸零；每層傷害 +7%'],
+ ['y_lamp52','眠星','範圍落點與新星技能傷害 ×1.6；投射物與近戰技能傷害 ×0.85'],
+ ['y_stars52','眾星','每 500 點護甲，所有傷害 +5%（沒有上限）'],
+ ['y_path52','不歸','移動時每 0.5 秒累積 1 層（最多 12 層），每層傷害 +5%；停下 1.5 秒後每 0.5 秒少 2 層'],
+ ['y_pyre52','焚盡','燃燒層數上限 +10；燃燒中的敵人死亡時，燃燒層數全部轉移給 150 內最近的敵人；火焰傷害 ×1.2'],
+ ['y_rot52','朽盡','腐蝕層數上限 +10；敵人身上每層腐蝕，使它受到的傷害 +2%（沒有上限）'],
+ ['y_tear52','覆界之淚','敵人死亡時，身上所有異常（層數與時間）擴散給 150 內最近的 3 名敵人'],
+ ['y_gaze52','星痕','每次暴擊累積 1 層星痕（最多 5 層，6 秒），每層暴擊傷害 +20%；5 層時的下一次暴擊引爆，對 120 內造成 400% 同元素傷害並清空〔傷害與標籤：跟觸發它的技能相同，另加「範圍」〕'],
+ ['y_cleave52','九重','近戰技能連續命中同一個目標時累積層數（換目標歸零）；第 9 次命中額外造成 900% 傷害並歸零〔傷害與標籤：跟觸發它的近戰技能相同〕'],
+ ['y_imm52','不朽','受到的傷害有 40% 延後在 4 秒內慢慢扣除；擊殺敵人時清掉 15% 尚未扣除的傷害'],
+ /* 稀有地形 */
+ ['y_crim','緋月','物理技能命中有 30% 機率流血；流血層數上限 +10；敵人每層流血使你對它的暴擊率 +2%；流血中的敵人死亡時爆開，對 100 內造成 150% 物理傷害並流血 3 層〔傷害：物理｜標籤：物理、範圍〕'],
+ ['rt_bstep','血契','翻滾時使 100 內的敵人流血 3 層；翻滾後 2 秒內對流血中的敵人傷害 +30%'],
+ ['rt_bmist','血霧','流血中的敵人每秒把 1 層流血傳給 60 內的 1 名敵人；對流血 5 層以上的敵人傷害 +25%'],
+ ['y_perm','永凍','任何技能命中有 20% 機率造成 1 層冰冷；冰凍時間 ×2；冰凍中的敵人受到的傷害 +40%'],
+ ['rt_crys','冰晶','敵人被冰凍時，1.5 秒後在它的位置爆開，對 90 內造成 160% 冰冷傷害並冰冷 2 層〔傷害：冰冷｜標籤：冰冷、範圍〕'],
+ ['rt_mist','寒霧','受到攻擊時使攻擊者冰冷 2 層；150 內每名冰凍中的敵人使你受到的傷害 -5%（最多 -25%）'],
+ ['y_crown','雷暴','閃電技能每命中 5 次，在目標處落下雷擊：90 內 300% 閃電傷害並必定麻痺；暴擊麻痺中的敵人時，麻痺擴散到 120 內的敵人〔傷害：閃電｜標籤：閃電、範圍〕'],
+ ['rt_rod','導雷','每移動 150 距離累積 1 層導雷（最多 4 層）；施放技能時放出全部導雷，每層對隨機敵人造成 120% 閃電傷害〔傷害：閃電｜標籤：閃電〕'],
+ ['rt_cap','電容','每 1 點魔力回復，閃電傷害 +1%（最多 +80%）；命中麻痺中的敵人回復 1% 魔力'],
+ ['y_hive','母巢','腐蝕中的敵人死亡時孵出 1 隻蟲（最多 8 隻，6 秒）；蟲每秒咬 1 次，造成 100% 腐蝕傷害並腐蝕 2 層〔傷害：腐蝕｜標籤：腐蝕、召喚物〕'],
+ ['rt_nest','蟲巢','每隻召喚物與蟲：受到的傷害 -2%、腐蝕傷害 +4%（最多 10 隻）'],
+ ['rt_spore','孢囊','腐蝕達到上限的敵人每秒額外受到 60% 腐蝕傷害，並把 1 層腐蝕傳給 90 內最近的敵人〔傷害：腐蝕｜標籤：腐蝕、持續傷害〕'],
+ ['y_titan','星骸','每 1000 點最大生命，近戰技能傷害 +8%；近戰技能命中時，40% 傷害濺射到 80 內的 1 名敵人〔傷害與標籤：跟觸發它的近戰技能相同〕'],
+ ['rt_scar','戰痕','每受到 3 次傷害，下一次技能命中必定暴擊且傷害 ×2'],
+ ['rt_break','斷星','近戰技能一次命中 3 名以上敵人時，立刻重置它的冷卻（每 2 秒最多一次）'],
+ ['y_glass','時隙','每次技能命中，其他技能的冷卻縮短 0.15 秒（每 0.1 秒最多一次）'],
+ ['rt_echo','重影','施放冷卻 5 秒以上的技能後，接下來 3 次施放其他技能時，該次 1 秒內傷害 +30%'],
+ ['rt_hand','時針','翻滾後 2 秒內，220 內的敵人被緩速']];
+LG52.forEach(a=>{if(!LGN[a[0]]){const e=a.slice();LG.push(e);LGN[a[0]]=e}else{LGN[a[0]][1]=a[1];LGN[a[0]][2]=a[2]}try{KEEP35.add(a[0])}catch(x){}});
+/* 傳奇重做：重複或偏弱的 8 件換成新效果 */
+const RW52={975:['q52_frostedge'],976:['q52_charge'],977:['q52_venom'],978:['q52_rend'],962:['q52_banner'],971:['q52_bastion'],919:['q52_bone'],894:['q52_frostfire']};
+const RWN52={975:'寂星巨劍',976:'瞬雷長杖',977:'朽毒長弓',978:'虛蝕戰斧',962:'號令軍旗',971:'堡壘之心胸甲',919:'拾骸者骨盔',894:'融冰之戒'};
+/* 終極重做：和別件重疊的 11 件 */
+const UY52={'萬界之戒':'y_all52','記憶之索':'y_mem52','眠星之燈':'y_lamp52','眾星之肩':'y_stars52','不歸之徑':'y_path52','焚盡之手':'y_pyre52','朽盡之履':'y_rot52','覆界之淚':'y_tear52','觀星之刃':'y_gaze52','九重斷斧':'y_cleave52','不朽星甲':'y_imm52'};
+const REW52=new Set();
+Object.keys(RW52).forEach(i=>{const b=EQ[+i];if(b&&b.n===RWN52[i]&&b.rar===4){b.mods=RW52[i].slice();REW52.add(+i)}});
+EQ.forEach((b,i)=>{if(b&&b.rar===5&&UY52[b.n]){b.mods=[UY52[b.n]];REW52.add(i)}});
+try{Object.assign(U47,{'萬界之戒':[['hp','x',1.2,'最大生命 ×1.2'],['ar','x',1.2,'護甲 ×1.2']],'記憶之索':[['cdm','x',.8,'冷卻時間 ×0.8'],['mpr','x',1.5,'魔力回復 ×1.5']],'眠星之燈':[['area','+',.4,'技能範圍 +40%'],['mp','x',1.4,'魔力上限 ×1.4']],'眾星之肩':[['ar','x',1.6,'護甲 ×1.6'],['hp','x',1.2,'最大生命 ×1.2']],'不歸之徑':[['mv','+',.25,'移動速度 +25%'],['as','x',1.15,'攻擊速度 ×1.15']],'焚盡之手':[['sdur','+',.5,'異常持續 +50%'],['dotm','x',1.3,'持續傷害 ×1.3']],'覆界之淚':[['sdur','+',.6,'異常持續 +60%'],['area','+',.2,'技能範圍 +20%']]})}catch(x){}
+/* --- 3. 稀有地形限定裝備 --- */
+const XI52=[
+ [0,0,'緋月之鐮',5,'y_crim',1035,['tb_phys','critd'],'祭壇上的月亮是紅的，鐮刃也是。'],
+ [0,8,'血契長靴',4,'rt_bstep',943,['mv','tb_phys'],'每走一步，都在跟誰立約。'],
+ [0,2,'血霧頭冠',4,'rt_bmist',945,['tb_phys','crit'],'霧是溫的。'],
+ [1,3,'永凍之心',5,'y_perm',1040,['dr','tb_ice'],'心跳停了，冰還在長。'],
+ [1,2,'冰晶頭冠',4,'rt_crys',945,['tb_ice','tb_area'],'每一根冰刺都記得自己凍住過誰。'],
+ [1,1,'寒霧之盾',4,'rt_mist',874,['dr','th'],'盾面永遠結著一層霜。'],
+ [2,2,'雷暴王冠',5,'y_crown',1039,['tb_elec','crit'],'塔頂的雷，認得戴冠的人。'],
+ [2,8,'導雷長靴',4,'rt_rod',943,['mv','tb_elec'],'鞋底嵌著塔上拆下來的避雷針。'],
+ [2,1,'電容法典',4,'rt_cap',875,['mpr','tb_elec'],'翻開時會劈啪作響。'],
+ [3,1,'母巢聖匣',5,'y_hive',981,['tb_corr','tb_minion'],'匣子裡有東西在動。'],
+ [3,3,'蟲巢胸甲',4,'rt_nest',942,['dr','tb_corr'],'甲殼的縫隙裡住著一整窩。'],
+ [3,8,'孢囊長靴',4,'rt_spore',943,['mv','tb_corr'],'踩過的地方會長出東西。'],
+ [4,0,'星骸巨劍',5,'y_titan',1034,['tb_melee','th'],'從墜落的巨人胸口拔出來的劍。'],
+ [4,1,'戰痕之盾',4,'rt_scar',874,['th','critd'],'每道刮痕都是一次沒倒下。'],
+ [4,0,'斷星重斧',4,'rt_break',978,['tb_melee','as'],'斧刃上有一顆星的缺口。'],
+ [5,1,'時隙沙漏',5,'y_glass',1022,['cdr','ds'],'沙往上流。'],
+ [5,3,'重影長袍',4,'rt_echo',942,['cdr','ds'],'穿上它，總覺得有人慢你一步跟著。'],
+ [5,8,'時針之靴',4,'rt_hand',943,['mv','cdr'],'走得越快，周圍越慢。']];
+const XU52={'緋月之鐮':[['crit','x',1.3,'暴擊率 ×1.3'],['cmul','+',.5,'暴擊傷害 +50%']],'永凍之心':[['hp','x',1.3,'最大生命 ×1.3'],['sdur','+',.4,'異常持續 +40%']],'雷暴王冠':[['as','x',1.2,'攻擊速度 ×1.2'],['crit','x',1.25,'暴擊率 ×1.25']],'母巢聖匣':[['mcap','+',2,'召喚物上限 +2'],['dotm','x',1.3,'持續傷害 ×1.3']],'星骸巨劍':[['hp','x',1.25,'最大生命 ×1.25'],['ar','x',1.3,'護甲 ×1.3']],'時隙沙漏':[['cdm','x',.8,'冷卻時間 ×0.8'],['mpr','x',1.5,'魔力回復 ×1.5']]};
+const XID52=[];
+(function(){try{XI52.forEach(([t,s,nm,rar,key,tp,ks,lore])=>{if(EQ.some(b=>b&&b.n===nm))return;let T0=EQ[tp];if(!T0||T0.s!==s)T0=EQ.filter(b=>b&&b.rar===rar&&b.s===s&&!b.cut35).sort((a,c)=>c.lv-a.lv)[0];
+  const sc={},a=BS[s]?BS[s](T0.lv):null,c=BS[s]?BS[s](60):null,g=GBM(60,rar)/GBM(T0.lv,rar),bb={};for(const k in T0.b){const r=a&&c&&a[k]?c[k]/a[k]:1;bb[k]=+(T0.b[k]*(T0.lv<60?r*g:1)).toFixed(3)}
+  const fv=k=>{const v=(EFV[k]||.1)*FS[rar]*(1+60/90)*1.5;return+(k==='rg'||k==='mpr'?v.toFixed(1):v.toFixed(3))};const fx=ks.map(k=>[k,fv(k)]);
+  const b={id:String(EQ.length+1).padStart(3,'0'),n:nm,s,rar,lv:60,b:bb,fx,home:'x52',wt:s===0?T0.wt:'',ot:s===1?T0.ot:'',mods:[key],tags:[...new Set(fx.map(f=>f[0].startsWith('tb_')?'標籤傷害':'傷害'))],src:['星圖稀有地形「'+RT52[t].n+'」限定'],uq:true,th:T0.th,z:T0.z,ex:false,lore,lt:rar===5?3:1,rt52:t};
+  EQ.push(b);XID52.push(EQ.length-1);if(rar===5&&XU52[nm])U47[nm]=XU52[nm]})}catch(x){console.error('XI52',x)}})();
+let HW52=1.5;const xI52=t=>XID52.filter(i=>EQ[i].rt52===t);
+/* 限定裝備不出現在商人、星燼兌換、隨機終極之外的地方 */
+function hide52(f,th,args){const sv=XID52.map(i=>[i,EQ[i].rar,EQ[i].lv]);XID52.forEach(i=>{EQ[i].rar=9;EQ[i].lv=99});try{return f.apply(th,args)}finally{sv.forEach(([i,r,l])=>{EQ[i].rar=r;EQ[i].lv=l})}}
+['merRoll','merBuy','eyeWin23','tlShopM'].forEach(n=>{try{const f=window[n]||eval(n);if(typeof f!=='function')return;const g=function(){return hide52(f,this,arguments)};eval(n+'=g')}catch(x){}});
+try{const f=R.mer;R.mer=function(){return hide52(f,this,arguments)}}catch(x){}
+{const f=homeN;homeN=function(b){if(b&&b.rt52!==undefined)return'稀有地形「'+RT52[b.rt52].n+'」';return f.apply(this,arguments)}}
+try{const f=dropInfo;dropInfo=function(b){if(b&&b.rt52!==undefined){const t=RT52[b.rt52];return['只在星圖的稀有地形「'+t.n+'」（地圖上標 '+t.i+'）掉落：怪物掉落、隨機終極與界主獎勵','第一次打倒該地形的界主必得 1 件限定傳說，25% 機率另得限定終極']}return f.apply(this,arguments)}}catch(x){}
+/* 掉落：在稀有地形裡，限定傳說加入傳說池、終極另擲一次 */
+{const f=poolFor;poolFor=function(r,z,slot,L){const o=f.apply(this,arguments);try{const t=rtCur52();if(t>=0&&(r===4||r===5)){xI52(t).forEach(i=>{const b=EQ[i];if(b.rar===r&&r===4&&(slot===undefined||slot<0||b.s===slot)&&!o.includes(b))o.push(b)})}}catch(x){}return o}}
+{const f=homeW;homeW=function(b){if(b&&b.rt52!==undefined)return rtCur52()===b.rt52?HW52:0;return f.apply(this,arguments)}}
+{const f=dropGear;dropGear=function(w,boss){try{if(rtCur52()>=0&&w){w=w.slice();w[3]*=1.25;w[4]*=1.5}}catch(x){}return f.call(this,w,boss)}}
+function xGive52(i,why){try{const it=genItem(i,60);addItem(it);const b=EQ[i];G.st52=(G.st52||0)+1;ban(why+b.n,RC[b.rar]);logm(why+b.n,RC[b.rar]);q52('xgive');return it}catch(x){return null}}
+{const f=myRoll39;myRoll39=function(){const r=f.apply(this,arguments);try{const t=rtCur52();if(t>=0){let p=MYP39;try{const D=smD38();if(D>0)p*=1+.08*D}catch(x){}if(rnd()<p){const u=xI52(t).filter(i=>EQ[i].rar===5);if(u.length)xGive52(pick(u),'稀有地形掉落終極：')}}}catch(x){}return r}}
+{const f=tlBossWin;tlBossWin=function(e){const t=rtCur52(),k=smAt();const r=f.apply(this,arguments);try{if(t>=0&&k){const n=smN(k),L=xI52(t).filter(i=>EQ[i].rar===4),U=xI52(t).filter(i=>EQ[i].rar===5);const first=!n.rw52;n.rw52=(n.rw52||0)+1;
+  if((first||rnd()<.3)&&L.length)xGive52(pick(L),'稀有地形界主：');if(rnd()<(first?.25:.05)&&U.length)xGive52(pick(U),'稀有地形界主掉落終極：')}rtSeen52()}catch(x){}return r}}
+/* 怪物：稀有地形裡生命 +25% */
+{const f=mkE;mkE=function(){const e=f.apply(this,arguments);try{if(e&&rtCur52()>=0){e.hp=Math.round(e.hp*1.25);if(e.mh)e.mh=Math.round(e.mh*1.25);else e.mh=e.hp}}catch(x){}return e}}
+/* 進入、發現 */
+{const f=smGo;smGo=function(k){const r=f.apply(this,arguments);try{const t=rt52(k);if(t>=0&&smAt()===String(k)){ban('進入稀有地形：'+RT52[t].n,RT52[t].c);logm('稀有地形「'+RT52[t].n+'」：怪物生命 +25%，傳說掉率 ×1.5，有這裡才掉的傳說與終極',RT52[t].c)}}catch(x){}return r}}
+function rtSeen52(){try{if(!G||!G.star||!G.tl)return;const m=smp();m.rs52=m.rs52||[];const V=smVis(),F=smFog(V);const nw=[...V,...F].filter(k=>rt52(k)>=0&&!m.rs52.includes(k));nw.forEach(k=>m.rs52.push(k));if(nw.length){const t=RT52[rt52(nw[0])];ban('發現稀有地形：'+t.n,t.c);logm('星圖上出現稀有地形「'+t.n+'」'+(nw.length>1?'等 '+nw.length+' 處':'')+'（'+t.i+' 標示）',t.c)}return nw.length}catch(x){return 0}}
+/* 星圖標示 */
+{const f=smCard;smCard=function(){let h=f.apply(this,arguments);try{rtSeen52();h=h.replace(/<button class="sm38n([^"]*)" data-a="smM" data-p='\["([^"]+)"\]' style="([^"]*)">/g,(a,c,k,st)=>{const t=rt52(k);if(t<0)return a;const R=RT52[t];return`<button class="sm38n${c} rt52" data-a="smM" data-p='["${k}"]' style="${st};--rc:${R.c}"><span class="rt52o"></span><i class="rt52i">${R.i}</i>`});
+  {const lg='<div class="mu rt52l">稀有地形：'+RT52.map(t=>`<b style="color:${t.c}">${t.i}</b>${t.n}`).join('　')+'</div>';h=h.includes('<div id="sm38w">')?h.replace('<div id="sm38w">',lg+'<div id="sm38w">'):h+lg}}catch(x){}return h}}
+{const f=smM;smM=function(k){const r=f.apply(this,arguments);try{const t=rt52(k),m=$('#md .mod');if(t>=0&&m&&smVis().has(String(k))){const R=RT52[t],L=xI52(t);m.innerHTML=m.innerHTML.replace('</h3>',`</h3><div class="card" style="border-left:4px solid ${R.c}"><b style="color:${R.c}">${R.i} 稀有地形：${R.n}</b>（${R.d}）<div class="mu">怪物生命 +25%｜史詩掉率 ×1.25、傳說掉率 ×1.5｜第一次打倒界主必得 1 件限定傳說</div><div>${L.map(i=>`<span style="color:${RC[EQ[i].rar]}">${EQ[i].n}</span>`).join('、')}</div></div>`)}}catch(x){}return r}}
+/* --- 4. 流派 --- */
+const B52={burn:'燃燒',ice:'冰封',shock:'雷霆',corr:'腐蝕',bleed:'流血',ail:'異常交織',react:'元素互動',crit:'暴擊',proj:'投射彈幕',melee:'近戰重擊',dodge:'翻滾',move:'疾行',tank:'堅壁',shield:'護盾',minion:'召喚',cycle:'技能循環',big:'落點範圍',wind:'風暴',aura:'光環號令',rune:'符文',legend:'傳奇共鳴',boss:'獵首',speed:'千刃',low:'瀕死'};
+const KB52={tri:'proj',o_gear:'proj',o_dawn:'proj',x35_ret:'proj',x35_boom:'proj',k_burn:'burn',o_dragon:'burn',k_shock:'shock',n_chain:'shock',o_magnet:'shock',q52_charge:'shock',k_bleed:'bleed',chan:'big',x35_ar:'big',g_met:'big',n_soul:'big',m_critret:'crit',m_lucky:'crit',burst:'crit',n_beat:'crit',shadow:'dodge',m_phantom:'dodge',o_rift:'dodge',o_seer:'dodge',x_bat:'dodge',k_chill:'ice',o_icebr:'ice',o_zero:'ice',q52_frostedge:'ice',q52_frostfire:'ice',x_ghost:'ice',retal:'tank',undead:'tank',o_still:'tank',o_charge:'tank',o_ashrobe:'tank',q52_bastion:'tank',x_worm:'tank',lord:'minion',o_brood:'minion',o_host:'minion',storm:'move',o_trail:'move',aura2:'aura',q52_banner:'aura',r_darkfire:'react',r_plasma:'react',nochain:'react',r_frostbite:'react',r_super:'react',r_toxarc:'react',r_void:'react',k_decay:'corr',k_corr:'corr',m_plague:'corr',o_spore:'corr',q52_venom:'corr',q52_rend:'corr',x35_db:'corr',blood:'low',r_infuse:'low',m_glass:'low',n_rage2:'low',o_pool:'low',n_echo:'cycle',n_star:'cycle',q52_bone:'cycle',o_replay:'cycle',x35_as:'cycle',x35_hp:'melee',o_redmoon:'melee',x35_spl:'melee',n_focus:'speed',o_over:'speed',o_feast:'shield',o_mark:'boss',w_cyc:'wind',w_dust:'wind',g_five:'rune',
+ y_omni:'react',y_end:'proj',y_world:'melee',y_imm52:'tank',y_heart:'ail',y_all52:'legend',y_oath:'dodge',y_eye:'wind',y_legion:'aura',y_fate:'rune',y_pyre52:'burn',y_rot52:'corr',y_gaze52:'crit',y_cleave52:'melee',y_sea:'cycle',y_mem52:'cycle',y_stars52:'tank',y_path52:'move',y_lamp52:'big',y_tear52:'ail',y_frost47:'ice',y_rotaxe:'corr',y_thunder:'shock',y_lich:'minion',y_bulwark:'tank',y_omen:'cycle',y_ember:'low',y_storm47:'shock',y_blades:'speed',y_zero47:'shield',y_colossus:'tank',y_blink:'dodge',y_null:'boss',
+ y_crim:'bleed',rt_bstep:'bleed',rt_bmist:'bleed',y_perm:'ice',rt_crys:'ice',rt_mist:'ice',y_crown:'shock',rt_rod:'shock',rt_cap:'shock',y_hive:'minion',rt_nest:'minion',rt_spore:'corr',y_titan:'melee',rt_scar:'melee',rt_break:'melee',y_glass:'cycle',rt_echo:'cycle',rt_hand:'dodge'};
+const bOf52=b=>{const ks=(b&&b.mods||[]).map(m=>KB52[m]).filter(Boolean);return ks[0]||null};
+const actB52=b=>b&&!b.cut35&&b.rar>=4;
+function bCore52(id){return EQ.filter(b=>b&&b.rar===5&&bOf52(b)===id).map(b=>b.n)}
+function bLeg52(id){return EQ.filter(b=>b&&b.rar===4&&actB52(b)&&(b.mods||[]).some(m=>KB52[m]===id)).map(b=>b.n)}
+function bLine52(b){const id=bOf52(b);if(!id)return'';if(b.rar===5){const l=bLeg52(id);return`<div class="card" style="border-left:4px solid #ff5ad0"><b style="color:#ff5ad0">流派核心：${B52[id]}</b><div class="mu">搭配傳奇：${l.slice(0,6).join('、')||'—'}${l.length>6?'…等 '+l.length+' 件':''}</div></div>`}
+ const ids=[...new Set((b.mods||[]).map(m=>KB52[m]).filter(Boolean))];return ids.map(x=>`<div class="card" style="border-left:4px solid #e88b3a"><b style="color:#e88b3a">流派：${B52[x]}</b><div class="mu">核心終極：${bCore52(x).join('、')||'—'}</div></div>`).join('')}
+{const f=itM;itM=function(u){const r=f.apply(this,arguments);try{const it=byU(u),m=$('#md .mod');if(it&&m){const b=EQ[it.id];if(b.rar>=4){let h=m.innerHTML;const x=bLine52(b);if(x&&!h.includes('流派'))h=h.replace('</h3>','</h3>'+x);if(b.rt52!==undefined){const t=RT52[b.rt52];h=h.replace('</h3>',`</h3><div class="mu" style="color:${t.c}">${t.i} 稀有地形「${t.n}」限定</div>`)}m.innerHTML=h}}}catch(x){}return r}}
+/* --- 5. 效果 --- */
+const nLeg52=()=>{try{return G.eq.filter(u=>{const it=u&&byU(u);return it&&EQ[it.id].rar===4}).length}catch(x){return 0}};
+let YALL52=0;
+{const f=calc;calc=function(){try{YALL52=G&&G.eq?G.eq.some(u=>{const it=u&&byU(u);return it&&(it.mods||EQ[it.id].mods||[]).includes('y_all52')}):0}catch(x){YALL52=0}return f.apply(this,arguments)}}
+{const f=istat;istat=function(it){const g=f.apply(this,arguments);try{if(YALL52&&EQ[it.id].rar===4&&it.af&&G.eq.includes(it.u)){it.af.forEach(a=>{if(a[3]===1)g[a[0]]=(g[a[0]]||0)+a[1]*.5})}}catch(x){}return g}}
+{const f=k19Fin;k19Fin=function(S0){f.apply(this,arguments);try{const L=S0.lg||{};if(L.q52_frostfire&&S0.tb){const a=S0.tb.fire||0,b=S0.tb.ice||0;S0.tb.fire=S0.tb.ice=a+b}}catch(x){}}}
+const capB52=()=>(S.lg.k_burn?10:5)+(S.ks.q_fheart?3:0);
+const capC52=()=>(S.lg.k_corr?10:6)+(S.sx.cpc||0)+(S.ks.q_bone?5:0)+(S.lg.y_rot52?10:0);
+let BN52=null,W52=[],CR52=[],CST52=null;
+const inBn52=()=>!!(BN52&&T<BN52.t&&Math.hypot(P.x-BN52.x,P.y-BN52.y)<130);
+{const f=applyS;applyS=function(e,st,n,o){if(!e||e.hp<=0||e.crys)return f.apply(this,arguments);const fz0=e.fz||0,b0=e.bn?e.bn.s:0,c0=e.ps?e.ps.s:0,l0=e.bl?e.bl.s:0;const r=f.apply(this,arguments);try{const L=S.lg||{},k=n||1;
+  if(st==='burn'&&L.y_pyre52&&e.bn){const t=Math.min(capB52()+10,b0+k);if(e.bn.s<t){e.bn.s=t;q52('y_pyre52c')}}
+  if(st==='corr'&&L.y_rot52&&e.ps){const t=Math.min(capC52(),c0+k);if(e.ps.s<t){e.ps.s=t;q52('y_rot52c')}}
+  if(st==='bleed'&&L.y_crim&&e.bl){const t=Math.min(15,l0+k);if(e.bl.s<t){e.bl.s=t;q52('rt_crimc')}}
+  if(fz0<=0&&e.fz>0){if(L.y_perm){e.fz*=2;q52('rt_permf')}if(L.rt_crys){CR52.push({x:e.x,y:e.y,t:T+1.5});q52('rt_crys')}}}catch(x){}return r}}
+{const f=k20M;k20M=function(e,el,o){let m=f.apply(this,arguments);try{const L=S.lg||{};if(!e)return m;const me=tg52(o,'melee'),pj=tg52(o,'proj');
+  if(L.q52_frostedge&&me&&e.fz>0){m*=1.4;q52('q52_frostedge_m')}
+  if(L.q52_charge&&T<(P.cg52T||0))m*=1+.12*(P.cg52n||0);
+  if(L.q52_venom&&pj&&e.ps&&e.ps.t>0&&e.ps.s>=6){m*=1.3;q52('q52_venom_m')}
+  if(L.q52_rend&&me&&e.dk>0){m*=1.35;q52('q52_rend_m')}
+  if(L.q52_banner&&inBn52()){m*=1.25;q52('q52_banner_m')}
+  if(L.q52_bone&&T<(P.bn52T||0))m*=1+.1*(P.bn52n||0);
+  if(L.y_all52)m*=1+.06*Math.min(4,nLeg52());
+  if(L.y_mem52)m*=1+.07*(P.mm52||0);
+  if(L.y_lamp52){if(tg52(o,'ground')||tg52(o,'nova'))m*=1.6;else if(pj||me)m*=.85}
+  if(L.y_stars52)m*=1+.05*Math.floor((S.ar||0)/500);
+  if(L.y_path52)m*=1+.05*(P.pt52||0);
+  if(L.y_pyre52&&el==='fire')m*=1.2;
+  if(L.y_rot52&&e.ps&&e.ps.t>0)m*=1+.02*e.ps.s;
+  if(L.rt_bstep&&e.bl&&e.bl.t>0&&T<(P.bs52T||0))m*=1.3;
+  if(L.rt_bmist&&e.bl&&e.bl.t>0&&e.bl.s>=5)m*=1.25;
+  if(L.y_perm&&e.fz>0)m*=1.4;
+  if(L.rt_cap&&el==='elec')m*=1+Math.min(.8,.01*(S.mpr||0));
+  if(L.rt_nest&&el==='corr')m*=1+.04*Math.min(10,AL.length+W52.length);
+  if(L.y_titan&&me)m*=1+.08*Math.floor((S.hp||0)/1000);
+  if(L.rt_scar&&P.sc52&&dir52(o)){m*=2;P.sc52=0;q52('rt_scar_m')}
+  if(L.rt_echo&&T<(P.ec52w||0))m*=1.3}catch(x){}return m}}
+{const f=k19D;k19D=function(e){let m=f.apply(this,arguments);try{const L=S.lg||{};if(L.q52_banner&&inBn52())m*=.88;
+  if(L.rt_mist){const n=EN.filter(q=>q.hp>0&&q.fz>0&&Math.hypot(q.x-P.x,q.y-P.y)<150).length;if(n)m*=1-Math.min(.25,.05*n)}
+  if(L.rt_nest)m*=1-.02*Math.min(10,AL.length+W52.length)}catch(x){}return m}}
+{const f=k19Cr;k19Cr=function(e){let c=f.apply(this,arguments);try{if(S.lg.y_crim&&e&&e.bl&&e.bl.t>0)c+=.02*e.bl.s}catch(x){}return c}}
+{const f=k19CD;k19CD=function(e){let c=f.apply(this,arguments);try{if(S.lg.y_gaze52&&T<(P.gz52T||0))c+=.2*(P.gz52n||0)}catch(x){}return c}}
+{const f=k19H;k19H=function(e,v,el,cr,m,o){f.apply(this,arguments);try{const L=S.lg||{};if(!e||e.crys||!o)return;const d=dir52(o),me=tg52(o,'melee');if(!d)return;
+  if(L.q52_frostedge&&me&&e.hp>0&&e.ch&&e.ch.s>0){applyS(e,'chill',1,{});q52('q52_frostedge')}
+  if(L.q52_venom&&tg52(o,'proj')&&e.hp>0&&e.ps&&e.ps.t>0&&T>=(e.vn52||0)){e.vn52=T+.5;applyS(e,'corr',2,{});q52('q52_venom')}
+  if(L.q52_rend&&me&&e.hp>0&&rnd()<.4){applyS(e,'decay',1,{});q52('q52_rend')}
+  if(L.q52_frostfire&&el==='fire'&&e.hp>0&&rnd()<.3){applyS(e,'chill',1,{});q52('q52_frostfire')}
+  if(L.y_gaze52&&cr){if(T>=(P.gz52T||0))P.gz52n=0;if((P.gz52n||0)>=5){P.gz52n=0;P.gz52T=0;boom(e.x,e.y,120,4,el,'星痕',[el,'area']);q52('y_gaze52_boom')}else{P.gz52n=(P.gz52n||0)+1;P.gz52T=T+6;q52('y_gaze52')}}
+  if(L.y_cleave52&&me&&o.sk){if(P.cv52e!==e){P.cv52e=e;P.cv52n=0}P.cv52n=(P.cv52n||0)+1;if(P.cv52n>=9){P.cv52n=0;if(e.hp>0){ft(e.x,e.y-30,'九重','#ffd34d',true);hitE(e,9,el,XO52(o.tg));q52('y_cleave52')}}}
+  if(L.y_crim&&el==='phys'&&e.hp>0&&rnd()<.3){applyS(e,'bleed',1,{});q52('y_crim')}
+  if(L.y_perm&&e.hp>0&&rnd()<.2){applyS(e,'chill',1,{});q52('y_perm')}
+  if(L.y_crown&&el==='elec'&&o.sk){P.cr52n=(P.cr52n||0)+1;if(P.cr52n>=5){P.cr52n=0;const x=e.x,y=e.y;boom(x,y,90,3,'elec','雷暴',['elec','area']);EN.forEach(q=>{if(q.hp>0&&Math.hypot(q.x-x,q.y-y)<90)applyS(q,'shock',1,{})});q52('y_crown')}
+   if(cr&&e.shk>0){near19(e,120).forEach(q=>applyS(q,'shock',1,{}));q52('rt_crown_sp')}}
+  if(L.rt_cap&&e.shk>0&&T>=(P.cp52T||0)){P.cp52T=T+.2;P.mp=Math.min(S.mp,P.mp+S.mp*.01);q52('rt_cap')}
+  if(L.y_titan&&me&&o.sk){const q=near19(e,80,1)[0];if(q){hitE(q,m*.4,el,XO52(o.tg));q52('y_titan')}}
+  if(L.rt_break&&me&&o.sk&&CST52&&CST52.sk===o.sk){CST52.s.add(e);if(CST52.s.size>=3&&T>=(P.bk52T||0)){P.bk52T=T+2;P.cd[o.sk]=0;CST52.s=new Set();ft(P.x,P.y-30,'斷星：冷卻重置','#c9a84a');q52('rt_break')}}
+  if(L.y_glass&&o.sk&&T>=(P.gl52T||0)){P.gl52T=T+.1;for(const k in P.cd)if(k!==o.sk&&P.cd[k]>0&&P.cd[k]<50)P.cd[k]=Math.max(0,P.cd[k]-.15);q52('y_glass')}}catch(x){}}}
+{const f=killE;killE=function(e){const was=!e||e.dc||e.crys;const sv=e&&!was?{bn:e.bn&&e.bn.t>0?{s:e.bn.s,t:e.bn.t}:null,ps:e.ps&&e.ps.t>0?{s:e.ps.s,t:e.ps.t}:null,bl:e.bl&&e.bl.t>0?{s:e.bl.s,t:e.bl.t}:null,ch:e.ch&&e.ch.s>0?{s:e.ch.s,t:e.ch.t}:null,shk:e.shk||0,dk:e.dk||0}:null;const r=f.apply(this,arguments);try{if(was||!sv||!e.dc)return r;const L=S.lg||{};
+  if(L.q52_bone){P.bo52=Math.min(5,(P.bo52||0)+1);q52('q52_bone_k')}
+  if(L.y_pyre52&&sv.bn){const q=near19(e,150,1)[0];if(q){applyS(q,'burn',sv.bn.s,{});q52('y_pyre52')}}
+  if(L.y_tear52){const qs=EN.filter(q=>q!==e&&q.hp>0&&!q.crys&&Math.hypot(q.x-e.x,q.y-e.y)<150).sort((a,b)=>Math.hypot(a.x-e.x,a.y-e.y)-Math.hypot(b.x-e.x,b.y-e.y)).slice(0,3);let n=0;qs.forEach(q=>{['bn','ps','bl'].forEach(k=>{if(sv[k]){q[k]=q[k]||{s:0,t:0};q[k].s=Math.max(q[k].s,sv[k].s);q[k].t=Math.max(q[k].t,sv[k].t);n++}});if(sv.ch){q.ch=q.ch||{s:0,t:0};q.ch.s=Math.max(q.ch.s,Math.min(2,sv.ch.s));q.ch.t=Math.max(q.ch.t,sv.ch.t);n++}if(sv.shk>0){q.shk=Math.max(q.shk||0,sv.shk);n++}if(sv.dk>0){q.dk=Math.max(q.dk||0,sv.dk);n++}});if(n){ring(e.x,e.y,150,'#c9a8ff',.4);q52('y_tear52')}}
+  if(L.y_imm52&&P.im52>0){P.im52*=.85;q52('y_imm52_k')}
+  if(L.y_crim&&sv.bl){const x=e.x,y=e.y;boom(x,y,100,1.5,'phys','緋月',['phys','area']);EN.forEach(q=>{if(q.hp>0&&Math.hypot(q.x-x,q.y-y)<100)applyS(q,'bleed',3,{})});q52('rt_crim_boom')}
+  if(L.y_hive&&sv.ps&&W52.length<8){W52.push({x:e.x,y:e.y,t:6,a:0});q52('y_hive')}}catch(x){}return r}}
+{const f=cast;cast=function(n,fc,rp){const L=S.lg||{};let el=null;try{el=sm(n).el}catch(x){}const sv=[P.cg52n,P.cg52T,P.cg52,P.bn52n,P.bn52T,P.bo52,P.ec52,P.ec52w];
+  try{if(!rp){if(L.q52_charge&&el==='elec'&&(P.cg52||0)>=1){P.cg52n=Math.floor(P.cg52);P.cg52T=T+1;P.cg52=0}if(L.q52_bone&&(P.bo52||0)>0){P.bn52n=P.bo52;P.bn52T=T+1;P.bo52=0}if(L.rt_echo&&(P.ec52||0)>0&&n!==P.ec52s){P.ec52w=T+1;P.ec52--}if(L.rt_break)CST52={sk:n,s:new Set()}}}catch(x){}
+  const r=f.apply(this,arguments);
+  try{if(!r){[P.cg52n,P.cg52T,P.cg52,P.bn52n,P.bn52T,P.bo52,P.ec52,P.ec52w]=sv;return r}if(rp||(P.chn&&P.chn.n===n))return r;
+   if(L.q52_charge&&el==='elec'&&T<(P.cg52T||0)&&P.cg52n)q52('q52_charge');
+   if(L.q52_bone&&T<(P.bn52T||0)&&P.bn52n)q52('q52_bone');
+   if(L.y_mem52){if(P.mm52s!==undefined&&n===P.mm52s)P.mm52=Math.max(0,(P.mm52||0)-2);else P.mm52=Math.min(7,(P.mm52||0)+1);P.mm52s=n;P.mm52L=T;q52('y_mem52')}
+   if(L.rt_echo){let cd=0;try{cd=sm(n).cd||0}catch(x){}if(cd>=5){P.ec52=3;P.ec52s=n;q52('rt_echo')}}
+   if(L.rt_rod&&(P.rd52||0)>0){let k=P.rd52;P.rd52=0;const pool=EN.filter(q=>q.hp>0&&!q.crys&&Math.hypot(q.x-P.x,q.y-P.y)<300);while(k-->0&&pool.length){const q=pick(pool);DD.push({a:[P.x,P.y,q.x,q.y],t:.25});hitE(q,1.2,'elec',XO52(['elec']))}q52('rt_rod')}}catch(x){}return r}}
+{const f=dodge;dodge=function(){const c0=P?P.dcd:1;const r=f.apply(this,arguments);try{if(!P||!(c0<=0&&P.dcd>0))return r;const L=S.lg||{};
+  if(L.q52_bastion&&(P.bs52||0)>0){boom(P.x,P.y,130,.3*P.bs52,'phys','堡心',['phys','area','nova']);P.bs52=0;q52('q52_bastion')}
+  if(L.rt_bstep){EN.forEach(q=>{if(q.hp>0&&!q.crys&&Math.hypot(q.x-P.x,q.y-P.y)<100)applyS(q,'bleed',3,{})});P.bs52T=T+2;q52('rt_bstep')}
+  if(L.rt_hand){P.hd52T=T+2;ring(P.x,P.y,220,'#c9a8ff',.5);q52('rt_hand')}}catch(x){}return r}}
+let IM52=0;
+{const f=hurtP;hurtP=function(raw,src,e,pure){if(!P||P.dead>0)return f.apply(this,arguments);const L=S.lg||{},h0=P.hp;let r;
+  if(L.y_imm52&&!pure&&!IM52&&raw>0){r=f.call(this,raw*.6,src,e,pure);const lost=h0-P.hp;if(lost>0){P.im52=(P.im52||0)+lost*(.4/.6);q52('y_imm52')}}else r=f.apply(this,arguments);
+  try{if(!pure&&!IM52&&P.hp<h0){if(L.q52_bastion){P.bs52=Math.min(20,(P.bs52||0)+1);q52('q52_bastion_s')}if(L.rt_scar){P.sh52=(P.sh52||0)+1;if(P.sh52>=3){P.sh52=0;P.fc=true;P.sc52=1;q52('rt_scar')}}if(L.rt_mist&&e&&e.hp>0){applyS(e,'chill',2,{});q52('rt_mist')}}}catch(x){}return r}}
+{const f=k17Mv;k17Mv=function(dx,dy){f.apply(this,arguments);try{if(S.lg&&S.lg.rt_rod){P.rdD=(P.rdD||0)+Math.hypot(dx,dy);while(P.rdD>=150){P.rdD-=150;if((P.rd52||0)<4){P.rd52=(P.rd52||0)+1;q52('rt_rod_s')}}}}catch(x){}}}
+{const f=k22Tick;k22Tick=function(dt){f.apply(this,arguments);try{if(!P||!G||P.dead>0)return;const L=S.lg||{};
+  if(L.q52_charge)P.cg52=Math.min(10,(P.cg52||0)+dt);
+  if(L.q52_banner){if(!BN52||T>=BN52.t){BN52={x:P.x,y:P.y,t:T+8};q52('q52_banner')}if(BN52)ring(BN52.x,BN52.y,130,'#e7bd4b',.3)}else BN52=null;
+  if(L.y_mem52&&T-(P.mm52L||0)>5)P.mm52=0;
+  if(L.y_path52){if(T-(P.mvT===undefined?-9:P.mvT)<.35){P.pa52=(P.pa52||0)+dt;P.ps52=T;while(P.pa52>=.5){P.pa52-=.5;P.pt52=Math.min(12,(P.pt52||0)+1);q52('y_path52')}}else if(T-(P.ps52||0)>1.5){P.pd52=(P.pd52||0)+dt;while(P.pd52>=.5){P.pd52-=.5;P.pt52=Math.max(0,(P.pt52||0)-2)}}}else P.pt52=0;
+  if(L.y_imm52&&P.im52>0){const d=Math.min(P.im52,Math.max(P.im52*dt/2,S.hp*.002));P.im52-=d;IM52=1;try{hurtP(d,'延遲',null,true)}finally{IM52=0}q52('y_imm52_d')}else if(!L.y_imm52)P.im52=0;
+  P.t52=(P.t52||0)+dt;const sec=P.t52>=1;if(sec)P.t52-=1;
+  if(sec&&L.rt_bmist){EN.forEach(e=>{if(e.hp>0&&e.bl&&e.bl.t>0){const q=near19(e,60,1)[0];if(q){applyS(q,'bleed',1,{});q52('rt_bmist')}}})}
+  if(sec&&L.rt_spore){const c=capC52();EN.slice().forEach(e=>{if(e.hp>0&&e.ps&&e.ps.t>0&&e.ps.s>=c){hitE(e,.6,'corr',{dot:1,nore:1,noap:1,noex:1,q52:1,tg:['corr','dot']});const q=near19(e,90,1)[0];if(q)applyS(q,'corr',1,{});q52('rt_spore')}})}
+  if(L.rt_hand&&T<(P.hd52T||0))EN.forEach(e=>{if(e.hp>0&&Math.hypot(e.x-P.x,e.y-P.y)<220)e.sl=Math.max(e.sl||0,.6)});
+  for(let i=CR52.length-1;i>=0;i--){const c=CR52[i];if(T>=c.t){CR52.splice(i,1);if(L.rt_crys){boom(c.x,c.y,90,1.6,'ice','冰晶',['ice','area']);EN.forEach(q=>{if(q.hp>0&&Math.hypot(q.x-c.x,q.y-c.y)<90)applyS(q,'chill',2,{})});q52('rt_crys_boom')}}}
+  if(!L.y_hive)W52.length=0;
+  for(let i=W52.length-1;i>=0;i--){const w=W52[i];w.t-=dt;if(w.t<=0){W52.splice(i,1);continue}let b=null,bd=220;EN.forEach(q=>{if(q.hp>0&&!q.crys){const d=Math.hypot(q.x-w.x,q.y-w.y);if(d<bd){bd=d;b=q}}});if(b){if(bd>22){const s=Math.min(bd-18,150*dt);w.x+=(b.x-w.x)/bd*s;w.y+=(b.y-w.y)/bd*s}else if(T>=w.a){w.a=T+1;hitE(b,1,'corr',{al:1,q52:1,nore:1,noex:1,tg:['corr','minion']});applyS(b,'corr',2,{});q52('rt_hive_bite')}}fxe(w.x,w.y,'corr',2)}}catch(x){}}}
+/* --- 6. 可注入詞綴：同種類收成一組，點標題展開或收起 --- */
+function axGrp52(l,rowF,pre){const o=G.set.axg52||(G.set.axg52={}),by={};l.forEach(p=>{(by[p[0].k]=by[p[0].k]||[]).push(p)});
+ return Object.keys(by).sort((a,b)=>(KN[a]||a).localeCompare(KN[b]||b,'zh-Hant')).map(k=>{const L=by[k].slice().sort((a,b)=>a[0].t-b[0].t||b[0].r-a[0].r),id=pre+k,op=!!o[id],best=L[0][0].t;
+  return`<div class="ax52g"><div class="ax52h" data-a="axG52" data-p='${JSON.stringify([id])}' role="button"><span class="ar52">${op?'▾':'▸'}</span> <b>${KN[k]||k}</b> <span class="mu">${L.length} 條｜最好 ${tN51(best)}｜${L[0][0].s==='P'?'前綴':'後綴'}</span></div>${op?L.map(([e,i])=>rowF(e,i)).join(''):''}</div>`}).join('')}
+function axG52(id){const o=G.set.axg52||(G.set.axg52={});o[id]=o[id]?0:1;q52('axG52');try{R.cur()}catch(x){}}
+{const f=R.f;R.f=function(){const r=f.apply(this,arguments);try{const c=$('#inj51'),it=byU(FU);if(c&&it&&injOkIt51(it)){const L=axS51().map((e,i)=>[e,i]).filter(([e])=>injCand51(e,it).length);
+ c.innerHTML=`<b>定向打造：注入詞綴</b> <span class="mu">從詞綴背包選一條萃取出來的詞綴注入這件，隨機取代一條詞綴。可以放進這件的有 ${L.length} 條，依種類分組，點標題展開</span>${axGrp52(L,(e,i)=>axRow51(e,i,b51('injA51',[i,it.u],'注入',0,'min-height:32px;padding:2px 10px')),'f:')}`}}catch(x){}return r}}
+{const f=R.ax;R.ax=function(){const r=f.apply(this,arguments);try{const el=$('#v-ax'),q=AXQ51,L=axS51();if(!el||!L.length)return r;let l=L.map((e,i)=>[e,i]);if(q.k)l=l.filter(([e])=>e.k===q.k);if(q.s)l=l.filter(([e])=>e.s===q.s);
+ const cards=[...el.querySelectorAll('.card')],c=cards[cards.length-1];if(!c||!c.querySelector('.ax51r'))return r;
+ c.innerHTML=`<div class="mu">同種類的詞綴收成一組，點標題展開或收起</div>`+axGrp52(l,(e,i)=>axRow51(e,i,b51('injP51',[i],'注入',0,'min-height:32px;padding:2px 10px')+b51('axDel51',[i],e.lk?'🔒':'丟棄',0,'min-height:32px;padding:2px 10px')+b51('axLk51',[i],e.lk?'解鎖':'鎖定',0,'min-height:32px;padding:2px 8px')),'b:')}catch(x){}return r}}
+
+VER='v52';try{VERD='2026-12-17'}catch(x){}
+try{CHL.unshift(['v52',VERD,'傳奇與終極的流派定位重整、星圖稀有地形',['每件傳說與終極都標出所屬流派：傳說看「核心終極」，終極看「搭配傳奇」','重做 8 件和別件重複的傳說：寂星巨劍（寒鋒）、瞬雷長杖（蓄雷）、朽毒長弓（毒鏃）、虛蝕戰斧（噬甲）、號令軍旗（戰旗）、堡壘之心胸甲（堡心）、拾骸者骨盔（拾骸）、融冰之戒（霜焰共生）','重做 11 件效果和別件重疊的終極，各自成為一個流派的核心：萬界（傳說共鳴）、記憶連段、眠星（落點範圍）、眾星（護甲轉傷害）、不歸（疾行）、焚盡、朽盡、覆界之淚（異常擴散）、星痕（暴擊引爆）、九重（同目標連擊）、不朽（延遲傷害）','星圖新增 6 種稀有地形（第 2 圈起出現，越外圈越常見）：血月祭壇、霜核冰窟、雷暴尖塔、腐沼母巢、星骸戰場、時隙迴廊','稀有地形在星圖上有彩色外框與圖示，迷霧中也看得到；發現時會跳出提示','稀有地形裡怪物生命 +25%，史詩掉率 ×1.25、傳說掉率 ×1.5','每種稀有地形有 2 件限定傳說與 1 件限定終極（共 18 件），只在該地形掉落；第一次打倒該地形界主必得 1 件限定傳說，25% 機率另得限定終極','限定裝備不會出現在商人、星燼兌換或星眼終極裡','詞綴背包與定向打造的詞綴依種類分組，點標題展開或收起','舊存檔：重做過的傳說與終極會自動換成新效果']])}catch(x){}
+try{document.head.insertAdjacentHTML('beforeend',`<style id="st52">.sm38n .rt52o{position:absolute;inset:0;background:radial-gradient(closest-side,transparent 58%,var(--rc) 100%);opacity:.95;pointer-events:none}.sm38n.rt52.fog .rt52o{opacity:.7}.sm38n .rt52i{position:absolute;left:0;right:0;bottom:3px;text-align:center;font-style:normal;font-size:15px;line-height:1;color:var(--rc);text-shadow:0 0 3px #000,0 0 3px #000,0 0 8px var(--rc);pointer-events:none}.rt52l b{margin-left:2px}.ax52g{border-top:1px solid #3a302a}.ax52h{padding:8px 4px;cursor:pointer;min-height:36px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.ax52h .ar52{color:#e88b3a;width:14px}.ax52g .ax51r{padding-left:14px}</style>`)}catch(x){}
+/* 舊存檔：重做過的傳說與終極換成新效果（紋身保留原效果） */
+{const f=mig;mig=function(g){const r=f.apply(this,arguments);try{const x=r||g;if(x&&!x.v52){(x.items||[]).forEach(it=>{try{if(it&&!it.cx&&REW52.has(it.id)){const b=EQ[it.id];if(b.rar>=4)it.mods=b.mods.slice()}}catch(e){}});x.v52=1}}catch(e){}return r}}
+{const f=gl21;gl21=function(L){let o=f.apply(this,arguments);try{
+ o.push(['星圖','稀有地形','• 第 2 圈起，部分世界是稀有地形（越外圈越常見，最多約 12%）\n• 星圖上以彩色外框與圖示標出，迷霧中也看得到：'+RT52.map(t=>t.i+' '+t.n+'（'+t.d+'）').join('、')+'\n• 地形裡怪物生命 +25%，史詩掉率 ×1.25、傳說掉率 ×1.5\n• 每種地形有 2 件限定傳說與 1 件限定終極，只在該地形掉落；第一次打倒該地形界主必得 1 件限定傳說，25% 機率另得限定終極；之後每次打倒界主 30% 得限定傳說、5% 得限定終極']);
+ o.push(['裝備','流派','• 每件傳說與終極都屬於一個流派，裝備說明會寫出來\n• 終極是流派的核心（只能裝一件），說明會列出搭配的傳說\n• 流派：'+Object.values(B52).join('、')])}catch(x){}return o}}
+
 
 /* ===== 啟動 ===== */
 let acc=0,last=performance.now();
