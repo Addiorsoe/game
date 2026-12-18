@@ -7169,6 +7169,20 @@ try{document.head.insertAdjacentHTML('beforeend','<style id="st57b">#toasts{opac
 /* 底材名稱拿掉 ·貳～·捌 序號（使用者 23:57Z「拿掉」）：同區同類底材改成同名，靠物品等級分辨（格子、詳情、鍛造頁都顯示物品等級）。存檔、圖鑑、比較、篩選都用編號，不受影響 */
 try{EQ.forEach(b=>{if(b&&typeof b.n==='string'&&/·[貳參肆伍陸柒捌]$/.test(b.n)){b.n057=b.n;b.n=b.n.slice(0,-2)}})}catch(x){}
 
+/* ===== v58：挑戰首領固定在戰場右下角（使用者 00:31Z「移至靠右側並縮小一點，讓他不會一直跳動」） ===== */
+VER='v58';try{VERD='2026-12-18'}catch(x){}
+try{CHL.unshift(['v58',VERD,'挑戰首領固定位置',['「挑戰首領」移到戰場右下角、和技能圖示同一排，縮小並固定寬高，不再跟著敵人血條出現或消失而移動']])}catch(x){}
+try{document.head.insertAdjacentHTML('beforeend','<style id="st58">#cw #bbtn.b57.b58{position:absolute;left:auto;right:6px;top:auto!important;bottom:6px;transform:none;width:7.4em;height:34px;min-height:34px!important;max-height:34px;margin:0;padding:0 4px;font-size:13px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:5;display:flex;align-items:center;justify-content:center}#cw #bbtn.b57.b58[style*="display: none"],#cw #bbtn.b57.b58[style*="display:none"]{display:none!important}</style>')}catch(x){}
+bossBtn53=function(){try{const b=$('#bbtn'),cw=$('#cw'),av=$('#avb');if(!b||!cw)return;
+ if(!$('#rpb')&&av)av.insertAdjacentHTML('afterend','<button id="rpb" data-a="togRp41" style="display:none"></button>');
+ if(b.parentElement!==cw&&cw.appendChild)cw.appendChild(b);if(b.classList){b.classList.add('b53');b.classList.add('b57');b.classList.add('b58')}
+ const ok=bossOk53(),d=ok?'':'none';if(b.style.display!==d)b.style.display=d;
+ if(b.style.top)b.style.top='';
+ /* 和左下角技能圖示同一排（垂直置中）；技能圖示位置固定，所以按鈕也固定 */
+ const sk=$('#skc57');let bt='6px';if(sk&&sk.offsetHeight&&cw.offsetHeight)bt=Math.max(6,Math.round(cw.offsetHeight-sk.offsetTop-sk.offsetHeight+(sk.offsetHeight-34)/2))+'px';if(b.style.bottom!==bt)b.style.bottom=bt;
+ const bn=$('#ban');if(bn&&bn.style&&bn.style.top)bn.style.top='';
+ if(cw.classList)cw.classList.toggle('bb57',ok)}catch(x){}};
+
 /* ===== 啟動 ===== */
 let acc=0,last=performance.now();
 function loop(n){const dt=Math.min(n-last,100)/1000;last=n;try{if(G){acc+=dt*G.set.sp;let c=0;while(acc>=1/60&&c<10){step(1/60);acc-=1/60;c++}if(c>=10)acc=0;draw();uT+=dt;if(uT>.3){uT=0;upd()}}}catch(x){err(x)}requestAnimationFrame(loop)}
