@@ -7255,6 +7255,46 @@ const fix60=(()=>{const F=fix55;
 (()=>{const o=fix55.run;fix55.run=function(r){o.apply(fix55,arguments);try{if(document.body&&document.body.classList.contains('th55'))fix60.run(r||document.body)}catch(x){}};
  const boot=()=>{try{fix60.run(document.body);nav60()}catch(x){}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(boot,30));else setTimeout(boot,30)})();
 
+/* ===== v61：劇情與區域介紹改成角落通知（使用者 2026-12-18 21:18Z 選「改成通知」） =====
+   原本換區時的劇情卡（第一次進區的區域介紹、打倒區域首領後的「取回記憶」）會用擋住操作的視窗跳出。
+   開場序章、界膜之頂、結局、每週挑戰完成不是換區時跳的，照舊用視窗。
+   現在改成戰場畫面的通知（電腦在右上、手機在戰場下方、DPS 與戰利品兩行之下的紀錄區，不蓋住戰場；其他頁面先收著，回到戰場再顯示，以免蓋住分頁）：手機一次顯示 1 則、電腦 2 則，其餘排隊（顯示還有幾則），點「看全文」才開原本的劇情卡，按 ✕ 收起。
+   沒看的通知存在 G.nt61，重新整理後還在。更新說明等其他提示照舊。玩法數值不動。 */
+VER='v61';try{VERD='2026-12-19'}catch(x){}
+try{CHL.unshift(['v61',VERD,'劇情與區域介紹改成角落通知',['換區時的區域介紹與「取回記憶」劇情卡，改成戰場右上的通知，不再擋住操作（在其他頁面時先收著）','點通知的「看全文」才打開原本的劇情內容；按 ✕ 收起','手機一次顯示 1 則、電腦 2 則，其餘排隊並標示還有幾則；沒看的通知重新整理後還在','開場序章、結局與更新說明等其他視窗照舊']])}catch(x){}
+try{document.head.insertAdjacentHTML('beforeend',`<style id="st61">
+#nt61{position:fixed;right:8px;z-index:60;display:flex;flex-direction:column;gap:6px;width:min(300px,calc(100vw - 16px));pointer-events:none}
+#nt61 .n61{pointer-events:auto;display:flex;align-items:center;gap:6px;padding:6px 8px;border:2px solid #6a4a8a;border-radius:8px;background:#efe4c6;box-shadow:0 3px 10px rgba(0,0,0,.35);color:#2c2018}
+#nt61 .n61 .t61{flex:1;min-width:0;font-size:14px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#nt61 .n61 .t61 b{color:#4a2a6a}
+#nt61 .n61 button{min-height:32px;margin:0;padding:0 8px;font-size:13px;white-space:nowrap}
+#nt61 .n61 button.x61{min-width:32px;padding:0}
+#nt61 .m61{pointer-events:auto;align-self:flex-end;font-size:12px;padding:2px 8px;border-radius:10px;background:#efe4c6;border:1px solid #6a4a8a;color:#2c2018}
+@media(max-width:899px){#nt61 .n61 button{min-height:36px}#nt61 .n61 button.x61{min-width:36px}}
+</style>`)}catch(x){}
+const NTC61='<h3 style="margin:0;color:#c9b8ff">';
+function nt61Is(h){try{if(typeof h!=='string'||!h.startsWith(NTC61))return false;const t=nt61Txt(h).t;if(/取回(最後的)?記憶/.test(t))return true;return ZN.slice(0,7).some(z=>z&&z[0]===t)}catch(x){return false}}
+function nt61L(){try{if(!G)return[];if(!Array.isArray(G.nt61))G.nt61=[];return G.nt61}catch(x){return[]}}
+function nt61Txt(h){try{const d=document.createElement('div');d.innerHTML=h;const t=(d.querySelector('h3')||{}).textContent||'劇情';const p=(d.querySelector('p')||{}).textContent||'';return{t:t.trim(),p:p.replace(/\s+/g,' ').trim()}}catch(x){return{t:'劇情',p:''}}}
+function nt61Top(){try{if(innerWidth<900){const c=document.getElementById('cw');if(c){const q=c.getBoundingClientRect();if(q.height>0&&q.bottom>0&&q.bottom<innerHeight-120)return Math.round(q.bottom)+48}}const t=document.getElementById('top');const b=t?t.getBoundingClientRect().bottom:0;return Math.max(8,Math.round(b)+6)}catch(x){return 56}}
+function nt61R(){try{let w=document.getElementById('nt61');const L=nt61L();if(!L.length){if(w)w.remove();return}
+ if(!w){w=document.createElement('div');w.id='nt61';w.setAttribute('role','status');w.setAttribute('aria-live','polite');document.body.appendChild(w)}
+ w.style.top=nt61Top()+'px';w.style.display=(typeof cur==='undefined'||cur==='b')?'':'none';const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const K=innerWidth<900?1:2;w.innerHTML=L.slice(0,K).map((h,i)=>{const o=nt61Txt(h);return`<div class="n61"><span class="t61"><b>${esc(o.t)}</b>${o.p?'　'+esc(o.p):''}</span><button data-a="ntOpen61" data-p="[${i}]">看全文</button><button class="x61" data-a="ntX61" data-p="[${i}]" aria-label="收起這則通知">✕</button></div>`}).join('')+(L.length>K?`<span class="m61">還有 ${L.length-K} 則</span>`:'')}catch(x){}}
+function ntAdd61(h){const L=nt61L();L.push(String(h));if(L.length>30)L.splice(0,L.length-30);nt61R()}
+function ntOpen61(i){const L=nt61L();const h=L[i];if(h===undefined)return;L.splice(i,1);nt61R();try{modal(h)}catch(x){}}
+function ntX61(i){const L=nt61L();if(L[i]===undefined)return;L.splice(i,1);nt61R()}
+(()=>{const f=sq23;sq23=function(h){try{if(nt61Is(h)){ntAdd61(h);return}}catch(x){}return f.apply(this,arguments)}})();
+/* 通知只在戰場畫面顯示，避免蓋住其他頁的分頁與按鈕 */
+(()=>{const g=go;go=function(){const r=g.apply(this,arguments);try{nt61R()}catch(x){}return r}})();
+/* 開局時佇列裡已經有的劇情卡也搬到通知 */
+(()=>{const mv=()=>{try{if(typeof SQ23==='undefined'||!G)return;for(let i=SQ23.length-1;i>=0;i--){const h=SQ23[i];if(nt61Is(h)){SQ23.splice(i,1);nt61L().unshift(h)}}nt61R()}catch(x){}};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(mv,60));else setTimeout(mv,60);
+ try{addEventListener('resize',()=>{const w=document.getElementById('nt61');if(w)w.style.top=nt61Top()+'px'})}catch(x){}
+ try{const nf=typeof newGame==='function'?newGame:null;if(nf)newGame=function(){const r=nf.apply(this,arguments);setTimeout(()=>{mv();nt61R()},0);return r}}catch(x){}
+ try{const lf=typeof load==='function'?load:null;if(lf)load=function(){const r=lf.apply(this,arguments);setTimeout(nt61R,0);return r}}catch(x){}
+ setTimeout(nt61R,300)})();
+
 /* ===== 啟動 ===== */
 let acc=0,last=performance.now();
 function loop(n){const dt=Math.min(n-last,100)/1000;last=n;try{if(G){acc+=dt*G.set.sp;let c=0;while(acc>=1/60&&c<10){step(1/60);acc-=1/60;c++}if(c>=10)acc=0;draw();uT+=dt;if(uT>.3){uT=0;upd()}}}catch(x){err(x)}requestAnimationFrame(loop)}
