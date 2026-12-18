@@ -7192,6 +7192,69 @@ setHunt=function(i){if(G.hunt&&G.hunt.id===i)G.hunt=null;else{if(!payG(10000,'�
 /* 比較區塊展開狀態：只記住目前這件裝備，換一件就回到收起 */
 try{document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('cmp59'))CMP59=d.open?d.dataset.u:null},true)}catch(x){}
 
+/* ===== v60：操作流程審查修正（使用者 15:55Z「利用 Game ux flow review skill 修正手機及電腦版的介面」） =====
+   只改介面：電腦版選單與圖鑑入口、Esc 與數字鍵、長視窗頂端的關閉鈕、最小字級、紙面實際底色下的對比、點擊範圍、批量分解確認框。玩法數值不動。 */
+VER='v60';try{VERD='2026-12-18'}catch(x){}
+try{CHL.unshift(['v60',VERD,'手機與電腦版介面好用度修正',['電腦版右上角補回「選單」：存檔、讀取、裝備圖鑑（追獵）在電腦版也找得到','電腦版側邊欄的「圖鑑」改成打開裝備圖鑑（原本會跳到背包）；「角色」「符文」補上圖示','電腦版鍵盤：Esc 關閉視窗，沒有視窗時回到戰場，在戰場按 Esc 打開選單；1～4 切換戰場、角色、裝備、地圖；Q／E 切換同一頁的子分頁','內容很長、需要捲動的視窗，頂端多一個固定的「✕ 關閉」，不用捲到最底','太小的字放大到手機 11px、電腦 12px 以上','依紙面實際顯示的顏色再檢查一次對比，彩色字（稀有度、數值）在紙紋較深處也看得清楚','部分太矮的按鈕與滑桿加高，比較好點','批量分解確認框寫出件數、約得金幣、不會分解的範圍，按鈕寫「分解 N 件」；沒有可分解的裝備時直接告訴你']])}catch(x){}
+try{document.head.insertAdjacentHTML('beforeend',`<style id="st60">
+@media(min-width:900px){#top #menub{display:inline-block!important}}
+#md .mcl60{position:sticky;top:0;z-index:4;display:flex;justify-content:flex-end;margin:0 0 2px;background:transparent;pointer-events:none}
+#md .mcl60 button{pointer-events:auto;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+#md .mcl60 button{min-height:36px;padding:0 12px;margin:0;font-size:14px}
+@media(max-width:899px){#md .mcl60 button{min-height:44px}}
+summary{min-height:28px}
+#v-mon button.lk26{min-height:28px;display:inline-flex;align-items:center}
+.ch43[role=button]{display:inline-flex;align-items:center;min-height:28px}
+input[type=range]{min-height:28px}
+@media(max-width:899px){button,select,summary{min-height:28px}}
+@media(min-width:900px){button,select,summary{min-height:24px}}
+#v-s .kb60 kbd{display:inline-block;min-width:1.6em;padding:0 4px;border:1px solid currentColor;border-radius:4px;text-align:center;font-family:inherit}
+</style>`)}catch(x){}
+/* 電腦版側邊欄「圖鑑」：v53 拿掉舊圖鑑頁後會被導到背包；改成打開裝備圖鑑 */
+(()=>{const f=go;go=function(v){if(v==='d'){try{cdx53()}catch(x){}return}return f.apply(this,arguments)}})();
+/* 側邊欄圖示：「角色」的文字會被紅點更新蓋掉，「符文」沒有對應圖示 */
+try{NAV55.gem=NAV55.gem||'i_t_star'}catch(x){}
+const nav60=()=>{try{document.querySelectorAll('nav button[data-v]').forEach(b=>{const k=NAV55[b.dataset.v];if(k&&A55[k]&&!b.querySelector('img.n55'))b.insertAdjacentHTML('afterbegin',`<img class="n55" src="${A55[k]}" alt="">`)})}catch(x){}};
+try{const n=document.querySelector('nav');if(n&&typeof MutationObserver!=='undefined'){let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;nav60()})}).observe(n,{childList:true,subtree:true})}setTimeout(nav60,0)}catch(x){}
+/* 長視窗：頂端固定一個關閉鈕（原本的關閉鈕在最底下，要捲到底才按得到） */
+function mcl60(){try{const d=document.querySelector('#md .mod>div');if(!d)return;const has=d.querySelector(':scope>.mcl60');const need=d.scrollHeight>d.clientHeight+8;
+ if(need&&!has)d.insertAdjacentHTML('afterbegin','<div class="mcl60"><button data-a="cm" aria-label="關閉視窗">✕ 關閉</button></div>');else if(!need&&has)has.remove()}catch(x){}}
+(()=>{const f=modal;modal=function(){const r=f.apply(this,arguments);try{mcl60();requestAnimationFrame(mcl60)}catch(x){}return r}})();
+try{document.addEventListener('toggle',()=>{try{requestAnimationFrame(mcl60)}catch(x){}},true)}catch(x){}
+/* 鍵盤：Esc、1～4、Q／E（輸入框裡打字時不攔） */
+const KB60={'1':'b','2':'h','3':'i','4':'p'};
+function sub60(d){try{let L0=[...document.querySelectorAll('.subt [data-a="go"]')].filter(b=>b.offsetParent&&!b.closest('#md'));if(!L0.length){const v=document.querySelector('.v.on');if(v)L0=[...v.querySelectorAll('.subt [data-a="go"]')]}const L=L0.map(b=>{try{return JSON.parse(b.dataset.p)[0]}catch(x){return null}}).filter(Boolean);
+ let u=[...new Set(L)];if(u.indexOf(cur)<0&&typeof SUBT!=='undefined'&&SUBT[cur])u=SUBT[cur].map(x=>x[0]);if(u.length<2)return;let i=u.indexOf(cur);if(i<0)i=0;else i=(i+d+u.length)%u.length;go(u[i])}catch(x){}}
+try{document.addEventListener('keydown',e=>{try{if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;
+ const md=document.querySelector('#md .mod');
+ if(e.key==='Escape'){e.preventDefault();if(md){cm();return}if(cur!=='b'){go('b');return}menuM();return}
+ if(md)return;
+ const k=KB60[e.key];if(k){e.preventDefault();go(k);return}
+ if(e.key==='q'||e.key==='Q'){e.preventDefault();sub60(-1);return}
+ if(e.key==='e'||e.key==='E'){e.preventDefault();sub60(1);return}}catch(x){}})}catch(x){}
+/* 設定頁寫出鍵盤操作（只在電腦寬度顯示） */
+(()=>{if(typeof R==='undefined'||typeof R.s!=='function')return;const f=R.s;R.s=function(){const r=f.apply(this,arguments);try{const el=$('#v-s');if(el&&innerWidth>=900&&!el.querySelector('.kb60'))el.insertAdjacentHTML('beforeend','<div class="card kb60"><h4>鍵盤操作</h4><div><kbd>Esc</kbd> 關閉視窗；沒有視窗時回到戰場；在戰場按打開選單</div><div><kbd>1</kbd>～<kbd>4</kbd> 戰場、角色、裝備、地圖</div><div><kbd>Q</kbd>／<kbd>E</kbd> 切換同一頁的子分頁</div></div>')}catch(x){}return r}})();
+/* 批量分解確認框：寫出件數、所得、範圍，按鈕寫動作名 */
+bulk=function(r){const l=G.items.filter(i=>!G.eq.includes(i.u)&&!i.lk&&!i.fv&&EQ[i.id].rar===r);
+ if(!l.length){tip(`沒有可分解的${RAR[r]}裝備（鎖定、收藏、裝備中的不算）`);return}
+ let g=0;try{g=l.reduce((a,i)=>{const b=EQ[i.id];return a+(1+b.rar*2)*SDG53+b.rar*10+5},0)}catch(x){}
+ modal(`<p>分解 <b>${l.length}</b> 件${RAR[r]}裝備${g?`，約得 <b>${fmtN(g)}</b> 金幣`:''}。</p><p class="mu">每件會隨機拆出 1 條詞綴放進詞綴背包。鎖定、收藏、裝備中的不會分解。分解後不能復原。</p><button data-a="bulkGo" data-p='[${r}]'>分解 ${l.length} 件</button>`)};
+/* 最小字級與紙面實際底色下的對比
+   紙面底色寫的是 #e8dcbd，但疊上紙紋後畫面上實際最深約 rgb(183,161,120)；v56 只對寫的底色算對比，彩色字在紙紋深處會掉到 4.5 以下 */
+const fix60=(()=>{const F=fix55;
+ function bgOf(el,M){const st=[];let a=el,r=null;while(a&&a.nodeType===1){if(M.has(a)){r=M.get(a);break}st.push(a);const c=F.P(getComputedStyle(a).backgroundColor);if(c&&c[3]>=.5){r=c;break}a=a.parentElement}if(!r)r=[36,26,20,1];st.forEach(e=>M.set(e,r));return r}
+ const Lm=c=>{const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2])};
+ function one(e,M,mn){if(!e.firstChild||e.closest('svg,canvas,#cw'))return;let t=0;for(const n of e.childNodes)if(n.nodeType===3&&n.textContent.trim()){t=1;break}if(!t)return;
+  const cs=getComputedStyle(e);const fs=parseFloat(cs.fontSize);if(fs&&fs<mn-.01&&e.dataset.f60!==String(mn)){e.style.setProperty('font-size',mn+'px','important');e.dataset.f60=String(mn)}
+  const k=cs.color;if(e.dataset.c60===k)return;const c=F.P(k);if(!c){e.dataset.c60=k;return}
+  const own=F.P(cs.backgroundColor);const b=own&&own[3]>=.5?own:bgOf(e.parentElement||e,M);
+  if(Lm(b)>.45&&Lm(c)<Lm(b)){const w=[b[0]*.79,b[1]*.73,b[2]*.63,1];if(F.CR(c,w)<5){const n=F.adj(c,w,5);if(n){const st=(e.getAttribute('style')||'').replace(/(^|;)\s*color\s*:[^;]*/gi,'$1').replace(/;+\s*$/,'');e.setAttribute('style',(st?st+';':'')+'color:'+n);e.dataset.c55=e.style.color;e.dataset.c56=getComputedStyle(e).color}}}
+  e.dataset.c60=getComputedStyle(e).color}
+ function run(root){if(!document.body)return;const M=new Map(),mn=innerWidth>=900?12:11;try{if(root&&root.nodeType===1){one(root,M,mn);root.querySelectorAll('*').forEach(e=>one(e,M,mn))}}catch(x){}}
+ return{run}})();
+(()=>{const o=fix55.run;fix55.run=function(r){o.apply(fix55,arguments);try{if(document.body&&document.body.classList.contains('th55'))fix60.run(r||document.body)}catch(x){}};
+ const boot=()=>{try{fix60.run(document.body);nav60()}catch(x){}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(boot,30));else setTimeout(boot,30)})();
+
 /* ===== 啟動 ===== */
 let acc=0,last=performance.now();
 function loop(n){const dt=Math.min(n-last,100)/1000;last=n;try{if(G){acc+=dt*G.set.sp;let c=0;while(acc>=1/60&&c<10){step(1/60);acc-=1/60;c++}if(c>=10)acc=0;draw();uT+=dt;if(uT>.3){uT=0;upd()}}}catch(x){err(x)}requestAnimationFrame(loop)}
